@@ -1,0 +1,1865 @@
+﻿{
+    "meta":  {
+                 "name":  "NexusOptimizer Tweaks",
+                 "version":  "1.0",
+                 "count":  129,
+                 "updated":  "2026-12-28",
+                 "disclaimer":  "Review every tweak before applying. Use backups/restore point."
+             },
+    "tweaks":  [
+                   {
+                       "id":  "cpu_power_ultimate",
+                       "risk":  "Low",
+                       "apply":  "powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 2\u003e$null; powercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61",
+                       "category":  "CPU",
+                       "description":  "Activates Ultimate Performance scheme for maximum CPU responsiveness (creates if missing).",
+                       "type":  "powercfg",
+                       "name":  "Ultimate Performance power plan",
+                       "rollback":  "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e",
+                       "check":  "powercfg /getactivescheme",
+                       "tags":  [
+                                    "cpu",
+                                    "latency"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_power_high",
+                       "risk":  "Low",
+                       "apply":  "powercfg /setactive 8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+                       "category":  "CPU",
+                       "description":  "Switches to High Performance power plan.",
+                       "type":  "powercfg",
+                       "name":  "High Performance power plan",
+                       "rollback":  "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e",
+                       "check":  "powercfg /getactivescheme",
+                       "tags":  [
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_min_processor",
+                       "risk":  "Medium",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PROCTHROTTLEMIN 100; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "Prevents CPU parking/downclocking on AC power.",
+                       "type":  "powercfg",
+                       "name":  "Minimum processor state 100% (AC)",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PROCTHROTTLEMIN 5; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR PROCTHROTTLEMIN",
+                       "tags":  [
+                                    "cpu",
+                                    "latency"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_max_processor",
+                       "risk":  "Low",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PROCTHROTTLEMAX 100; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "Ensures max CPU frequency on AC.",
+                       "type":  "powercfg",
+                       "name":  "Maximum processor state 100%",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PROCTHROTTLEMAX 100; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR PROCTHROTTLEMAX",
+                       "tags":  [
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_parking_min",
+                       "risk":  "Medium",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR CPMINCORES 100; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "Sets core parking minimum to 100% for responsiveness.",
+                       "type":  "powercfg",
+                       "name":  "Disable core parking (min cores 100%)",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR CPMINCORES 0; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR CPMINCORES",
+                       "tags":  [
+                                    "cpu",
+                                    "threads"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_boost",
+                       "risk":  "Medium",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PERFBOOSTMODE 2; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "Sets boost mode to aggressive on supported CPUs.",
+                       "type":  "powercfg",
+                       "name":  "Processor performance boost mode (Aggressive)",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PERFBOOSTMODE 1; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR PERFBOOSTMODE",
+                       "tags":  [
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_throttle_disable",
+                       "risk":  "Medium",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR THROTTLING 0; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "Sets throttling policy to none for max performance.",
+                       "type":  "powercfg",
+                       "name":  "Disable CPU throttling mode",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR THROTTLING 1; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR THROTTLING",
+                       "tags":  [
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_duty_cycling",
+                       "risk":  "Medium",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PERFDUTYCYCLING 0; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "Prevents duty cycling on AC for consistent performance.",
+                       "type":  "powercfg",
+                       "name":  "Disable duty cycling",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PERFDUTYCYCLING 1; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR PERFDUTYCYCLING",
+                       "tags":  [
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_autonomous",
+                       "risk":  "Low",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PERFAUTONOMOUS 1; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "Allows hardware to manage frequency when HWP supported.",
+                       "type":  "powercfg",
+                       "name":  "Enable autonomous mode (HWP capable)",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PERFAUTONOMOUS 0; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR PERFAUTONOMOUS",
+                       "tags":  [
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_hetero_policy",
+                       "risk":  "Low",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR SCHEDPOLICY 2; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "Favors performance cores on hybrid CPUs.",
+                       "type":  "powercfg",
+                       "name":  "Hetero scheduling policy (Prefer performant)",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR SCHEDPOLICY 4; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR SCHEDPOLICY",
+                       "tags":  [
+                                    "cpu",
+                                    "scheduler"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_latency_hint",
+                       "risk":  "Low",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR LATENCYHINTMIN 0; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "Reduces processor latency tolerance.",
+                       "type":  "powercfg",
+                       "name":  "Processor latency hint min",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR LATENCYHINTMIN 1; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR LATENCYHINTMIN",
+                       "tags":  [
+                                    "cpu",
+                                    "latency"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_util_smoothing",
+                       "risk":  "Medium",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR DISTRIBUTEUTIL 0; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "Improves immediate scheduling response for games.",
+                       "type":  "powercfg",
+                       "name":  "Disable utility distribution smoothing",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR DISTRIBUTEUTIL 1; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR DISTRIBUTEUTIL",
+                       "tags":  [
+                                    "cpu",
+                                    "scheduler"
+                                ]
+                   },
+                   {
+                       "id":  "sys_timer_resolution",
+                       "risk":  "Low",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel\" -Name \"GlobalTimerResolutionRequests\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "category":  "CPU",
+                       "description":  "Requests high-precision timer behavior (Win10+ setting).",
+                       "type":  "registry",
+                       "name":  "Enable global timer resolution policy",
+                       "rollback":  "Remove-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel\" -Name \"GlobalTimerResolutionRequests\" -ErrorAction SilentlyContinue",
+                       "check":  "Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\kernel\" -Name GlobalTimerResolutionRequests -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "latency",
+                                    "timer"
+                                ]
+                   },
+                   {
+                       "id":  "sys_win32_priority",
+                       "risk":  "Medium",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" -Name \"Win32PrioritySeparation\" -PropertyType DWord -Value 38 -Force | Out-Null",
+                       "category":  "CPU",
+                       "description":  "Adjusts foreground priority separation for games.",
+                       "type":  "registry",
+                       "name":  "Win32PrioritySeparation (foreground boost)",
+                       "rollback":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" -Name \"Win32PrioritySeparation\" -PropertyType DWord -Value 2 -Force | Out-Null",
+                       "check":  "Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\PriorityControl\" -Name Win32PrioritySeparation",
+                       "tags":  [
+                                    "cpu",
+                                    "scheduler"
+                                ]
+                   },
+                   {
+                       "id":  "sys_game_task",
+                       "risk":  "Medium",
+                       "apply":  "New-Item -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" -Name \"GPU Priority\" -PropertyType DWord -Value 8 -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" -Name \"Priority\" -PropertyType DWord -Value 6 -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" -Name \"Scheduling Category\" -PropertyType String -Value \"High\" -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" -Name \"SFIO Priority\" -PropertyType String -Value \"High\" -Force | Out-Null",
+                       "category":  "CPU",
+                       "description":  "Sets Games task scheduling to High priority.",
+                       "type":  "registry",
+                       "name":  "MMCSS Games task tuning",
+                       "rollback":  "New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" -Name \"Priority\" -PropertyType DWord -Value 2 -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" -Name \"Scheduling Category\" -PropertyType String -Value \"Medium\" -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" -Name \"SFIO Priority\" -PropertyType String -Value \"Normal\" -Force | Out-Null",
+                       "check":  "Get-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\"",
+                       "tags":  [
+                                    "cpu",
+                                    "games"
+                                ]
+                   },
+                   {
+                       "id":  "sys_mmcss",
+                       "risk":  "Medium",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" -Name \"SystemResponsiveness\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "CPU",
+                       "description":  "Reserves CPU for games/multimedia instead of background tasks.",
+                       "type":  "registry",
+                       "name":  "MMCSS SystemResponsiveness (0)",
+                       "rollback":  "New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" -Name \"SystemResponsiveness\" -PropertyType DWord -Value 20 -Force | Out-Null",
+                       "check":  "Get-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" -Name SystemResponsiveness",
+                       "tags":  [
+                                    "cpu",
+                                    "latency"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_hpet_bcd",
+                       "risk":  "High",
+                       "apply":  "bcdedit /set useplatformtick yes",
+                       "category":  "CPU",
+                       "description":  "Configures Windows to use platform clock for consistent timing (test on your system).",
+                       "type":  "command",
+                       "name":  "BCDEdit useplatformtick yes",
+                       "rollback":  "bcdedit /deletevalue useplatformtick",
+                       "check":  "bcdedit /enum {current} | findstr useplatformtick",
+                       "tags":  [
+                                    "latency",
+                                    "timer"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_tscsync",
+                       "risk":  "High",
+                       "apply":  "bcdedit /set tscsyncpolicy enhanced",
+                       "category":  "CPU",
+                       "description":  "Sets TSC sync policy for time stability.",
+                       "type":  "command",
+                       "name":  "TSC sync policy enhanced",
+                       "rollback":  "bcdedit /deletevalue tscsyncpolicy",
+                       "check":  "bcdedit /enum {current} | findstr tscsyncpolicy",
+                       "tags":  [
+                                    "latency"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_disabledynamictick",
+                       "risk":  "High",
+                       "apply":  "bcdedit /set disabledynamictick yes",
+                       "category":  "CPU",
+                       "description":  "Reduces timer jitter; may increase power use. Test before keeping.",
+                       "type":  "command",
+                       "name":  "Disable dynamic tick (optional)",
+                       "rollback":  "bcdedit /deletevalue disabledynamictick",
+                       "check":  "bcdedit /enum {current} | findstr disabledynamictick",
+                       "tags":  [
+                                    "latency",
+                                    "timer"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_energy_perf",
+                       "risk":  "Low",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PERFEPP 0; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "Sets EPP to max performance on supported systems.",
+                       "type":  "powercfg",
+                       "name":  "Energy performance preference 0 (max)",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PERFEPP 25; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR PERFEPP",
+                       "tags":  [
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_energy_perf1",
+                       "risk":  "Low",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PERFEPP1 0; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "Sets EPP class 1 for hybrid CPUs.",
+                       "type":  "powercfg",
+                       "name":  "EPP class 1 max performance",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR PERFEPP1 25; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR PERFEPP1",
+                       "tags":  [
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_min_cores1",
+                       "risk":  "Medium",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR CPMINCORES1 100; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "For hybrid CPU second class.",
+                       "type":  "powercfg",
+                       "name":  "Min cores class 1 100%",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR CPMINCORES1 0; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR CPMINCORES1",
+                       "tags":  [
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "cpu_short_sched",
+                       "risk":  "Low",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR SHORTSCHEDPOLICY 2; powercfg /setactive scheme_current",
+                       "category":  "CPU",
+                       "description":  "Sets scheduling policy for mixed workloads.",
+                       "type":  "powercfg",
+                       "name":  "Short thread scheduling policy",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PROCESSOR SHORTSCHEDPOLICY 0; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PROCESSOR SHORTSCHEDPOLICY",
+                       "tags":  [
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "ram_disable_sysmain",
+                       "risk":  "Medium",
+                       "apply":  "Stop-Service SysMain -Force -ErrorAction SilentlyContinue; Set-Service SysMain -StartupType Disabled",
+                       "category":  "RAM",
+                       "description":  "Frees RAM/SSD from SysMain on systems with enough RAM.",
+                       "type":  "service",
+                       "name":  "Disable SysMain (Superfetch)",
+                       "rollback":  "Set-Service SysMain -StartupType Automatic; Start-Service SysMain -ErrorAction SilentlyContinue",
+                       "check":  "Get-Service SysMain | Select-Object Name,Status,StartType",
+                       "tags":  [
+                                    "ram"
+                                ]
+                   },
+                   {
+                       "id":  "ram_disable_compression",
+                       "risk":  "Medium",
+                       "apply":  "Disable-MMAgent -MemoryCompression -ErrorAction SilentlyContinue; \"MemoryCompression disabled\"",
+                       "category":  "RAM",
+                       "description":  "Disables OS memory compression (trade RAM for less CPU overhead).",
+                       "type":  "command",
+                       "name":  "Disable memory compression (MMAgent)",
+                       "rollback":  "Enable-MMAgent -MemoryCompression -ErrorAction SilentlyContinue; \"MemoryCompression enabled\"",
+                       "check":  "Get-MMAgent",
+                       "tags":  [
+                                    "ram",
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "ram_disable_prefetch",
+                       "risk":  "Medium",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters\" -Name \"EnablePrefetcher\" -PropertyType DWord -Value 0 -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters\" -Name \"EnableSuperfetch\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "RAM",
+                       "description":  "Disables prefetch for SSD-focused systems.",
+                       "type":  "registry",
+                       "name":  "Disable Prefetch/Superfetch flags",
+                       "rollback":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters\" -Name \"EnablePrefetcher\" -PropertyType DWord -Value 3 -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters\" -Name \"EnableSuperfetch\" -PropertyType DWord -Value 3 -Force | Out-Null",
+                       "check":  "Get-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\\PrefetchParameters\"",
+                       "tags":  [
+                                    "ram"
+                                ]
+                   },
+                   {
+                       "id":  "ram_largesystemcache",
+                       "risk":  "Low",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" -Name \"LargeSystemCache\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "RAM",
+                       "description":  "Prioritizes applications over system file cache.",
+                       "type":  "registry",
+                       "name":  "Disable LargeSystemCache",
+                       "rollback":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" -Name \"LargeSystemCache\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" -Name LargeSystemCache",
+                       "tags":  [
+                                    "ram"
+                                ]
+                   },
+                   {
+                       "id":  "ram_paging_exec",
+                       "risk":  "High",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" -Name \"DisablePagingExecutive\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "category":  "RAM",
+                       "description":  "Keeps kernel/drivers in RAM (only if you have enough RAM).",
+                       "type":  "registry",
+                       "name":  "Disable paging executive",
+                       "rollback":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" -Name \"DisablePagingExecutive\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" -Name DisablePagingExecutive",
+                       "tags":  [
+                                    "ram"
+                                ]
+                   },
+                   {
+                       "id":  "ram_secondlevel",
+                       "risk":  "Low",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" -Name \"SecondLevelDataCache\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "RAM",
+                       "description":  "Sets SecondLevelDataCache to 0 to let system auto-detect.",
+                       "type":  "registry",
+                       "name":  "Clear SecondLevelDataCache (auto-detect)",
+                       "rollback":  "Remove-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" -Name \"SecondLevelDataCache\" -ErrorAction SilentlyContinue",
+                       "check":  "Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" -Name SecondLevelDataCache -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "ram"
+                                ]
+                   },
+                   {
+                       "id":  "ram_heap_decommit",
+                       "risk":  "High",
+                       "apply":  "New-Item -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\" -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\" -Name \"HeapDeCommitFreeBlockThreshold\" -PropertyType DWord -Value 262144 -Force | Out-Null",
+                       "category":  "RAM",
+                       "description":  "Can reduce stutter from heap decommit in some games.",
+                       "type":  "registry",
+                       "name":  "Heap decommit threshold tweak",
+                       "rollback":  "Remove-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\" -Name \"HeapDeCommitFreeBlockThreshold\" -ErrorAction SilentlyContinue",
+                       "check":  "Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\" -Name HeapDeCommitFreeBlockThreshold -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "ram",
+                                    "games"
+                                ]
+                   },
+                   {
+                       "id":  "ram_standby_trim",
+                       "risk":  "Low",
+                       "apply":  "[System.GC]::Collect(); [System.GC]::WaitForPendingFinalizers(); \"Working set trim requested.\"",
+                       "category":  "RAM",
+                       "description":  "Asks processes to trim working sets. Safe one-time action.",
+                       "type":  "command",
+                       "name":  "Trim working sets (one-shot)",
+                       "rollback":  "Write-Output \"No rollback needed (one-shot).\"",
+                       "check":  "Write-Output \"One-shot action\"",
+                       "tags":  [
+                                    "ram"
+                                ]
+                   },
+                   {
+                       "id":  "ram_svchost_split",
+                       "risk":  "Medium",
+                       "apply":  "$ram=[math]::Round((Get-CimInstance Win32_ComputerSystem).TotalPhysicalMemory); New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name \"SvcHostSplitThresholdInKB\" -PropertyType DWord -Value ([int]($ram/1024)) -Force | Out-Null",
+                       "category":  "RAM",
+                       "description":  "Reduces service host process splitting on high-RAM systems.",
+                       "type":  "registry",
+                       "name":  "Increase svchost split threshold",
+                       "rollback":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name \"SvcHostSplitThresholdInKB\" -PropertyType DWord -Value 380000 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\" -Name SvcHostSplitThresholdInKB",
+                       "tags":  [
+                                    "ram"
+                                ]
+                   },
+                   {
+                       "id":  "ram_io_page_lock",
+                       "risk":  "Low",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" -Name \"IoPageLockLimit\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "RAM",
+                       "description":  "Sets IoPageLockLimit for systems that still honor it.",
+                       "type":  "registry",
+                       "name":  "IoPageLockLimit (legacy-aware)",
+                       "rollback":  "Remove-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" -Name \"IoPageLockLimit\" -ErrorAction SilentlyContinue",
+                       "check":  "Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Memory Management\" -Name IoPageLockLimit -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "ram"
+                                ]
+                   },
+                   {
+                       "id":  "ram_disable_hibernation",
+                       "risk":  "Low",
+                       "apply":  "powercfg /hibernate off",
+                       "category":  "RAM",
+                       "description":  "Disables hibernation and removes hiberfil.sys.",
+                       "type":  "command",
+                       "name":  "Disable hibernation",
+                       "rollback":  "powercfg /hibernate on",
+                       "check":  "powercfg /a",
+                       "tags":  [
+                                    "ram",
+                                    "storage"
+                                ]
+                   },
+                   {
+                       "id":  "ram_fast_startup_off",
+                       "risk":  "Low",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" -Name \"HiberbootEnabled\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "RAM",
+                       "description":  "Turns off fast startup for cleaner boot state.",
+                       "type":  "registry",
+                       "name":  "Disable Fast Startup",
+                       "rollback":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" -Name \"HiberbootEnabled\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Session Manager\\Power\" -Name HiberbootEnabled",
+                       "tags":  [
+                                    "boot"
+                                ]
+                   },
+                   {
+                       "id":  "gpu_hags_on",
+                       "risk":  "Low",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" -Name \"HwSchMode\" -PropertyType DWord -Value 2 -Force | Out-Null",
+                       "category":  "GPU",
+                       "description":  "Enables Hardware Accelerated GPU Scheduling (restart required).",
+                       "type":  "registry",
+                       "name":  "Enable HAGS",
+                       "rollback":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" -Name \"HwSchMode\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" -Name HwSchMode",
+                       "tags":  [
+                                    "gpu",
+                                    "latency"
+                                ]
+                   },
+                   {
+                       "id":  "gpu_hags_off",
+                       "risk":  "Low",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" -Name \"HwSchMode\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "category":  "GPU",
+                       "description":  "Disables HAGS if it causes issues.",
+                       "type":  "registry",
+                       "name":  "Disable HAGS (rollback/compat)",
+                       "rollback":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" -Name \"HwSchMode\" -PropertyType DWord -Value 2 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" -Name HwSchMode",
+                       "tags":  [
+                                    "gpu"
+                                ]
+                   },
+                   {
+                       "id":  "gpu_game_mode_on",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKCU:\\Software\\Microsoft\\GameBar\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\GameBar\" -Name \"AutoGameModeEnabled\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "category":  "GPU",
+                       "description":  "Turns Windows Game Mode on.",
+                       "type":  "registry",
+                       "name":  "Enable Game Mode",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\GameBar\" -Name \"AutoGameModeEnabled\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\Software\\Microsoft\\GameBar\" -Name AutoGameModeEnabled -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "gpu",
+                                    "games"
+                                ]
+                   },
+                   {
+                       "id":  "gpu_game_dvr_off",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKCU:\\System\\GameConfigStore\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\System\\GameConfigStore\" -Name \"GameDVR_Enabled\" -PropertyType DWord -Value 0 -Force | Out-Null; New-Item -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR\" -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR\" -Name \"AllowGameDVR\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "GPU",
+                       "description":  "Reduces background capture overhead.",
+                       "type":  "registry",
+                       "name":  "Disable Game DVR / Captures",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\System\\GameConfigStore\" -Name \"GameDVR_Enabled\" -PropertyType DWord -Value 1 -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR\" -Name \"AllowGameDVR\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\System\\GameConfigStore\" -Name GameDVR_Enabled -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "gpu",
+                                    "dvr"
+                                ]
+                   },
+                   {
+                       "id":  "gpu_fso_disable",
+                       "risk":  "Medium",
+                       "apply":  "New-Item -Path \"HKCU:\\System\\GameConfigStore\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\System\\GameConfigStore\" -Name \"GameDVR_FSEBehaviorMode\" -PropertyType DWord -Value 2 -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\System\\GameConfigStore\" -Name \"GameDVR_HonorUserFSEBehaviorMode\" -PropertyType DWord -Value 1 -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\System\\GameConfigStore\" -Name \"GameDVR_DXGIHonorFSEWindowsCompatible\" -PropertyType DWord -Value 1 -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\System\\GameConfigStore\" -Name \"GameDVR_EFSEFeatureFlags\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "GPU",
+                       "description":  "Disables FSO globally (can help some games, hurt others).",
+                       "type":  "registry",
+                       "name":  "Disable Fullscreen Optimizations (global)",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\System\\GameConfigStore\" -Name \"GameDVR_FSEBehaviorMode\" -PropertyType DWord -Value 0 -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\System\\GameConfigStore\" -Name \"GameDVR_HonorUserFSEBehaviorMode\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\System\\GameConfigStore\" -Name GameDVR_FSEBehaviorMode -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "gpu",
+                                    "games"
+                                ]
+                   },
+                   {
+                       "id":  "gpu_mpo_disable",
+                       "risk":  "Medium",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\Dwm\" -Name \"OverlayTestMode\" -PropertyType DWord -Value 5 -Force | Out-Null",
+                       "category":  "GPU",
+                       "description":  "Fixes stutter/flicker on some NVIDIA systems.",
+                       "type":  "registry",
+                       "name":  "Disable MPO (Multiplane Overlay)",
+                       "rollback":  "Remove-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\Dwm\" -Name \"OverlayTestMode\" -ErrorAction SilentlyContinue",
+                       "check":  "Get-ItemProperty \"HKLM:\\SOFTWARE\\Microsoft\\Windows\\Dwm\" -Name OverlayTestMode -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "gpu",
+                                    "nvidia"
+                                ]
+                   },
+                   {
+                       "id":  "gpu_vrr_on",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKCU:\\Software\\Microsoft\\DirectX\\GraphicsSettings\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\DirectX\\GraphicsSettings\" -Name \"VRROptimizeEnable\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "category":  "GPU",
+                       "description":  "Enables VRR/optimizations for windowed games.",
+                       "type":  "registry",
+                       "name":  "Enable VRR optimizations",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\DirectX\\GraphicsSettings\" -Name \"VRROptimizeEnable\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\Software\\Microsoft\\DirectX\\GraphicsSettings\" -Name VRROptimizeEnable -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "gpu"
+                                ]
+                   },
+                   {
+                       "id":  "gpu_graphics_settings",
+                       "risk":  "Info",
+                       "apply":  "Start-Process \"ms-settings:display-advancedgraphics\"",
+                       "category":  "GPU",
+                       "description":  "Opens Windows graphics settings for per-app High performance GPU.",
+                       "type":  "note",
+                       "name":  "Open Graphics settings (manual per-app GPU)",
+                       "rollback":  "Write-Output \"Manual action.\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "gpu"
+                                ]
+                   },
+                   {
+                       "id":  "nvidia_persistence",
+                       "risk":  "Low",
+                       "apply":  "nvidia-smi -pm 1",
+                       "category":  "GPU",
+                       "description":  "Enables persistence mode via nvidia-smi (reduces driver init latency).",
+                       "type":  "command",
+                       "name":  "NVIDIA Persistence Mode ON",
+                       "rollback":  "nvidia-smi -pm 0",
+                       "check":  "nvidia-smi -q -d PERFORMANCE",
+                       "tags":  [
+                                    "nvidia"
+                                ]
+                   },
+                   {
+                       "id":  "nvidia_reset_clocks",
+                       "risk":  "Low",
+                       "apply":  "nvidia-smi -rac",
+                       "category":  "GPU",
+                       "description":  "Resets GPU application clocks to defaults.",
+                       "type":  "command",
+                       "name":  "NVIDIA reset application clocks",
+                       "rollback":  "Write-Output \"Already reset to defaults.\"",
+                       "check":  "nvidia-smi -q -d CLOCK",
+                       "tags":  [
+                                    "nvidia"
+                                ]
+                   },
+                   {
+                       "id":  "nvidia_power_max",
+                       "risk":  "High",
+                       "apply":  "$max=(nvidia-smi -q -d POWER | Select-String \"Max Power Limit\" | Select-Object -First 1).ToString(); if($max -match \"([0-9\\.]+)\\s*W\"){ nvidia-smi -pl ([int][double]$matches[1]) } else { Write-Output \"Max power limit not detected\" }",
+                       "category":  "GPU",
+                       "description":  "Attempts to set power limit to max allowed (supported GPUs only).",
+                       "type":  "command",
+                       "name":  "NVIDIA set power limit to max (supported only)",
+                       "rollback":  "Write-Output \"Use NVIDIA Control Panel / nvidia-smi to restore previous power limit manually.\"",
+                       "check":  "nvidia-smi -q -d POWER",
+                       "tags":  [
+                                    "nvidia",
+                                    "overclock"
+                                ]
+                   },
+                   {
+                       "id":  "gpu_tdr_delay",
+                       "risk":  "Medium",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" -Name \"TdrDelay\" -PropertyType DWord -Value 10 -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" -Name \"TdrDdiDelay\" -PropertyType DWord -Value 10 -Force | Out-Null",
+                       "category":  "GPU",
+                       "description":  "Increases GPU TDR timeout to reduce false driver resets during heavy load.",
+                       "type":  "registry",
+                       "name":  "Increase TDR delay (stability)",
+                       "rollback":  "Remove-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" -Name \"TdrDelay\" -ErrorAction SilentlyContinue; Remove-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" -Name \"TdrDdiDelay\" -ErrorAction SilentlyContinue",
+                       "check":  "Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\GraphicsDrivers\" -Name TdrDelay,TdrDdiDelay -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "gpu",
+                                    "stability"
+                                ]
+                   },
+                   {
+                       "id":  "gpu_priority_games",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" -Name \"GPU Priority\" -PropertyType DWord -Value 8 -Force | Out-Null",
+                       "category":  "GPU",
+                       "description":  "Ensures games get GPU priority 8.",
+                       "type":  "registry",
+                       "name":  "GPU priority for games (MMCSS) - ensure",
+                       "rollback":  "New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" -Name \"GPU Priority\" -PropertyType DWord -Value 8 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\\Tasks\\Games\" -Name \"GPU Priority\"",
+                       "tags":  [
+                                    "gpu"
+                                ]
+                   },
+                   {
+                       "id":  "gpu_driver_cache_clear",
+                       "risk":  "Low",
+                       "apply":  "Remove-Item \"$env:LOCALAPPDATA\\NVIDIA\\GLCache\\*\" -Recurse -Force -ErrorAction SilentlyContinue; Remove-Item \"$env:LOCALAPPDATA\\NVIDIA\\DXCache\\*\" -Recurse -Force -ErrorAction SilentlyContinue; \"NVIDIA caches cleared\"",
+                       "category":  "GPU",
+                       "description":  "Clears NVIDIA cache folders (rebuild after).",
+                       "type":  "command",
+                       "name":  "Clear NVIDIA GL/DX cache",
+                       "rollback":  "Write-Output \"No rollback.\"",
+                       "check":  "Test-Path \"$env:LOCALAPPDATA\\NVIDIA\"",
+                       "tags":  [
+                                    "nvidia",
+                                    "cleanup"
+                                ]
+                   },
+                   {
+                       "id":  "gpu_dx_cache_clear",
+                       "risk":  "Low",
+                       "apply":  "Remove-Item \"$env:LOCALAPPDATA\\D3DSCache\\*\" -Recurse -Force -ErrorAction SilentlyContinue; \"DX shader cache cleared\"",
+                       "category":  "GPU",
+                       "description":  "Clears DX shader cache (will rebuild).",
+                       "type":  "command",
+                       "name":  "Clear DirectX shader cache",
+                       "rollback":  "Write-Output \"No rollback.\"",
+                       "check":  "Test-Path \"$env:LOCALAPPDATA\\D3DSCache\"",
+                       "tags":  [
+                                    "gpu",
+                                    "cleanup"
+                                ]
+                   },
+                   {
+                       "id":  "nvme_last_access",
+                       "risk":  "Low",
+                       "apply":  "fsutil behavior set disablelastaccess 1",
+                       "category":  "NVMe",
+                       "description":  "Reduces disk writes/latency.",
+                       "type":  "command",
+                       "name":  "Disable NTFS last access updates",
+                       "rollback":  "fsutil behavior set disablelastaccess 2",
+                       "check":  "fsutil behavior query disablelastaccess",
+                       "tags":  [
+                                    "nvme",
+                                    "storage"
+                                ]
+                   },
+                   {
+                       "id":  "nvme_8dot3",
+                       "risk":  "Medium",
+                       "apply":  "fsutil behavior set disable8dot3 1",
+                       "category":  "NVMe",
+                       "description":  "Improves NTFS performance on modern systems.",
+                       "type":  "command",
+                       "name":  "Disable 8.3 short names",
+                       "rollback":  "fsutil behavior set disable8dot3 2",
+                       "check":  "fsutil behavior query disable8dot3",
+                       "tags":  [
+                                    "nvme",
+                                    "storage"
+                                ]
+                   },
+                   {
+                       "id":  "nvme_trim",
+                       "risk":  "Low",
+                       "apply":  "fsutil behavior set DisableDeleteNotify 0",
+                       "category":  "NVMe",
+                       "description":  "Ensures TRIM is enabled.",
+                       "type":  "command",
+                       "name":  "Enable TRIM for SSD/NVMe",
+                       "rollback":  "fsutil behavior set DisableDeleteNotify 1",
+                       "check":  "fsutil behavior query DisableDeleteNotify",
+                       "tags":  [
+                                    "nvme"
+                                ]
+                   },
+                   {
+                       "id":  "nvme_indexing_off",
+                       "risk":  "Medium",
+                       "apply":  "$d=Get-WmiObject Win32_Volume -Filter \"DriveLetter=\u0027C:\u0027\"; if($d){ $d.IndexingEnabled=$false; $d.Put() | Out-Null; \"Indexing disabled on C:\" } else { \"C: volume not found\" }",
+                       "category":  "NVMe",
+                       "description":  "Reduces background indexing load; may affect search speed.",
+                       "type":  "command",
+                       "name":  "Disable indexing on C: (optional)",
+                       "rollback":  "Write-Output \"Re-enable indexing manually in drive properties.\"",
+                       "check":  "Get-WmiObject Win32_Volume -Filter \"DriveLetter=\u0027C:\u0027\" | Select-Object DriveLetter,IndexingEnabled",
+                       "tags":  [
+                                    "storage"
+                                ]
+                   },
+                   {
+                       "id":  "nvme_defrag_off",
+                       "risk":  "Low",
+                       "apply":  "Disable-ScheduledTask -TaskName \"ScheduledDefrag\" -TaskPath \"\\Microsoft\\Windows\\Defrag\\\" -ErrorAction SilentlyContinue; \"ScheduledDefrag disabled\"",
+                       "category":  "NVMe",
+                       "description":  "Disables scheduled optimization task (review for SSD/HDD mix).",
+                       "type":  "command",
+                       "name":  "Disable scheduled defrag task",
+                       "rollback":  "Enable-ScheduledTask -TaskName \"ScheduledDefrag\" -TaskPath \"\\Microsoft\\Windows\\Defrag\\\" -ErrorAction SilentlyContinue; \"ScheduledDefrag enabled\"",
+                       "check":  "Get-ScheduledTask -TaskName ScheduledDefrag -TaskPath \"\\Microsoft\\Windows\\Defrag\\\" -ErrorAction SilentlyContinue | Select State",
+                       "tags":  [
+                                    "storage"
+                                ]
+                   },
+                   {
+                       "id":  "nvme_disk_idle_off",
+                       "risk":  "Medium",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_DISK DISKIDLE 0; powercfg /setactive scheme_current",
+                       "category":  "NVMe",
+                       "description":  "Prevents storage from idling on AC.",
+                       "type":  "powercfg",
+                       "name":  "Disk idle timeout disable (AC)",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_DISK DISKIDLE 1200; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_DISK DISKIDLE",
+                       "tags":  [
+                                    "nvme",
+                                    "latency"
+                                ]
+                   },
+                   {
+                       "id":  "nvme_bootopt",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKLM:\\SOFTWARE\\Microsoft\\Dfrg\\BootOptimizeFunction\" -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Dfrg\\BootOptimizeFunction\" -Name \"Enable\" -PropertyType String -Value \"Y\" -Force | Out-Null",
+                       "category":  "NVMe",
+                       "description":  "Keeps boot optimization enabled.",
+                       "type":  "registry",
+                       "name":  "Enable boot optimization",
+                       "rollback":  "New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Dfrg\\BootOptimizeFunction\" -Name \"Enable\" -PropertyType String -Value \"N\" -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKLM:\\SOFTWARE\\Microsoft\\Dfrg\\BootOptimizeFunction\" -Name Enable -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "boot"
+                                ]
+                   },
+                   {
+                       "id":  "storage_sense_off",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy\" -Name \"01\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "NVMe",
+                       "description":  "Prevents automatic cleanup during gaming.",
+                       "type":  "registry",
+                       "name":  "Disable Storage Sense",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy\" -Name \"01\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\StorageSense\\Parameters\\StoragePolicy\" -Name 01 -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "storage"
+                                ]
+                   },
+                   {
+                       "id":  "nvme_power_policy",
+                       "risk":  "Medium",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_DISK 0b2d69d7-a2a1-449c-9680-f91c70521c60 0; powercfg /setactive scheme_current",
+                       "category":  "NVMe",
+                       "description":  "Sets disk/NVMe power policy for performance (where exposed).",
+                       "type":  "powercfg",
+                       "name":  "NVMe Primary Power State Transition disable",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_DISK 0b2d69d7-a2a1-449c-9680-f91c70521c60 1; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_DISK 0b2d69d7-a2a1-449c-9680-f91c70521c60",
+                       "tags":  [
+                                    "nvme"
+                                ]
+                   },
+                   {
+                       "id":  "pcie_aspm_off",
+                       "risk":  "Medium",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_PCIEXPRESS ASPM 0; powercfg /setactive scheme_current",
+                       "category":  "NVMe",
+                       "description":  "Disables PCIe power saving for GPU/NVMe latency.",
+                       "type":  "powercfg",
+                       "name":  "PCIe link state power management OFF",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_PCIEXPRESS ASPM 1; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_PCIEXPRESS ASPM",
+                       "tags":  [
+                                    "gpu",
+                                    "nvme",
+                                    "latency"
+                                ]
+                   },
+                   {
+                       "id":  "net_throttle_off",
+                       "risk":  "Medium",
+                       "apply":  "New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" -Name \"NetworkThrottlingIndex\" -PropertyType DWord -Value 0xffffffff -Force | Out-Null",
+                       "category":  "Network",
+                       "description":  "Disables network throttling during multimedia/gaming.",
+                       "type":  "registry",
+                       "name":  "Disable NetworkThrottlingIndex",
+                       "rollback":  "New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" -Name \"NetworkThrottlingIndex\" -PropertyType DWord -Value 10 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\Multimedia\\SystemProfile\" -Name NetworkThrottlingIndex",
+                       "tags":  [
+                                    "network",
+                                    "latency"
+                                ]
+                   },
+                   {
+                       "id":  "net_autotuning_normal",
+                       "risk":  "Low",
+                       "apply":  "netsh int tcp set global autotuninglevel=normal",
+                       "category":  "Network",
+                       "description":  "Sets TCP autotuning to normal.",
+                       "type":  "command",
+                       "name":  "TCP autotuning normal",
+                       "rollback":  "netsh int tcp set global autotuninglevel=normal",
+                       "check":  "netsh int tcp show global",
+                       "tags":  [
+                                    "network"
+                                ]
+                   },
+                   {
+                       "id":  "net_ecn_disable",
+                       "risk":  "Low",
+                       "apply":  "netsh int tcp set global ecncapability=disabled",
+                       "category":  "Network",
+                       "description":  "Disables ECN for compatibility.",
+                       "type":  "command",
+                       "name":  "Disable ECN",
+                       "rollback":  "netsh int tcp set global ecncapability=default",
+                       "check":  "netsh int tcp show global",
+                       "tags":  [
+                                    "network"
+                                ]
+                   },
+                   {
+                       "id":  "net_rss_enable",
+                       "risk":  "Low",
+                       "apply":  "netsh int tcp set global rss=enabled",
+                       "category":  "Network",
+                       "description":  "Enables Receive Side Scaling.",
+                       "type":  "command",
+                       "name":  "Enable RSS",
+                       "rollback":  "netsh int tcp set global rss=enabled",
+                       "check":  "netsh int tcp show global",
+                       "tags":  [
+                                    "network"
+                                ]
+                   },
+                   {
+                       "id":  "net_chimney_disable",
+                       "risk":  "Low",
+                       "apply":  "netsh int tcp set global chimney=disabled 2\u003e$null; \"ok\"",
+                       "category":  "Network",
+                       "description":  "Disables deprecated chimney offload if present.",
+                       "type":  "command",
+                       "name":  "Disable TCP Chimney (legacy)",
+                       "rollback":  "netsh int tcp set global chimney=default 2\u003e$null; \"ok\"",
+                       "check":  "netsh int tcp show global",
+                       "tags":  [
+                                    "network"
+                                ]
+                   },
+                   {
+                       "id":  "net_qos_limit",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Psched\" -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Psched\" -Name \"NonBestEffortLimit\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "Network",
+                       "description":  "Sets NonBestEffortLimit to 0 in policy.",
+                       "type":  "registry",
+                       "name":  "Remove QoS bandwidth limit (policy)",
+                       "rollback":  "Remove-ItemProperty -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Psched\" -Name \"NonBestEffortLimit\" -ErrorAction SilentlyContinue",
+                       "check":  "Get-ItemProperty \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Psched\" -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "network"
+                                ]
+                   },
+                   {
+                       "id":  "net_dns_flush",
+                       "risk":  "Low",
+                       "apply":  "ipconfig /flushdns",
+                       "category":  "Network",
+                       "description":  "One-shot DNS flush.",
+                       "type":  "command",
+                       "name":  "Flush DNS cache",
+                       "rollback":  "Write-Output \"No rollback needed.\"",
+                       "check":  "Write-Output \"One-shot\"",
+                       "tags":  [
+                                    "network"
+                                ]
+                   },
+                   {
+                       "id":  "net_winsock_reset",
+                       "risk":  "High",
+                       "apply":  "netsh winsock reset",
+                       "category":  "Network",
+                       "description":  "Resets Winsock (reboot may be needed).",
+                       "type":  "command",
+                       "name":  "Reset Winsock catalog",
+                       "rollback":  "Write-Output \"No automatic rollback.\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "network"
+                                ]
+                   },
+                   {
+                       "id":  "net_ip_reset",
+                       "risk":  "High",
+                       "apply":  "netsh int ip reset",
+                       "category":  "Network",
+                       "description":  "Resets IP stack (reboot required).",
+                       "type":  "command",
+                       "name":  "Reset TCP/IP stack",
+                       "rollback":  "Write-Output \"No automatic rollback.\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "network"
+                                ]
+                   },
+                   {
+                       "id":  "net_nagle_note",
+                       "risk":  "Info",
+                       "apply":  "Write-Output \"Manual: set TcpAckFrequency=1 and TCPNoDelay=1 under HKLM:\\SYSTEM\\CurrentControlSet\\Services\\Tcpip\\Parameters\\Interfaces\\\u003ciface\u003e.\"",
+                       "category":  "Network",
+                       "description":  "Shows path for TcpAckFrequency/TCPNoDelay per interface (manual, interface-specific).",
+                       "type":  "note",
+                       "name":  "Disable Nagle (manual per-interface)",
+                       "rollback":  "Write-Output \"Manual rollback.\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "network",
+                                    "rust"
+                                ]
+                   },
+                   {
+                       "id":  "net_adapter_power",
+                       "risk":  "Info",
+                       "apply":  "devmgmt.msc",
+                       "category":  "Network",
+                       "description":  "Disable adapter power saving manually in Device Manager.",
+                       "type":  "note",
+                       "name":  "Open Device Manager (adapter power saving)",
+                       "rollback":  "Write-Output \"Manual\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "network"
+                                ]
+                   },
+                   {
+                       "id":  "svc_sysmain_off",
+                       "risk":  "Medium",
+                       "apply":  "Stop-Service SysMain -Force -ErrorAction SilentlyContinue; Set-Service SysMain -StartupType Disabled",
+                       "category":  "Services",
+                       "description":  "Disables SysMain service.",
+                       "type":  "service",
+                       "name":  "Disable SysMain",
+                       "rollback":  "Set-Service SysMain -StartupType Automatic; Start-Service SysMain -ErrorAction SilentlyContinue",
+                       "check":  "Get-Service SysMain -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services"
+                                ]
+                   },
+                   {
+                       "id":  "svc_sysmain_on",
+                       "risk":  "Low",
+                       "apply":  "Set-Service SysMain -StartupType Automatic -ErrorAction SilentlyContinue; Start-Service SysMain -ErrorAction SilentlyContinue; \"SysMain enabled\"",
+                       "category":  "Services",
+                       "description":  "Restores SysMain.",
+                       "type":  "service",
+                       "name":  "Enable SysMain (rollback)",
+                       "rollback":  "Set-Service SysMain -StartupType Disabled -ErrorAction SilentlyContinue",
+                       "check":  "Get-Service SysMain -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services"
+                                ]
+                   },
+                   {
+                       "id":  "svc_wsearch_off",
+                       "risk":  "Medium",
+                       "apply":  "Stop-Service WSearch -Force -ErrorAction SilentlyContinue; Set-Service WSearch -StartupType Disabled",
+                       "category":  "Services",
+                       "description":  "Disables indexing/search service (tradeoff: slower search).",
+                       "type":  "service",
+                       "name":  "Disable Windows Search",
+                       "rollback":  "Set-Service WSearch -StartupType AutomaticDelayedStart; Start-Service WSearch -ErrorAction SilentlyContinue",
+                       "check":  "Get-Service WSearch -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services"
+                                ]
+                   },
+                   {
+                       "id":  "svc_xbox_auth",
+                       "risk":  "Medium",
+                       "apply":  "Stop-Service XblAuthManager -Force -ErrorAction SilentlyContinue; Set-Service XblAuthManager -StartupType Disabled",
+                       "category":  "Services",
+                       "description":  "Disables Xbox auth service if you do not use Xbox features.",
+                       "type":  "service",
+                       "name":  "Disable Xbox Live Auth Manager",
+                       "rollback":  "Set-Service XblAuthManager -StartupType Manual",
+                       "check":  "Get-Service XblAuthManager -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services",
+                                    "xbox"
+                                ]
+                   },
+                   {
+                       "id":  "svc_xbox_save",
+                       "risk":  "Medium",
+                       "apply":  "Stop-Service XblGameSave -Force -ErrorAction SilentlyContinue; Set-Service XblGameSave -StartupType Disabled",
+                       "category":  "Services",
+                       "description":  "Disables Xbox save service.",
+                       "type":  "service",
+                       "name":  "Disable Xbox Live Game Save",
+                       "rollback":  "Set-Service XblGameSave -StartupType Manual",
+                       "check":  "Get-Service XblGameSave -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services",
+                                    "xbox"
+                                ]
+                   },
+                   {
+                       "id":  "svc_xbox_net",
+                       "risk":  "Medium",
+                       "apply":  "Stop-Service XboxNetApiSvc -Force -ErrorAction SilentlyContinue; Set-Service XboxNetApiSvc -StartupType Disabled",
+                       "category":  "Services",
+                       "description":  "Disables Xbox networking service.",
+                       "type":  "service",
+                       "name":  "Disable Xbox Networking",
+                       "rollback":  "Set-Service XboxNetApiSvc -StartupType Manual",
+                       "check":  "Get-Service XboxNetApiSvc -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services",
+                                    "xbox"
+                                ]
+                   },
+                   {
+                       "id":  "svc_diagtrack",
+                       "risk":  "Medium",
+                       "apply":  "Stop-Service DiagTrack -Force -ErrorAction SilentlyContinue; Set-Service DiagTrack -StartupType Disabled",
+                       "category":  "Services",
+                       "description":  "Disables Connected User Experiences and Telemetry (review privacy/needs).",
+                       "type":  "service",
+                       "name":  "Disable DiagTrack",
+                       "rollback":  "Set-Service DiagTrack -StartupType Automatic; Start-Service DiagTrack -ErrorAction SilentlyContinue",
+                       "check":  "Get-Service DiagTrack -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services",
+                                    "privacy"
+                                ]
+                   },
+                   {
+                       "id":  "svc_spooler",
+                       "risk":  "Medium",
+                       "apply":  "Stop-Service Spooler -Force -ErrorAction SilentlyContinue; Set-Service Spooler -StartupType Disabled",
+                       "category":  "Services",
+                       "description":  "Saves resources when no printer is used.",
+                       "type":  "service",
+                       "name":  "Disable Print Spooler (if no printer)",
+                       "rollback":  "Set-Service Spooler -StartupType Automatic; Start-Service Spooler -ErrorAction SilentlyContinue",
+                       "check":  "Get-Service Spooler -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services"
+                                ]
+                   },
+                   {
+                       "id":  "svc_mapsbroker",
+                       "risk":  "Low",
+                       "apply":  "Stop-Service MapsBroker -Force -ErrorAction SilentlyContinue; Set-Service MapsBroker -StartupType Disabled",
+                       "category":  "Services",
+                       "description":  "Disables MapsBroker if not used.",
+                       "type":  "service",
+                       "name":  "Disable Downloaded Maps Manager",
+                       "rollback":  "Set-Service MapsBroker -StartupType AutomaticDelayedStart",
+                       "check":  "Get-Service MapsBroker -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services"
+                                ]
+                   },
+                   {
+                       "id":  "svc_fax",
+                       "risk":  "Low",
+                       "apply":  "Stop-Service Fax -Force -ErrorAction SilentlyContinue; Set-Service Fax -StartupType Disabled",
+                       "category":  "Services",
+                       "description":  "Disables Fax.",
+                       "type":  "service",
+                       "name":  "Disable Fax service",
+                       "rollback":  "Set-Service Fax -StartupType Manual",
+                       "check":  "Get-Service Fax -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services"
+                                ]
+                   },
+                   {
+                       "id":  "svc_remote_registry",
+                       "risk":  "Low",
+                       "apply":  "Stop-Service RemoteRegistry -Force -ErrorAction SilentlyContinue; Set-Service RemoteRegistry -StartupType Disabled",
+                       "category":  "Services",
+                       "description":  "Security/perf: disables remote registry.",
+                       "type":  "service",
+                       "name":  "Disable Remote Registry",
+                       "rollback":  "Set-Service RemoteRegistry -StartupType Disabled",
+                       "check":  "Get-Service RemoteRegistry -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services",
+                                    "security"
+                                ]
+                   },
+                   {
+                       "id":  "svc_retail_demo",
+                       "risk":  "Low",
+                       "apply":  "Stop-Service RetailDemo -Force -ErrorAction SilentlyContinue; Set-Service RetailDemo -StartupType Disabled",
+                       "category":  "Services",
+                       "description":  "Disables RetailDemo.",
+                       "type":  "service",
+                       "name":  "Disable Retail Demo service",
+                       "rollback":  "Set-Service RetailDemo -StartupType Manual",
+                       "check":  "Get-Service RetailDemo -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services"
+                                ]
+                   },
+                   {
+                       "id":  "svc_wisvc",
+                       "risk":  "Low",
+                       "apply":  "Stop-Service wisvc -Force -ErrorAction SilentlyContinue; Set-Service wisvc -StartupType Disabled",
+                       "category":  "Services",
+                       "description":  "Disable Insider service if not used.",
+                       "type":  "service",
+                       "name":  "Disable Windows Insider Service",
+                       "rollback":  "Set-Service wisvc -StartupType Manual",
+                       "check":  "Get-Service wisvc -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services"
+                                ]
+                   },
+                   {
+                       "id":  "svc_bits_manual",
+                       "risk":  "Low",
+                       "apply":  "Set-Service BITS -StartupType Manual -ErrorAction SilentlyContinue; \"BITS set to Manual\"",
+                       "category":  "Services",
+                       "description":  "Reduces background transfer aggressiveness while keeping updates possible.",
+                       "type":  "service",
+                       "name":  "Set BITS to manual",
+                       "rollback":  "Set-Service BITS -StartupType AutomaticDelayedStart -ErrorAction SilentlyContinue; \"BITS restored\"",
+                       "check":  "Get-Service BITS -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services"
+                                ]
+                   },
+                   {
+                       "id":  "svc_dosvc_manual",
+                       "risk":  "Low",
+                       "apply":  "Set-Service DoSvc -StartupType Manual -ErrorAction SilentlyContinue; \"DoSvc manual\"",
+                       "category":  "Services",
+                       "description":  "Limits Delivery Optimization background usage.",
+                       "type":  "service",
+                       "name":  "Set Delivery Optimization to manual",
+                       "rollback":  "Set-Service DoSvc -StartupType AutomaticDelayedStart -ErrorAction SilentlyContinue",
+                       "check":  "Get-Service DoSvc -ErrorAction SilentlyContinue | Select Name,Status,StartType",
+                       "tags":  [
+                                    "services"
+                                ]
+                   },
+                   {
+                       "id":  "svc_ceip_tasks",
+                       "risk":  "Medium",
+                       "apply":  "schtasks /Change /TN \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator\" /Disable 2\u003e$null; schtasks /Change /TN \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip\" /Disable 2\u003e$null; \"Done\"",
+                       "category":  "Services",
+                       "description":  "Disables CEIP scheduled tasks.",
+                       "type":  "command",
+                       "name":  "Disable CEIP scheduled tasks",
+                       "rollback":  "schtasks /Change /TN \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator\" /Enable 2\u003e$null; schtasks /Change /TN \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\UsbCeip\" /Enable 2\u003e$null; \"Done\"",
+                       "check":  "schtasks /Query /TN \"\\Microsoft\\Windows\\Customer Experience Improvement Program\\Consolidator\" 2\u003e$null",
+                       "tags":  [
+                                    "privacy"
+                                ]
+                   },
+                   {
+                       "id":  "ui_transparency_off",
+                       "risk":  "Low",
+                       "apply":  "New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" -Name \"EnableTransparency\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "UI",
+                       "description":  "Reduces DWM composition overhead slightly.",
+                       "type":  "registry",
+                       "name":  "Disable transparency effects",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" -Name \"EnableTransparency\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize\" -Name EnableTransparency",
+                       "tags":  [
+                                    "ui"
+                                ]
+                   },
+                   {
+                       "id":  "ui_animations_off",
+                       "risk":  "Low",
+                       "apply":  "New-ItemProperty -Path \"HKCU:\\Control Panel\\Desktop\\WindowMetrics\" -Name \"MinAnimate\" -PropertyType String -Value \"0\" -Force | Out-Null",
+                       "category":  "UI",
+                       "description":  "Speeds up UI interactions.",
+                       "type":  "registry",
+                       "name":  "Disable window animations",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\Control Panel\\Desktop\\WindowMetrics\" -Name \"MinAnimate\" -PropertyType String -Value \"1\" -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\Control Panel\\Desktop\\WindowMetrics\" -Name MinAnimate",
+                       "tags":  [
+                                    "ui"
+                                ]
+                   },
+                   {
+                       "id":  "ui_background_apps",
+                       "risk":  "Medium",
+                       "apply":  "New-Item -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications\" -Name \"GlobalUserDisabled\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "category":  "UI",
+                       "description":  "Prevents UWP apps from running in background.",
+                       "type":  "registry",
+                       "name":  "Disable background apps (global)",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications\" -Name \"GlobalUserDisabled\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\BackgroundAccessApplications\" -Name GlobalUserDisabled",
+                       "tags":  [
+                                    "ui",
+                                    "background"
+                                ]
+                   },
+                   {
+                       "id":  "ui_tips_off",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" -Name \"SubscribedContent-338389Enabled\" -PropertyType DWord -Value 0 -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" -Name \"SoftLandingEnabled\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "UI",
+                       "description":  "Reduces background suggestions.",
+                       "type":  "registry",
+                       "name":  "Disable Windows tips/suggestions",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" -Name \"SubscribedContent-338389Enabled\" -PropertyType DWord -Value 1 -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" -Name \"SoftLandingEnabled\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager\" -Name SoftLandingEnabled",
+                       "tags":  [
+                                    "ui"
+                                ]
+                   },
+                   {
+                       "id":  "ui_game_bar_off",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKCU:\\Software\\Microsoft\\GameBar\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\GameBar\" -Name \"UseNexusForGameBarEnabled\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "UI",
+                       "description":  "Disables Game Bar overlay.",
+                       "type":  "registry",
+                       "name":  "Disable Xbox Game Bar",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\GameBar\" -Name \"UseNexusForGameBarEnabled\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\Software\\Microsoft\\GameBar\" -Name UseNexusForGameBarEnabled -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "ui",
+                                    "xbox"
+                                ]
+                   },
+                   {
+                       "id":  "ui_startup_delay",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize\" -Name \"StartupDelayInMSec\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "UI",
+                       "description":  "Removes startup app delay.",
+                       "type":  "registry",
+                       "name":  "Disable startup delay",
+                       "rollback":  "Remove-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize\" -Name \"StartupDelayInMSec\" -ErrorAction SilentlyContinue",
+                       "check":  "Get-ItemProperty \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize\" -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "boot"
+                                ]
+                   },
+                   {
+                       "id":  "ui_notifications_off",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\" -Name \"ToastEnabled\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "UI",
+                       "description":  "Turns off toast notifications.",
+                       "type":  "registry",
+                       "name":  "Disable toast notifications",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\" -Name \"ToastEnabled\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\PushNotifications\" -Name ToastEnabled",
+                       "tags":  [
+                                    "ui"
+                                ]
+                   },
+                   {
+                       "id":  "input_mouse_accel",
+                       "risk":  "Low",
+                       "apply":  "New-ItemProperty -Path \"HKCU:\\Control Panel\\Mouse\" -Name \"MouseSpeed\" -PropertyType String -Value \"0\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Control Panel\\Mouse\" -Name \"MouseThreshold1\" -PropertyType String -Value \"0\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Control Panel\\Mouse\" -Name \"MouseThreshold2\" -PropertyType String -Value \"0\" -Force | Out-Null",
+                       "category":  "Input",
+                       "description":  "Sets raw-feeling mouse movement (Enhance Pointer Precision off).",
+                       "type":  "registry",
+                       "name":  "Disable mouse acceleration",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\Control Panel\\Mouse\" -Name \"MouseSpeed\" -PropertyType String -Value \"1\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Control Panel\\Mouse\" -Name \"MouseThreshold1\" -PropertyType String -Value \"6\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Control Panel\\Mouse\" -Name \"MouseThreshold2\" -PropertyType String -Value \"10\" -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\Control Panel\\Mouse\" | Select MouseSpeed,MouseThreshold1,MouseThreshold2",
+                       "tags":  [
+                                    "input"
+                                ]
+                   },
+                   {
+                       "id":  "input_keyboard_speed",
+                       "risk":  "Low",
+                       "apply":  "New-ItemProperty -Path \"HKCU:\\Control Panel\\Keyboard\" -Name \"KeyboardDelay\" -PropertyType String -Value \"0\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Control Panel\\Keyboard\" -Name \"KeyboardSpeed\" -PropertyType String -Value \"31\" -Force | Out-Null",
+                       "category":  "Input",
+                       "description":  "Sets keyboard repeat rate for snappier input.",
+                       "type":  "registry",
+                       "name":  "Keyboard repeat faster",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\Control Panel\\Keyboard\" -Name \"KeyboardDelay\" -PropertyType String -Value \"1\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Control Panel\\Keyboard\" -Name \"KeyboardSpeed\" -PropertyType String -Value \"31\" -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\Control Panel\\Keyboard\" | Select KeyboardDelay,KeyboardSpeed",
+                       "tags":  [
+                                    "input"
+                                ]
+                   },
+                   {
+                       "id":  "ui_visual_fx",
+                       "risk":  "Info",
+                       "apply":  "SystemPropertiesPerformance.exe",
+                       "category":  "UI",
+                       "description":  "Opens Performance Options to set Best performance.",
+                       "type":  "note",
+                       "name":  "Visual effects: best performance hint",
+                       "rollback":  "Write-Output \"Manual\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "ui"
+                                ]
+                   },
+                   {
+                       "id":  "pwr_usb_suspend",
+                       "risk":  "Low",
+                       "apply":  "powercfg /setacvalueindex scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 0; powercfg /setactive scheme_current",
+                       "category":  "Power",
+                       "description":  "Prevents USB devices from sleeping.",
+                       "type":  "powercfg",
+                       "name":  "Disable USB selective suspend",
+                       "rollback":  "powercfg /setacvalueindex scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226 1; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 48e6b7a6-50f5-4782-a5d4-53bb8f07e226",
+                       "tags":  [
+                                    "usb",
+                                    "latency"
+                                ]
+                   },
+                   {
+                       "id":  "pwr_usb3_link",
+                       "risk":  "Low",
+                       "apply":  "powercfg /setacvalueindex scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 d4e98f31-5ffe-4ce1-be31-1b38b384c009 0; powercfg /setactive scheme_current",
+                       "category":  "Power",
+                       "description":  "Disables USB 3 link power management.",
+                       "type":  "powercfg",
+                       "name":  "Disable USB 3 Link Power Management",
+                       "rollback":  "powercfg /setacvalueindex scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 d4e98f31-5ffe-4ce1-be31-1b38b384c009 1; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current 2a737441-1930-4402-8d77-b2bebba308a3 d4e98f31-5ffe-4ce1-be31-1b38b384c009",
+                       "tags":  [
+                                    "usb"
+                                ]
+                   },
+                   {
+                       "id":  "pwr_sleep_off",
+                       "risk":  "Low",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_SLEEP STANDBYIDLE 0; powercfg /setactive scheme_current",
+                       "category":  "Power",
+                       "description":  "Prevents system sleep on AC.",
+                       "type":  "powercfg",
+                       "name":  "Disable sleep timeout (AC)",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_SLEEP STANDBYIDLE 30; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_SLEEP STANDBYIDLE",
+                       "tags":  [
+                                    "power"
+                                ]
+                   },
+                   {
+                       "id":  "pwr_hibernate_timeout",
+                       "risk":  "Low",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_SLEEP HIBERNATEIDLE 0; powercfg /setactive scheme_current",
+                       "category":  "Power",
+                       "description":  "Prevents hibernate on AC.",
+                       "type":  "powercfg",
+                       "name":  "Disable hibernate timeout (AC)",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_SLEEP HIBERNATEIDLE 0; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_SLEEP HIBERNATEIDLE",
+                       "tags":  [
+                                    "power"
+                                ]
+                   },
+                   {
+                       "id":  "pwr_display_never",
+                       "risk":  "Low",
+                       "apply":  "powercfg /setacvalueindex scheme_current SUB_VIDEO VIDEOIDLE 0; powercfg /setactive scheme_current",
+                       "category":  "Power",
+                       "description":  "Keeps display awake on AC (optional).",
+                       "type":  "powercfg",
+                       "name":  "Display timeout never (AC)",
+                       "rollback":  "powercfg /setacvalueindex scheme_current SUB_VIDEO VIDEOIDLE 600; powercfg /setactive scheme_current",
+                       "check":  "powercfg /query scheme_current SUB_VIDEO VIDEOIDLE",
+                       "tags":  [
+                                    "power"
+                                ]
+                   },
+                   {
+                       "id":  "rust_priority_high",
+                       "risk":  "Medium",
+                       "apply":  "$p=Get-Process -Name \"RustClient\",\"Rust\" -ErrorAction SilentlyContinue; if($p){ $p | ForEach-Object { $_.PriorityClass=\"High\" }; \"Priority set\" } else { \"Rust process not running\" }",
+                       "category":  "Rust",
+                       "description":  "Sets RustClient.exe / Rust.exe priority to High when running.",
+                       "type":  "command",
+                       "name":  "Set Rust process priority High",
+                       "rollback":  "$p=Get-Process -Name \"RustClient\",\"Rust\" -ErrorAction SilentlyContinue; if($p){ $p | ForEach-Object { $_.PriorityClass=\"Normal\" }; \"Priority reset\" } else { \"Rust process not running\" }",
+                       "check":  "Get-Process -Name \"RustClient\",\"Rust\" -ErrorAction SilentlyContinue | Select Name,PriorityClass",
+                       "tags":  [
+                                    "rust",
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "rust_affinity_note",
+                       "risk":  "Info",
+                       "apply":  "Write-Output \"Open Task Manager \u003e Details \u003e RustClient.exe \u003e Set affinity.\"",
+                       "category":  "Rust",
+                       "description":  "Use Task Manager/Process Lasso to set affinity. Nexus shows cores for manual tuning.",
+                       "type":  "note",
+                       "name":  "Rust CPU affinity (manual)",
+                       "rollback":  "Write-Output \"Manual\"",
+                       "check":  "Get-Process -Name \"RustClient\",\"Rust\" -ErrorAction SilentlyContinue | Select Name,ProcessorAffinity",
+                       "tags":  [
+                                    "rust",
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "rust_launch_options",
+                       "risk":  "Info",
+                       "apply":  "Write-Output \"Recommended (test per system): -high -maxMem=16384 -malloc=system -force-feature-level-11-0 -cpuCount=8 -exThreads=8 -gc.buffer 4096\"; Write-Output \"Adjust -maxMem/-cpuCount/-exThreads to your PC.\"",
+                       "category":  "Rust",
+                       "description":  "Displays safe launch options for Rust (adjust to your PC).",
+                       "type":  "note",
+                       "name":  "Show recommended Steam launch options",
+                       "rollback":  "Write-Output \"No rollback.\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "rust"
+                                ]
+                   },
+                   {
+                       "id":  "rust_clear_cache",
+                       "risk":  "Medium",
+                       "apply":  "Remove-Item \"$env:LOCALAPPDATALOW\\Facepunch Studios LTD\\Rust\\output_log*.txt\" -Force -ErrorAction SilentlyContinue; Remove-Item \"$env:LOCALAPPDATALOW\\Facepunch Studios LTD\\Rust\\*.log\" -Force -ErrorAction SilentlyContinue; \"Rust logs/cache cleaned (safe subset)\"",
+                       "category":  "Rust",
+                       "description":  "Clears Rust logs and temp cache files (cache rebuilds on next run).",
+                       "type":  "command",
+                       "name":  "Clear Rust cache/logs (safe)",
+                       "rollback":  "Write-Output \"No rollback.\"",
+                       "check":  "Test-Path \"$env:LOCALAPPDATALOW\\Facepunch Studios LTD\\Rust\"",
+                       "tags":  [
+                                    "rust",
+                                    "cleanup"
+                                ]
+                   },
+                   {
+                       "id":  "rust_verify_files",
+                       "risk":  "Info",
+                       "apply":  "Start-Process \"steam://validate/252490\"",
+                       "category":  "Rust",
+                       "description":  "Opens Steam verify dialog for Rust (252490).",
+                       "type":  "note",
+                       "name":  "Open Steam verify for Rust",
+                       "rollback":  "Write-Output \"No rollback.\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "rust"
+                                ]
+                   },
+                   {
+                       "id":  "rust_net_reset",
+                       "risk":  "High",
+                       "apply":  "netsh winsock reset; netsh int ip reset; Write-Output \"Reboot required.\"",
+                       "category":  "Rust",
+                       "description":  "Winsock/TCP reset (requires reboot).",
+                       "type":  "command",
+                       "name":  "Reset network stack (ping issues)",
+                       "rollback":  "Write-Output \"No automatic rollback; use system restore point.\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "rust",
+                                    "network"
+                                ]
+                   },
+                   {
+                       "id":  "rust_power_plan",
+                       "risk":  "Low",
+                       "apply":  "powercfg -duplicatescheme e9a42b02-d5df-448d-aa00-03f14749eb61 2\u003e$null; powercfg /setactive e9a42b02-d5df-448d-aa00-03f14749eb61",
+                       "category":  "Rust",
+                       "description":  "Activates Ultimate/High performance for Rust sessions.",
+                       "type":  "powercfg",
+                       "name":  "Apply Ultimate Performance plan",
+                       "rollback":  "powercfg /setactive 381b4222-f694-41f0-9685-ff5bb260df2e",
+                       "check":  "powercfg /getactivescheme",
+                       "tags":  [
+                                    "rust"
+                                ]
+                   },
+                   {
+                       "id":  "rust_gpu_pref",
+                       "risk":  "Info",
+                       "apply":  "Start-Process \"ms-settings:display-advancedgraphics\"",
+                       "category":  "Rust",
+                       "description":  "Opens Windows graphics settings to set Rust.exe to High performance.",
+                       "type":  "note",
+                       "name":  "Open Graphics settings for Rust.exe",
+                       "rollback":  "Write-Output \"Manual\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "rust",
+                                    "gpu"
+                                ]
+                   },
+                   {
+                       "id":  "rust_steam_priority",
+                       "risk":  "Low",
+                       "apply":  "$p=Get-Process -Name \"steam\" -ErrorAction SilentlyContinue; if($p){ $p | ForEach-Object { $_.PriorityClass=\"High\" }; \"Steam priority set\" } else { \"Steam not running\" }",
+                       "category":  "Rust",
+                       "description":  "Sets steam.exe priority to High while gaming.",
+                       "type":  "command",
+                       "name":  "Set Steam priority High (optional)",
+                       "rollback":  "$p=Get-Process -Name \"steam\" -ErrorAction SilentlyContinue; if($p){ $p | ForEach-Object { $_.PriorityClass=\"Normal\" }; \"Steam priority reset\" } else { \"Steam not running\" }",
+                       "check":  "Get-Process -Name \"steam\" -ErrorAction SilentlyContinue | Select Name,PriorityClass",
+                       "tags":  [
+                                    "rust"
+                                ]
+                   },
+                   {
+                       "id":  "rust_clean_temp",
+                       "risk":  "Low",
+                       "apply":  "Remove-Item -Path \"$env:TEMP\\*\" -Recurse -Force -ErrorAction SilentlyContinue; \"Temp cleaned\"",
+                       "category":  "Rust",
+                       "description":  "Cleans user temp files.",
+                       "type":  "command",
+                       "name":  "Clean temp files",
+                       "rollback":  "Write-Output \"No rollback.\"",
+                       "check":  "Write-Output \"One-shot\"",
+                       "tags":  [
+                                    "rust",
+                                    "cleanup"
+                                ]
+                   },
+                   {
+                       "id":  "safe_restore_point",
+                       "risk":  "Low",
+                       "apply":  "Checkpoint-Computer -Description \"NexusOptimizer\" -RestorePointType \"MODIFY_SETTINGS\" -ErrorAction Stop; \"Restore point created\"",
+                       "category":  "Safety",
+                       "description":  "Creates a restore point before tweaks.",
+                       "type":  "command",
+                       "name":  "Create System Restore Point",
+                       "rollback":  "Write-Output \"Use System Restore to rollback.\"",
+                       "check":  "Get-ComputerRestorePoint -ErrorAction SilentlyContinue | Select-Object -Last 1",
+                       "tags":  [
+                                    "safety"
+                                ]
+                   },
+                   {
+                       "id":  "safe_sfc_scan",
+                       "risk":  "Low",
+                       "apply":  "sfc /scannow",
+                       "category":  "Safety",
+                       "description":  "Runs System File Checker.",
+                       "type":  "command",
+                       "name":  "Run SFC scan",
+                       "rollback":  "Write-Output \"No rollback.\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "safety"
+                                ]
+                   },
+                   {
+                       "id":  "safe_dism_health",
+                       "risk":  "Low",
+                       "apply":  "DISM /Online /Cleanup-Image /RestoreHealth",
+                       "category":  "Safety",
+                       "description":  "Repairs Windows image.",
+                       "type":  "command",
+                       "name":  "DISM RestoreHealth",
+                       "rollback":  "Write-Output \"No rollback.\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "safety"
+                                ]
+                   },
+                   {
+                       "id":  "clean_windows_temp",
+                       "risk":  "Low",
+                       "apply":  "Remove-Item -Path \"C:\\Windows\\Temp\\*\" -Recurse -Force -ErrorAction SilentlyContinue; \"Windows temp cleaned\"",
+                       "category":  "Cleanup",
+                       "description":  "Cleans Windows temp folder.",
+                       "type":  "command",
+                       "name":  "Clean Windows temp",
+                       "rollback":  "Write-Output \"No rollback.\"",
+                       "check":  "Write-Output \"One-shot\"",
+                       "tags":  [
+                                    "cleanup"
+                                ]
+                   },
+                   {
+                       "id":  "clean_user_temp",
+                       "risk":  "Low",
+                       "apply":  "Remove-Item -Path \"$env:TEMP\\*\" -Recurse -Force -ErrorAction SilentlyContinue; \"User temp cleaned\"",
+                       "category":  "Cleanup",
+                       "description":  "Cleans %TEMP%.",
+                       "type":  "command",
+                       "name":  "Clean user temp",
+                       "rollback":  "Write-Output \"No rollback.\"",
+                       "check":  "Write-Output \"One-shot\"",
+                       "tags":  [
+                                    "cleanup"
+                                ]
+                   },
+                   {
+                       "id":  "clean_dx_cache",
+                       "risk":  "Low",
+                       "apply":  "Remove-Item \"$env:LOCALAPPDATA\\D3DSCache\\*\" -Recurse -Force -ErrorAction SilentlyContinue; \"DX shader cache cleared\"",
+                       "category":  "Cleanup",
+                       "description":  "Clears DX shader cache (will rebuild).",
+                       "type":  "command",
+                       "name":  "Clear DirectX shader cache",
+                       "rollback":  "Write-Output \"No rollback.\"",
+                       "check":  "Test-Path \"$env:LOCALAPPDATA\\D3DSCache\"",
+                       "tags":  [
+                                    "cleanup",
+                                    "gpu"
+                                ]
+                   },
+                   {
+                       "id":  "clean_update_cache",
+                       "risk":  "Medium",
+                       "apply":  "Stop-Service wuauserv -Force -ErrorAction SilentlyContinue; Remove-Item \"C:\\Windows\\SoftwareDistribution\\Download\\*\" -Recurse -Force -ErrorAction SilentlyContinue; Start-Service wuauserv -ErrorAction SilentlyContinue; \"Windows Update cache cleared\"",
+                       "category":  "Cleanup",
+                       "description":  "Clears SoftwareDistribution Download cache (safe when updates not installing).",
+                       "type":  "command",
+                       "name":  "Clear Windows Update download cache",
+                       "rollback":  "Write-Output \"No rollback.\"",
+                       "check":  "Write-Output \"One-shot\"",
+                       "tags":  [
+                                    "cleanup"
+                                ]
+                   },
+                   {
+                       "id":  "clean_recycle_bin",
+                       "risk":  "Low",
+                       "apply":  "Clear-RecycleBin -Force -ErrorAction SilentlyContinue; \"Recycle Bin emptied\"",
+                       "category":  "Cleanup",
+                       "description":  "Empties Recycle Bin for all drives.",
+                       "type":  "command",
+                       "name":  "Empty Recycle Bin",
+                       "rollback":  "Write-Output \"No rollback.\"",
+                       "check":  "Write-Output \"One-shot\"",
+                       "tags":  [
+                                    "cleanup"
+                                ]
+                   },
+                   {
+                       "id":  "clean_prefetch_note",
+                       "risk":  "Info",
+                       "apply":  "Start-Process explorer.exe \"C:\\Windows\\Prefetch\"",
+                       "category":  "Cleanup",
+                       "description":  "Prefetch cleanup is optional; Windows manages it. Open folder manually if needed.",
+                       "type":  "note",
+                       "name":  "Prefetch cleanup (manual)",
+                       "rollback":  "Write-Output \"Manual\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "cleanup"
+                                ]
+                   },
+                   {
+                       "id":  "sys_power_throttling_off",
+                       "risk":  "Medium",
+                       "apply":  "New-Item -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling\" -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling\" -Name \"PowerThrottlingOff\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "category":  "CPU",
+                       "description":  "Disables Windows power throttling for foreground apps.",
+                       "type":  "registry",
+                       "name":  "Disable Power Throttling",
+                       "rollback":  "Remove-ItemProperty -Path \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling\" -Name \"PowerThrottlingOff\" -ErrorAction SilentlyContinue",
+                       "check":  "Get-ItemProperty \"HKLM:\\SYSTEM\\CurrentControlSet\\Control\\Power\\PowerThrottling\" -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "cpu",
+                                    "latency"
+                                ]
+                   },
+                   {
+                       "id":  "sys_game_bar_policy",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR\" -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR\" -Name \"AllowGameDVR\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "Services",
+                       "description":  "Policy disable for background recording.",
+                       "type":  "registry",
+                       "name":  "Disable GameDVR policy",
+                       "rollback":  "Remove-ItemProperty -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR\" -Name \"AllowGameDVR\" -ErrorAction SilentlyContinue",
+                       "check":  "Get-ItemProperty \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\GameDVR\" -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "dvr"
+                                ]
+                   },
+                   {
+                       "id":  "sys_edge_background",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\MicrosoftEdge\\Main\" -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\MicrosoftEdge\\Main\" -Name \"AllowPrelaunch\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "UI",
+                       "description":  "Prevents Edge background prelaunch.",
+                       "type":  "registry",
+                       "name":  "Disable Edge background startup (policy)",
+                       "rollback":  "Remove-ItemProperty -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\MicrosoftEdge\\Main\" -Name \"AllowPrelaunch\" -ErrorAction SilentlyContinue",
+                       "check":  "Get-ItemProperty \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\MicrosoftEdge\\Main\" -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "ui"
+                                ]
+                   },
+                   {
+                       "id":  "sys_widgets_off",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" -Name \"TaskbarDa\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "UI",
+                       "description":  "Turns off widgets.",
+                       "type":  "registry",
+                       "name":  "Disable Widgets taskbar feed",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" -Name \"TaskbarDa\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" -Name TaskbarDa",
+                       "tags":  [
+                                    "ui"
+                                ]
+                   },
+                   {
+                       "id":  "sys_chat_off",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" -Force | Out-Null; New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" -Name \"TaskbarMn\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "UI",
+                       "description":  "Hides Chat/Teams consumer icon.",
+                       "type":  "registry",
+                       "name":  "Disable Teams Chat icon",
+                       "rollback":  "New-ItemProperty -Path \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" -Name \"TaskbarMn\" -PropertyType DWord -Value 1 -Force | Out-Null",
+                       "check":  "Get-ItemProperty \"HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced\" -Name TaskbarMn",
+                       "tags":  [
+                                    "ui"
+                                ]
+                   },
+                   {
+                       "id":  "sys_cortana_policy",
+                       "risk":  "Low",
+                       "apply":  "New-Item -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search\" -Force | Out-Null; New-ItemProperty -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search\" -Name \"AllowCortana\" -PropertyType DWord -Value 0 -Force | Out-Null",
+                       "category":  "UI",
+                       "description":  "Disables Cortana via policy.",
+                       "type":  "registry",
+                       "name":  "Disable Cortana policy",
+                       "rollback":  "Remove-ItemProperty -Path \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search\" -Name \"AllowCortana\" -ErrorAction SilentlyContinue",
+                       "check":  "Get-ItemProperty \"HKLM:\\SOFTWARE\\Policies\\Microsoft\\Windows\\Windows Search\" -ErrorAction SilentlyContinue",
+                       "tags":  [
+                                    "ui",
+                                    "privacy"
+                                ]
+                   },
+                   {
+                       "id":  "sys_numa_note",
+                       "risk":  "Info",
+                       "apply":  "Write-Output \"Advanced: verify with coreinfo/Get-ComputerInfo before NUMA changes.\"",
+                       "category":  "CPU",
+                       "description":  "Advanced: verify topology before NUMA changes. No automatic change.",
+                       "type":  "note",
+                       "name":  "NUMA/advanced scheduler note",
+                       "rollback":  "Write-Output \"Manual\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "cpu"
+                                ]
+                   },
+                   {
+                       "id":  "sys_latency_note",
+                       "risk":  "Info",
+                       "apply":  "Write-Output \"Advanced: configure MSI mode / interrupt affinity with trusted tools only.\"",
+                       "category":  "CPU",
+                       "description":  "Advanced: use trusted tools (MSI Utility / Interrupt Affinity Policy Tool) manually.",
+                       "type":  "note",
+                       "name":  "Interrupt affinity / MSI mode note",
+                       "rollback":  "Write-Output \"Manual\"",
+                       "check":  "Write-Output \"Manual\"",
+                       "tags":  [
+                                    "latency"
+                                ]
+                   }
+               ]
+}
