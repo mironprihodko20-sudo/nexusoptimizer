@@ -1,10 +1,10 @@
 {
-    "version":  "1.0.1",
-    "notes":  "Tray mode, snow, color correction and updates.",
+    "version":  "1.0.2",
+    "notes":  "Crosshair tab for Rust: cross, dot, circle, colors and size.",
     "files":  [
                   {
                       "name":  "NexusOptimizer.ps1",
-                      "sha256":  "05da0fd2c1346ebaab8bb4962f63fd3ce31e4e77cbc944c02f9ff9bb478c594d"
+                      "sha256":  "b02eebf2ab328127e9b2d7d503f7f7b31fc7cef1d8545544c57c856c1500d607"
                   },
                   {
                       "name":  "tweaks.json",
