@@ -1,0 +1,22 @@
+﻿{
+    "version":  "1.0.1",
+    "notes":  "Программа запускается в трее рядом с часами, открывается по клику на значок.",
+    "files":  [
+                  {
+                      "name":  "NexusOptimizer.ps1",
+                      "sha256":  "05da0fd2c1346ebaab8bb4962f63fd3ce31e4e77cbc944c02f9ff9bb478c594d"
+                  },
+                  {
+                      "name":  "tweaks.json",
+                      "sha256":  "fb68c28971a7718b45b6d2d880a84d2aca158f21498175384bda7fb8d87b728e"
+                  },
+                  {
+                      "name":  "profiles.json",
+                      "sha256":  "d18c7e4d147fe24598467ebd214b5d7f269af42bac01f9fcd30dba69313c9674"
+                  },
+                  {
+                      "name":  "background.jpg",
+                      "sha256":  "1f35e1a8dec890b013e13a0eb31a5696d906bf0e095e514f028224218bfda62a"
+                  }
+              ]
+}
