@@ -1,0 +1,28 @@
+﻿{
+  "profiles": [
+    {
+      "id": "rust_esports",
+      "name": "Rust eSports (Low Latency)",
+      "description": "Максимум отзывчивости для Rust: питание, планировщик, сеть, фоновые службы. Безопасный профиль.",
+      "tweaks": ["cpu_power_ultimate","cpu_min_processor","cpu_max_processor","cpu_parking_min","cpu_boost","cpu_energy_perf","cpu_energy_perf1","cpu_min_cores1","sys_game_task","sys_mmcss","net_throttle_off","gpu_hags_on","gpu_game_mode_on","gpu_game_dvr_off","gpu_mpo_disable","pcie_aspm_off","nvme_trim","nvme_last_access","nvme_disk_idle_off","pwr_usb_suspend","pwr_usb3_link","ram_disable_sysmain","ui_background_apps","ui_transparency_off","svc_xbox_net","svc_xbox_save","svc_xbox_auth","rust_power_plan","rust_priority_high"]
+    },
+    {
+      "id": "rust_balanced",
+      "name": "Rust Balanced",
+      "description": "Баланс FPS и стабильности. Меньше агрессивных изменений.",
+      "tweaks": ["cpu_power_high","cpu_min_processor","cpu_boost","sys_game_task","sys_mmcss","net_throttle_off","gpu_game_mode_on","gpu_game_dvr_off","nvme_trim","nvme_last_access","pwr_usb_suspend","ui_background_apps","rust_power_plan"]
+    },
+    {
+      "id": "max_performance",
+      "name": "Max Performance (Desktop)",
+      "description": "Агрессивный профиль производительности для мощных ПК с хорошим охлаждением.",
+      "tweaks": ["cpu_power_ultimate","cpu_min_processor","cpu_max_processor","cpu_parking_min","cpu_boost","cpu_throttle_disable","cpu_duty_cycling","cpu_util_smoothing","cpu_energy_perf","sys_timer_resolution","sys_win32_priority","sys_game_task","sys_mmcss","sys_power_throttling_off","net_throttle_off","net_rss_enable","net_autotuning_normal","gpu_hags_on","gpu_game_mode_on","gpu_game_dvr_off","gpu_fso_disable","gpu_vrr_on","pcie_aspm_off","nvme_trim","nvme_last_access","nvme_8dot3","nvme_disk_idle_off","pwr_usb_suspend","pwr_usb3_link","pwr_sleep_off","ram_disable_sysmain","ram_disable_prefetch","ram_svchost_split","ui_background_apps","ui_transparency_off","ui_animations_off","ui_notifications_off"]
+    },
+    {
+      "id": "streaming_safe",
+      "name": "Streaming / Stable",
+      "description": "Для стрима/записи: стабильность, без рискованных твиков таймеров/BCDEdit.",
+      "tweaks": ["cpu_power_high","cpu_min_processor","cpu_boost","sys_mmcss","gpu_game_mode_on","gpu_hags_on","nvme_trim","pwr_usb_suspend","ram_disable_sysmain","ui_background_apps","net_autotuning_normal","net_rss_enable"]
+    }
+  ]
+}
