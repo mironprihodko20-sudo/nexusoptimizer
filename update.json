@@ -1,6 +1,6 @@
 {
     "version":  "1.0.1",
-    "notes":  "Программа запускается в трее, снег, цветокоррекция и обновления.",
+    "notes":  "Tray mode, snow, color correction and updates.",
     "files":  [
                   {
                       "name":  "NexusOptimizer.ps1",
