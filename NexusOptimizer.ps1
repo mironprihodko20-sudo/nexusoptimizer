@@ -849,6 +849,7 @@ $xaml = @"
           <Button x:Name="NavProfiles" Style="{StaticResource NavBtn}" Content="Профили"/>
           <Button x:Name="NavRust" Style="{StaticResource NavBtn}" Content="Дополнительно"/>
           <Button x:Name="NavColor" Style="{StaticResource NavBtn}" Content="Цветокоррекция"/>
+          <Button x:Name="NavCrosshair" Style="{StaticResource NavBtn}" Content="Прицелы"/>
           <Button x:Name="NavBackups" Style="{StaticResource NavBtn}" Content="Настройки"/>
           <Separator Margin="0,10,0,10" Background="#2A2A2A"/>
           <Button x:Name="BtnRestorePoint" Content="Точка восстановления"/>
@@ -1016,6 +1017,47 @@ $xaml = @"
                 <TextBlock x:Name="BrightText" Grid.Column="2" Foreground="#E0E0E0" VerticalAlignment="Center" HorizontalAlignment="Right"/>
               </Grid>
               <Button x:Name="BtnColorReset" Content="Сбросить" Margin="0,18,0,0" HorizontalAlignment="Left"/>
+            </StackPanel>
+          </Border>
+        </Grid>
+        <Grid x:Name="PageCrosshair" Visibility="Collapsed">
+          <Border Background="#00000000" CornerRadius="14" Padding="14">
+            <StackPanel>
+              <TextBlock Text="Прицелы" Foreground="#FFFFFF" FontSize="22" FontWeight="Bold"/>
+              <TextBlock Text="Прицел показывается поверх экрана. В Rust включите режим «Без рамки» (borderless): в полноэкранном режиме прицел не виден." Foreground="#A3A3A3" TextWrapping="Wrap" Margin="0,4,0,14"/>
+              <TextBlock Text="Тип" Foreground="#E0E0E0"/>
+              <WrapPanel Margin="0,6,0,12">
+                <Button x:Name="BtnXhCross" Content="Крест" Margin="0,0,8,8"/>
+                <Button x:Name="BtnXhDot" Content="Точка" Margin="0,0,8,8"/>
+                <Button x:Name="BtnXhCircle" Content="Круг" Margin="0,0,8,8"/>
+                <Button x:Name="BtnXhBoth" Content="Крест + точка" Margin="0,0,8,8"/>
+              </WrapPanel>
+              <TextBlock Text="Цвет" Foreground="#E0E0E0"/>
+              <WrapPanel Margin="0,6,0,12">
+                <Button x:Name="BtnXhRed" Content="Красный" Margin="0,0,8,8"/>
+                <Button x:Name="BtnXhWhite" Content="Белый" Margin="0,0,8,8"/>
+                <Button x:Name="BtnXhGreen" Content="Зелёный" Margin="0,0,8,8"/>
+                <Button x:Name="BtnXhCyan" Content="Голубой" Margin="0,0,8,8"/>
+              </WrapPanel>
+              <Grid Margin="0,8,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
+                <TextBlock Text="Размер" Foreground="#E0E0E0" VerticalAlignment="Center"/>
+                <Slider x:Name="XhSizeSlider" Grid.Column="1" Minimum="2" Maximum="40" Value="12" VerticalAlignment="Center"/>
+                <TextBlock x:Name="XhSizeText" Grid.Column="2" Foreground="#E0E0E0" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+              </Grid>
+              <Grid Margin="0,14,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
+                <TextBlock Text="Зазор от центра" Foreground="#E0E0E0" VerticalAlignment="Center"/>
+                <Slider x:Name="XhGapSlider" Grid.Column="1" Minimum="0" Maximum="20" Value="4" VerticalAlignment="Center"/>
+                <TextBlock x:Name="XhGapText" Grid.Column="2" Foreground="#E0E0E0" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+              </Grid>
+              <Grid Margin="0,14,0,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
+                <TextBlock Text="Толщина" Foreground="#E0E0E0" VerticalAlignment="Center"/>
+                <Slider x:Name="XhThickSlider" Grid.Column="1" Minimum="1" Maximum="6" Value="2" VerticalAlignment="Center"/>
+                <TextBlock x:Name="XhThickText" Grid.Column="2" Foreground="#E0E0E0" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+              </Grid>
+              <Button x:Name="BtnXhToggle" Content="Включить прицел" Margin="0,18,0,0" HorizontalAlignment="Left"/>
             </StackPanel>
           </Border>
         </Grid>
@@ -1281,7 +1323,7 @@ function Get-CapGeometry([double]$W, [double]$H) {
     return [System.Windows.Media.Geometry]::Parse($s)
 }
 function Update-SnowCaps {
-    foreach ($n in @('BtnStartOptimize','BtnRestorePoint','BtnRefresh','NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavBackups','BtnApplyRustProfile','BtnOpenGraphics','BtnOpenPower')) {
+    foreach ($n in @('BtnStartOptimize','BtnRestorePoint','BtnRefresh','NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair','NavBackups','BtnApplyRustProfile','BtnOpenGraphics','BtnOpenPower')) {
         if (-not $script:Ui.ContainsKey($n)) { continue }
         $b = $script:Ui[$n]
         if ($b.ActualWidth -le 0 -or -not $b.IsVisible) {
@@ -1344,11 +1386,11 @@ function Register-WindowMove {
     }
 }
 function Show-Page([string]$Name) {
-    foreach ($p in @('PageMonitor','PageTweaks','PageProfiles','PageRust','PageColor','PageBackups')) {
+    foreach ($p in @('PageMonitor','PageTweaks','PageProfiles','PageRust','PageColor','PageCrosshair','PageBackups')) {
         $script:Ui[$p].Visibility = if ($p -eq $Name) { 'Visible' } else { 'Collapsed' }
     }
-    foreach ($b in @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavBackups')) { $script:Ui[$b].Background = '#00000000'; $script:Ui[$b].Foreground = '#D4D4D4' }
-    $map = @{PageMonitor='NavMonitor'; PageTweaks='NavTweaks'; PageProfiles='NavProfiles'; PageRust='NavRust'; PageColor='NavColor'; PageBackups='NavBackups'}
+    foreach ($b in @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair','NavBackups')) { $script:Ui[$b].Background = '#00000000'; $script:Ui[$b].Foreground = '#D4D4D4' }
+    $map = @{PageMonitor='NavMonitor'; PageTweaks='NavTweaks'; PageProfiles='NavProfiles'; PageRust='NavRust'; PageColor='NavColor'; PageCrosshair='NavCrosshair'; PageBackups='NavBackups'}
     $btn = $map[$Name]
     if ($btn) { $script:Ui[$btn].Background = '#E10600'; $script:Ui[$btn].Foreground = '#FFFFFF' }
     if ($btn -and $script:CapShapes.ContainsKey($btn)) { Clear-SnowCaps -Only @($btn) }
@@ -1357,7 +1399,7 @@ function Show-Page([string]$Name) {
     }
 }
 
-$Script:AppVersion = '1.0.1'
+$Script:AppVersion = '1.0.2'
 $Script:UpdateConfigPath = Join-Path $Script:AppRoot 'updater.json'
 
 function Get-UpdaterConfig {
@@ -1635,6 +1677,117 @@ function Initialize-Tray {
     $script:TrayIcon.Visible = $true
 }
 
+function Load-XhSettings {
+    $d = @{ enabled=$false; style='cross'; color='#FF0000'; size=12; gap=4; thick=2 }
+    $file = Join-Path $Script:BackupsDir 'crosshair.json'
+    if (Test-Path $file) {
+        try {
+            $j = Get-Content -Path $file -Raw -Encoding UTF8 | ConvertFrom-Json
+            foreach ($k in @('enabled','style','color','size','gap','thick')) { if ($null -ne $j.$k) { $d[$k] = $j.$k } }
+        } catch {}
+    }
+    $script:Xh = $d
+}
+
+function Save-XhSettings {
+    try { ($script:Xh | ConvertTo-Json) | Set-Content -Path (Join-Path $Script:BackupsDir 'crosshair.json') -Encoding UTF8 } catch {}
+}
+
+function Initialize-XhWindow {
+    if (-not ([System.Management.Automation.PSTypeName]'NexusWin').Type) {
+        Add-Type -TypeDefinition @'
+using System;
+using System.Runtime.InteropServices;
+public static class NexusWin {
+    [DllImport("user32.dll", EntryPoint="GetWindowLongPtrW")] public static extern IntPtr GetWindowLongPtr(IntPtr h, int i);
+    [DllImport("user32.dll", EntryPoint="SetWindowLongPtrW")] public static extern IntPtr SetWindowLongPtr(IntPtr h, int i, IntPtr v);
+}
+'@
+    }
+    $w = New-Object System.Windows.Window
+    $w.WindowStyle = 'None'
+    $w.AllowsTransparency = $true
+    $w.Background = [System.Windows.Media.Brushes]::Transparent
+    $w.Topmost = $true
+    $w.ShowInTaskbar = $false
+    $w.ShowActivated = $false
+    $w.ResizeMode = 'NoResize'
+    $w.Left = 0; $w.Top = 0
+    $w.Width = [System.Windows.SystemParameters]::PrimaryScreenWidth
+    $w.Height = [System.Windows.SystemParameters]::PrimaryScreenHeight
+    $cv = New-Object System.Windows.Controls.Canvas
+    $cv.IsHitTestVisible = $false
+    $w.Content = $cv
+    $w.Add_SourceInitialized({
+        $h = (New-Object System.Windows.Interop.WindowInteropHelper($script:XhWin)).Handle
+        $ex = [NexusWin]::GetWindowLongPtr($h, -20).ToInt64()
+        [void][NexusWin]::SetWindowLongPtr($h, -20, [IntPtr]($ex -bor 0x80020 -bor 0x80))
+    })
+    $script:XhWin = $w
+}
+
+function Update-Crosshair {
+    if ($null -eq $script:XhWin) { Initialize-XhWindow }
+    $w = $script:XhWin
+    if (-not $script:Xh.enabled) { if ($w.IsVisible) { $w.Hide() }; return }
+    $cv = $w.Content
+    $cv.Children.Clear()
+    $brush = (New-Object System.Windows.Media.BrushConverter).ConvertFromString([string]$script:Xh.color)
+    $cx = $w.Width / 2; $cy = $w.Height / 2
+    $t = [double]$script:Xh.thick; $g = [double]$script:Xh.gap; $s = [double]$script:Xh.size
+    $style = [string]$script:Xh.style
+    if ($style -eq 'cross' -or $style -eq 'both') {
+        $arms = @(
+            @(($cx - $t/2), ($cy - $g - $s), $t, $s),
+            @(($cx - $t/2), ($cy + $g), $t, $s),
+            @(($cx - $g - $s), ($cy - $t/2), $s, $t),
+            @(($cx + $g), ($cy - $t/2), $s, $t)
+        )
+        foreach ($a in $arms) {
+            $r = New-Object System.Windows.Shapes.Rectangle
+            $r.Width = $a[2]; $r.Height = $a[3]; $r.Fill = $brush
+            [void]$cv.Children.Add($r)
+            [System.Windows.Controls.Canvas]::SetLeft($r, $a[0])
+            [System.Windows.Controls.Canvas]::SetTop($r, $a[1])
+        }
+    }
+    if ($style -eq 'dot' -or $style -eq 'both') {
+        $e = New-Object System.Windows.Shapes.Ellipse
+        $e.Width = 2*$t; $e.Height = 2*$t; $e.Fill = $brush
+        [void]$cv.Children.Add($e)
+        [System.Windows.Controls.Canvas]::SetLeft($e, $cx - $t)
+        [System.Windows.Controls.Canvas]::SetTop($e, $cy - $t)
+    }
+    if ($style -eq 'circle') {
+        $e = New-Object System.Windows.Shapes.Ellipse
+        $e.Width = 2*$s; $e.Height = 2*$s; $e.Stroke = $brush; $e.StrokeThickness = $t
+        [void]$cv.Children.Add($e)
+        [System.Windows.Controls.Canvas]::SetLeft($e, $cx - $s)
+        [System.Windows.Controls.Canvas]::SetTop($e, $cy - $s)
+    }
+    if (-not $w.IsVisible) { $w.Show() }
+}
+
+function Refresh-XhUi {
+    $script:XhLoading = $true
+    $script:Ui.XhSizeSlider.Value = [double]$script:Xh.size
+    $script:Ui.XhGapSlider.Value = [double]$script:Xh.gap
+    $script:Ui.XhThickSlider.Value = [double]$script:Xh.thick
+    $script:Ui.XhSizeText.Text = [string]$script:Xh.size
+    $script:Ui.XhGapText.Text = [string]$script:Xh.gap
+    $script:Ui.XhThickText.Text = [string]$script:Xh.thick
+    $script:Ui.BtnXhToggle.Content = if ($script:Xh.enabled) { 'Выключить прицел' } else { 'Включить прицел' }
+    $script:XhLoading = $false
+}
+
+function Set-XhValue([string]$Key, $Value) {
+    if ($script:XhLoading) { return }
+    $script:Xh[$Key] = $Value
+    Save-XhSettings
+    Update-Crosshair
+    Refresh-XhUi
+}
+
 function Start-App {
     $xaml = Build-Ui
     $reader = New-Object System.Xml.XmlNodeReader ([xml]$xaml)
@@ -1644,8 +1797,8 @@ function Start-App {
     $script:Ui['Window'] = $window
     foreach ($name in @(
         'RootGrid','TitleGlow','TitleText','AdminText','StatusText','ClockText',
-        'NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavBackups',
-        'PageMonitor','PageTweaks','PageProfiles','PageRust','PageColor','PageBackups',
+        'NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair','NavBackups',
+        'PageMonitor','PageTweaks','PageProfiles','PageRust','PageColor','PageCrosshair','PageBackups',
         'CpuText','CpuBar','RamText','RamBar','GpuText','GpuBar','DiskText','DiskBar','ChartCanvas','SnowCanvas','BtnStartOptimize','TileFpsText','ChartHost','BgImage',
         'SysCpuText','SysRamText','SysGpuText','SysOsText','SysDiskText',
         'BtnRestorePoint','BtnApplyRustProfile','BtnOpenGraphics','BtnOpenPower','BtnRefresh',
@@ -1655,7 +1808,8 @@ function Start-App {
         'BtnLoadCsv','BtnAnalyzeDemo','FpsAvgText','Fps1LowText','Fps01LowText','FrameP95Text','FrameP99Text','SamplesText','FpsChartCanvas','FpsAnalysisDetails',
         'NvStatusText','NvPowerBox','BtnApplyNvPower','BtnNvRefresh','NvRangeText',
         'BtnRefreshBackups','BtnOpenBackups','BtnClearLogView','BackupsText','LogBox',
-        'BtnColorMild','BtnColorSat','BtnColorIntense','BtnColorMax','BtnColorCustom','BtnColorReset','SatSlider','ContrastSlider','BrightSlider','SatText','ContrastText','BrightText'
+        'BtnColorMild','BtnColorSat','BtnColorIntense','BtnColorMax','BtnColorCustom','BtnColorReset','SatSlider','ContrastSlider','BrightSlider','SatText','ContrastText','BrightText',
+        'NavCrosshair','PageCrosshair','BtnXhCross','BtnXhDot','BtnXhCircle','BtnXhBoth','BtnXhRed','BtnXhWhite','BtnXhGreen','BtnXhCyan','BtnXhToggle','XhSizeSlider','XhGapSlider','XhThickSlider','XhSizeText','XhGapText','XhThickText'
     )) { $script:Ui[$name] = $window.FindName($name) }
 
     $Script:Tweaks = @((Load-JsonFile -Path $Script:TweaksPath).tweaks)
@@ -1689,6 +1843,24 @@ function Start-App {
         $script:Ui[$sl].Add_ValueChanged({ if (-not $script:ColorLoading) { $script:ColorPreset = 'custom' }; Update-ColorFromSliders })
     }
     Load-ColorSettings
+    $script:Ui.NavCrosshair.Add_Click({ Show-Page 'PageCrosshair' })
+    $script:Ui.BtnXhCross.Add_Click({ Set-XhValue 'style' 'cross' })
+    $script:Ui.BtnXhDot.Add_Click({ Set-XhValue 'style' 'dot' })
+    $script:Ui.BtnXhCircle.Add_Click({ Set-XhValue 'style' 'circle' })
+    $script:Ui.BtnXhBoth.Add_Click({ Set-XhValue 'style' 'both' })
+    $script:Ui.BtnXhRed.Add_Click({ Set-XhValue 'color' '#FF0000' })
+    $script:Ui.BtnXhWhite.Add_Click({ Set-XhValue 'color' '#FFFFFF' })
+    $script:Ui.BtnXhGreen.Add_Click({ Set-XhValue 'color' '#00FF66' })
+    $script:Ui.BtnXhCyan.Add_Click({ Set-XhValue 'color' '#00E5FF' })
+    $script:Ui.BtnXhToggle.Add_Click({ Set-XhValue 'enabled' (-not [bool]$script:Xh.enabled) })
+    $script:Ui.XhSizeSlider.Add_ValueChanged({ Set-XhValue 'size' ([int][math]::Round($script:Ui.XhSizeSlider.Value)) })
+    $script:Ui.XhGapSlider.Add_ValueChanged({ Set-XhValue 'gap' ([int][math]::Round($script:Ui.XhGapSlider.Value)) })
+    $script:Ui.XhThickSlider.Add_ValueChanged({ Set-XhValue 'thick' ([int][math]::Round($script:Ui.XhThickSlider.Value)) })
+    $script:XhLoading = $false
+    $script:XhWin = $null
+    Load-XhSettings
+    Update-Crosshair
+    Refresh-XhUi
 
     $script:SearchTimer = New-Object System.Windows.Threading.DispatcherTimer
     $script:SearchTimer.Interval = [TimeSpan]::FromMilliseconds(250)
