@@ -7,6 +7,13 @@ $ErrorActionPreference = 'Stop'
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Windows.Forms, System.Drawing
 
+try {
+    $running = [System.Threading.EventWaitHandle]::OpenExisting('Local\NexusOptimizerShow')
+    $running.Set()
+    exit
+} catch {}
+$Script:ShowEvent = New-Object System.Threading.EventWaitHandle($false, [System.Threading.EventResetMode]::AutoReset, 'Local\NexusOptimizerShow')
+
 $Script:AppRoot = $null
 try { if ($PSScriptRoot) { $Script:AppRoot = $PSScriptRoot } } catch {}
 try { if (-not $Script:AppRoot -and $PSCommandPath) { $Script:AppRoot = Split-Path -Parent $PSCommandPath } } catch {}
@@ -1399,7 +1406,7 @@ function Show-Page([string]$Name) {
     }
 }
 
-$Script:AppVersion = '1.0.5'
+$Script:AppVersion = '1.0.6'
 $Script:UpdateConfigPath = Join-Path $Script:AppRoot 'updater.json'
 
 function Get-UpdaterConfig {
@@ -2100,6 +2107,10 @@ function Start-App {
     $window.Add_Closing({ param($s, $e) if (-not $script:ExitRequested) { $e.Cancel = $true; Hide-ToTray } })
     Initialize-Tray
     Show-MainWindow
+    $script:ShowTimer = New-Object System.Windows.Threading.DispatcherTimer
+    $script:ShowTimer.Interval = [TimeSpan]::FromMilliseconds(500)
+    $script:ShowTimer.Add_Tick({ if ($script:ShowEvent.WaitOne(0)) { Show-MainWindow } })
+    $script:ShowTimer.Start()
     [System.Windows.Threading.Dispatcher]::Run()
 }
 
