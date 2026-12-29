@@ -1,22 +1,22 @@
 {
-    "version":  "1.0.2",
-    "notes":  "Crosshair tab for Rust: cross, dot, circle, colors and size.",
-    "files":  [
-                  {
-                      "name":  "NexusOptimizer.ps1",
-                      "sha256":  "b02eebf2ab328127e9b2d7d503f7f7b31fc7cef1d8545544c57c856c1500d607"
-                  },
-                  {
-                      "name":  "tweaks.json",
-                      "sha256":  "fb68c28971a7718b45b6d2d880a84d2aca158f21498175384bda7fb8d87b728e"
-                  },
-                  {
-                      "name":  "profiles.json",
-                      "sha256":  "d18c7e4d147fe24598467ebd214b5d7f269af42bac01f9fcd30dba69313c9674"
-                  },
-                  {
-                      "name":  "background.jpg",
-                      "sha256":  "1f35e1a8dec890b013e13a0eb31a5696d906bf0e095e514f028224218bfda62a"
-                  }
-              ]
+  "version": "1.0.3",
+  "notes": "Вкладка «Прицелы» для Rust. Новое окно обновления в стиле программы. Исправлена проверка обновлений при запуске.",
+  "files": [
+    {
+      "name": "NexusOptimizer.ps1",
+      "sha256": "60564c2ca3f6be76cc48e02d6d4ac51d68a58a5455cec26c6e5ccbee4528ccd9"
+    },
+    {
+      "name": "tweaks.json",
+      "sha256": "fb68c28971a7718b45b6d2d880a84d2aca158f21498175384bda7fb8d87b728e"
+    },
+    {
+      "name": "profiles.json",
+      "sha256": "d18c7e4d147fe24598467ebd214b5d7f269af42bac01f9fcd30dba69313c9674"
+    },
+    {
+      "name": "background.jpg",
+      "sha256": "1f35e1a8dec890b013e13a0eb31a5696d906bf0e095e514f028224218bfda62a"
+    }
+  ]
 }
