@@ -1027,10 +1027,10 @@ $xaml = @"
               <TextBlock Text="Прицел показывается поверх экрана. В Rust включите режим «Без рамки» (borderless): в полноэкранном режиме прицел не виден." Foreground="#A3A3A3" TextWrapping="Wrap" Margin="0,4,0,14"/>
               <TextBlock Text="Тип" Foreground="#E0E0E0"/>
               <WrapPanel Margin="0,6,0,12">
-                <Button x:Name="BtnXhCross" Content="Крест" Margin="0,0,8,8"/>
-                <Button x:Name="BtnXhDot" Content="Точка" Margin="0,0,8,8"/>
-                <Button x:Name="BtnXhCircle" Content="Круг" Margin="0,0,8,8"/>
-                <Button x:Name="BtnXhBoth" Content="Крест + точка" Margin="0,0,8,8"/>
+                <Button x:Name="BtnXhCross" Margin="0,0,8,8" Padding="6"/>
+                <Button x:Name="BtnXhDot" Margin="0,0,8,8" Padding="6"/>
+                <Button x:Name="BtnXhCircle" Margin="0,0,8,8" Padding="6"/>
+                <Button x:Name="BtnXhBoth" Margin="0,0,8,8" Padding="6"/>
               </WrapPanel>
               <TextBlock Text="Цвет" Foreground="#E0E0E0"/>
               <WrapPanel Margin="0,6,0,12">
@@ -1399,7 +1399,7 @@ function Show-Page([string]$Name) {
     }
 }
 
-$Script:AppVersion = '1.0.3'
+$Script:AppVersion = '1.0.4'
 $Script:UpdateConfigPath = Join-Path $Script:AppRoot 'updater.json'
 
 function Get-UpdaterConfig {
@@ -1852,6 +1852,72 @@ function Update-Crosshair {
     if (-not $w.IsVisible) { $w.Show() }
 }
 
+function New-XhTile([string]$Style, [string]$Caption) {
+    $sc = [math]::Min(1.0, 24.0 / ([double]$script:Xh.size + [double]$script:Xh.gap + 1))
+    $t = [math]::Max(1.0, [double]$script:Xh.thick * $sc)
+    $g = [double]$script:Xh.gap * $sc
+    $s = [math]::Max(2.0, [double]$script:Xh.size * $sc)
+    $brush = Get-Brush ([string]$script:Xh.color)
+    $black = Get-Brush '#FF000000'
+    $cv = New-Object System.Windows.Controls.Canvas
+    $cv.Width = 64; $cv.Height = 64
+    $cx = 32.0; $cy = 32.0
+    $rects = @()
+    if ($Style -eq 'cross' -or $Style -eq 'both') {
+        $rects += ,@(($cx - $t/2), ($cy - $g - $s), $t, $s)
+        $rects += ,@(($cx - $t/2), ($cy + $g), $t, $s)
+        $rects += ,@(($cx - $g - $s), ($cy - $t/2), $s, $t)
+        $rects += ,@(($cx + $g), ($cy - $t/2), $s, $t)
+    }
+    foreach ($pass in 0,1) {
+        foreach ($r in $rects) {
+            $rect = New-Object System.Windows.Shapes.Rectangle
+            $off = if ($pass -eq 0) { 1.0 } else { 0.0 }
+            $rect.Width = $r[2] + 2*$off; $rect.Height = $r[3] + 2*$off
+            $rect.Fill = if ($pass -eq 0) { $black } else { $brush }
+            [void]$cv.Children.Add($rect)
+            [System.Windows.Controls.Canvas]::SetLeft($rect, $r[0] - $off)
+            [System.Windows.Controls.Canvas]::SetTop($rect, $r[1] - $off)
+        }
+    }
+    if ($Style -eq 'dot' -or $Style -eq 'both') {
+        $d = [math]::Max(2.0, 2*$t)
+        $o = New-Object System.Windows.Shapes.Ellipse
+        $o.Width = $d + 2; $o.Height = $d + 2; $o.Fill = $black
+        [void]$cv.Children.Add($o)
+        [System.Windows.Controls.Canvas]::SetLeft($o, $cx - $d/2 - 1)
+        [System.Windows.Controls.Canvas]::SetTop($o, $cy - $d/2 - 1)
+        $e = New-Object System.Windows.Shapes.Ellipse
+        $e.Width = $d; $e.Height = $d; $e.Fill = $brush
+        [void]$cv.Children.Add($e)
+        [System.Windows.Controls.Canvas]::SetLeft($e, $cx - $d/2)
+        [System.Windows.Controls.Canvas]::SetTop($e, $cy - $d/2)
+    }
+    if ($Style -eq 'circle') {
+        $o = New-Object System.Windows.Shapes.Ellipse
+        $o.Width = 2*$s + 2; $o.Height = 2*$s + 2; $o.Stroke = $black; $o.StrokeThickness = $t + 2
+        [void]$cv.Children.Add($o)
+        [System.Windows.Controls.Canvas]::SetLeft($o, $cx - $s - 1)
+        [System.Windows.Controls.Canvas]::SetTop($o, $cy - $s - 1)
+        $e = New-Object System.Windows.Shapes.Ellipse
+        $e.Width = 2*$s; $e.Height = 2*$s; $e.Stroke = $brush; $e.StrokeThickness = $t
+        [void]$cv.Children.Add($e)
+        [System.Windows.Controls.Canvas]::SetLeft($e, $cx - $s)
+        [System.Windows.Controls.Canvas]::SetTop($e, $cy - $s)
+    }
+    $bd = New-Object System.Windows.Controls.Border
+    $bd.Width = 64; $bd.Height = 64; $bd.CornerRadius = New-Object System.Windows.CornerRadius 8
+    $bd.Background = Get-Brush '#FF1C2A36'
+    $bd.Child = $cv
+    $panel = New-Object System.Windows.Controls.StackPanel
+    $panel.Children.Add($bd) | Out-Null
+    $tb = New-Object System.Windows.Controls.TextBlock
+    $tb.Text = $Caption; $tb.Foreground = Get-Brush '#E0E0E0'; $tb.FontSize = 12
+    $tb.HorizontalAlignment = 'Center'; $tb.Margin = '0,4,0,0'
+    $panel.Children.Add($tb) | Out-Null
+    return $panel
+}
+
 function Refresh-XhUi {
     $script:XhLoading = $true
     $script:Ui.XhSizeSlider.Value = [double]$script:Xh.size
@@ -1860,6 +1926,13 @@ function Refresh-XhUi {
     $script:Ui.XhSizeText.Text = [string]$script:Xh.size
     $script:Ui.XhGapText.Text = [string]$script:Xh.gap
     $script:Ui.XhThickText.Text = [string]$script:Xh.thick
+    $script:Ui.BtnXhCross.Content = New-XhTile 'cross' 'Крест'
+    $script:Ui.BtnXhDot.Content = New-XhTile 'dot' 'Точка'
+    $script:Ui.BtnXhCircle.Content = New-XhTile 'circle' 'Круг'
+    $script:Ui.BtnXhBoth.Content = New-XhTile 'both' 'Крест + точка'
+    foreach ($pair in @(@('cross','BtnXhCross'),@('dot','BtnXhDot'),@('circle','BtnXhCircle'),@('both','BtnXhBoth'))) {
+        $script:Ui[$pair[1]].Background = if ($script:Xh.style -eq $pair[0]) { Get-Brush '#CCE10600' } else { Get-Brush '#A0101010' }
+    }
     $script:Ui.BtnXhToggle.Content = if ($script:Xh.enabled) { 'Выключить прицел' } else { 'Включить прицел' }
     $script:XhLoading = $false
 }
