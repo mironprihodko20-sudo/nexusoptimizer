@@ -1406,7 +1406,7 @@ function Show-Page([string]$Name) {
     }
 }
 
-$Script:AppVersion = '1.0.7'
+$Script:AppVersion = '1.0.8'
 $Script:UpdateConfigPath = Join-Path $Script:AppRoot 'updater.json'
 
 function Get-UpdaterConfig {
@@ -2009,6 +2009,123 @@ function Set-XhValue([string]$Key, $Value) {
     Refresh-XhUi
 }
 
+$Script:LicenseServer = 'https://nexus-keys2.mironprihodko20.workers.dev/validate'
+$Script:LicensePath = Join-Path $Script:BackupsDir 'license.json'
+
+function Test-LicenseKey([string]$Key) {
+    try {
+        $r = Invoke-RestMethod -Uri $Script:LicenseServer -Method Post -ContentType 'application/json' -Body ((@{ key = $Key }) | ConvertTo-Json -Compress) -TimeoutSec 15
+        $field = { param($name) $p = $r.PSObject.Properties[$name]; if ($p -and $null -ne $p.Value) { [string]$p.Value } else { '' } }
+        return [pscustomobject]@{ Valid = [bool]$r.PSObject.Properties['valid'].Value; Reason = (& $field 'reason'); Plan = (& $field 'plan'); Expires = (& $field 'expires'); Network = $false }
+    } catch {
+        return [pscustomobject]@{ Valid = $false; Reason = ''; Plan = ''; Expires = ''; Network = $true }
+    }
+}
+
+function Get-LicenseMessage([string]$Reason, [bool]$Network) {
+    if ($Network) { return 'Нет связи с сервером. Проверьте интернет и попробуйте снова.' }
+    switch ($Reason) {
+        'bad format' { return 'Неверный формат ключа. Проверьте, что ключ введён полностью.' }
+        'bad key' { return 'Ключ не найден. Проверьте, что он введён без ошибок.' }
+        'expired' { return 'Срок действия ключа истёк.' }
+        default { return 'Ключ не подошёл.' }
+    }
+}
+
+function Save-License([string]$Key, $Res) {
+    $obj = [ordered]@{ key = $Key; plan = $Res.Plan; expires = $Res.Expires; checkedAt = (Get-Date).ToString('o') }
+    ($obj | ConvertTo-Json) | Set-Content -Path $Script:LicensePath -Encoding UTF8
+}
+
+function Get-LicenseState {
+    if (-not (Test-Path $Script:LicensePath)) { return $false }
+    try { $saved = Get-Content $Script:LicensePath -Raw -Encoding UTF8 | ConvertFrom-Json } catch { return $false }
+    if ([string]::IsNullOrWhiteSpace([string]$saved.key)) { return $false }
+    $res = Test-LicenseKey -Key ([string]$saved.key)
+    if (-not $res.Network) {
+        if ($res.Valid) { Save-License -Key ([string]$saved.key) -Res $res; return $true }
+        return $false
+    }
+    try {
+        $fresh = ((Get-Date) - [datetime]::Parse([string]$saved.checkedAt)).TotalDays -lt 7
+        $exp = if ($saved.expires) { [datetime]::Parse([string]$saved.expires) } else { [datetime]::MaxValue }
+        return ($fresh -and (Get-Date) -lt $exp)
+    } catch { return $false }
+}
+
+function Show-LicenseWindow {
+    $xaml = @'
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="NexusOptimizer" Width="500" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Topmost="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="Background" Value="#A0101010"/>
+      <Setter Property="BorderBrush" Value="#E10600"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" CornerRadius="16" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#CCE10600"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Border x:Name="Root" CornerRadius="18" BorderBrush="#E10600" BorderThickness="1" Padding="26">
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F21C0404" Offset="0"/>
+        <GradientStop Color="#F2080808" Offset="0.55"/>
+        <GradientStop Color="#F2000000" Offset="1"/>
+      </LinearGradientBrush>
+    </Border.Background>
+    <Border.Effect>
+      <DropShadowEffect Color="#E10600" BlurRadius="30" ShadowDepth="0" Opacity="0.45"/>
+    </Border.Effect>
+    <StackPanel>
+      <TextBlock Text="АКТИВАЦИЯ" Foreground="#E10600" FontSize="12" FontWeight="Bold"/>
+      <TextBlock Text="Введите ключ" Foreground="#FFFFFF" FontSize="24" FontWeight="Bold" Margin="0,4,0,8"/>
+      <TextBlock Text="Ключ выдаёт администратор. Вставьте его целиком, он начинается с NX-." Foreground="#A3A3A3" FontSize="12" TextWrapping="Wrap"/>
+      <TextBox x:Name="KeyBox" Margin="0,16,0,0" Height="42" FontSize="15" FontFamily="Consolas" Padding="12,8" Foreground="#FFFFFF" Background="#55000000" BorderBrush="#E10600" BorderThickness="1" CaretBrush="#FFFFFF" VerticalContentAlignment="Center"/>
+      <TextBlock x:Name="StatusText" Foreground="#FF6B6B" FontSize="12" TextWrapping="Wrap" Margin="0,10,0,0"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,18,0,0">
+        <Button x:Name="BtnExit" Content="Выход" Width="120" Height="38" Margin="0,0,10,0"/>
+        <Button x:Name="BtnActivate" Content="Активировать" Width="170" Height="38" Background="#D9E10600"/>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>
+'@
+    $win = [System.Windows.Markup.XamlReader]::Parse($xaml)
+    $keyBox = $win.FindName('KeyBox')
+    $status = $win.FindName('StatusText')
+    $win.FindName('Root').Add_MouseLeftButtonDown({ $win.DragMove() })
+    $win.FindName('BtnExit').Add_Click({ $win.Close() })
+    $activate = {
+        $key = $keyBox.Text.Trim()
+        $res = Test-LicenseKey -Key $key
+        if ($res.Valid) {
+            Save-License -Key $key -Res $res
+            $win.Tag = 'OK'
+            $win.Close()
+        } else {
+            $status.Text = Get-LicenseMessage -Reason $res.Reason -Network $res.Network
+        }
+    }
+    $win.FindName('BtnActivate').Add_Click({ & $activate })
+    $keyBox.Add_KeyDown({ if ($_.Key -eq 'Enter') { & $activate } })
+    [void]$win.ShowDialog()
+    return ($win.Tag -eq 'OK')
+}
+
 function Start-App {
     $xaml = Build-Ui
     $reader = New-Object System.Xml.XmlNodeReader ([xml]$xaml)
@@ -2036,6 +2153,9 @@ function Start-App {
     $Script:Tweaks = @((Load-JsonFile -Path $Script:TweaksPath).tweaks)
     # auto-update check (can be disabled via updater.json)
     Invoke-SelfUpdate
+    if (-not (Get-LicenseState)) {
+        if (-not (Show-LicenseWindow)) { return }
+    }
     $Script:Profiles = @((Load-JsonFile -Path $Script:ProfilesPath).profiles)
     $script:CpuHistory = New-Object 'System.Collections.Generic.List[double]'
     $script:RamHistory = New-Object 'System.Collections.Generic.List[double]'
