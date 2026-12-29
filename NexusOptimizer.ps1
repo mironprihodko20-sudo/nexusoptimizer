@@ -1399,7 +1399,7 @@ function Show-Page([string]$Name) {
     }
 }
 
-$Script:AppVersion = '1.0.4'
+$Script:AppVersion = '1.0.5'
 $Script:UpdateConfigPath = Join-Path $Script:AppRoot 'updater.json'
 
 function Get-UpdaterConfig {
@@ -2099,6 +2099,7 @@ function Start-App {
     $window.Add_StateChanged({ if ($script:Window.WindowState -eq 'Minimized') { Hide-ToTray } })
     $window.Add_Closing({ param($s, $e) if (-not $script:ExitRequested) { $e.Cancel = $true; Hide-ToTray } })
     Initialize-Tray
+    Show-MainWindow
     [System.Windows.Threading.Dispatcher]::Run()
 }
 
