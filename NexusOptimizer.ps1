@@ -1399,7 +1399,7 @@ function Show-Page([string]$Name) {
     }
 }
 
-$Script:AppVersion = '1.0.2'
+$Script:AppVersion = '1.0.3'
 $Script:UpdateConfigPath = Join-Path $Script:AppRoot 'updater.json'
 
 function Get-UpdaterConfig {
@@ -1411,7 +1411,7 @@ function Get-UpdaterConfig {
     try {
         if (Test-Path $Script:UpdateConfigPath) {
             $cfg = Get-Content $Script:UpdateConfigPath -Raw -Encoding UTF8 | ConvertFrom-Json
-            foreach ($k in $default.Keys) { if ($null -ne $cfg.$k) { $default[$k] = $cfg.$k } }
+            foreach ($k in @($default.Keys)) { if ($null -ne $cfg.$k) { $default[$k] = $cfg.$k } }
         } else {
             [pscustomobject]$default | ConvertTo-Json -Depth 5 | Set-Content -Path $Script:UpdateConfigPath -Encoding UTF8
         }
@@ -1461,6 +1461,92 @@ function Get-Sha256Hex([byte[]]$bytes) {
     try { ($sha.ComputeHash($bytes) | ForEach-Object { $_.ToString('x2') }) -join '' } finally { $sha.Dispose() }
 }
 
+function Show-UpdatePrompt {
+    param([string]$CurrentVersion, [string]$NewVersion, [string]$Notes)
+    $xaml = @'
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="NexusOptimizer" Width="500" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" WindowStartupLocation="CenterScreen">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="Background" Value="#A0101010"/>
+      <Setter Property="BorderBrush" Value="#E10600"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" CornerRadius="16" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#CCE10600"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Border x:Name="Root" CornerRadius="18" BorderBrush="#E10600" BorderThickness="1" Padding="26">
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F21C0404" Offset="0"/>
+        <GradientStop Color="#F2080808" Offset="0.55"/>
+        <GradientStop Color="#F2000000" Offset="1"/>
+      </LinearGradientBrush>
+    </Border.Background>
+    <Border.Effect>
+      <DropShadowEffect Color="#E10600" BlurRadius="30" ShadowDepth="0" Opacity="0.45"/>
+    </Border.Effect>
+    <StackPanel>
+      <TextBlock Text="ОБНОВЛЕНИЕ" Foreground="#E10600" FontSize="12" FontWeight="Bold"/>
+      <TextBlock Text="Доступна новая версия" Foreground="#FFFFFF" FontSize="24" FontWeight="Bold" Margin="0,4,0,16"/>
+      <Border Background="#66140000" CornerRadius="12" Padding="16,12" BorderBrush="#33E10600" BorderThickness="1">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+          </Grid.ColumnDefinitions>
+          <StackPanel>
+            <TextBlock Text="Текущая" Foreground="#A3A3A3" FontSize="12"/>
+            <TextBlock x:Name="CurVer" Foreground="#E0E0E0" FontSize="18" FontWeight="SemiBold"/>
+          </StackPanel>
+          <TextBlock Grid.Column="1" Text="→" Foreground="#E10600" FontSize="22" VerticalAlignment="Center" Margin="12,0"/>
+          <StackPanel Grid.Column="2">
+            <TextBlock Text="Новая" Foreground="#A3A3A3" FontSize="12"/>
+            <TextBlock x:Name="NewVer" Foreground="#FFFFFF" FontSize="18" FontWeight="Bold"/>
+          </StackPanel>
+        </Grid>
+      </Border>
+      <TextBlock Text="Что нового" Foreground="#E0E0E0" FontWeight="SemiBold" Margin="0,16,0,6"/>
+      <Border Background="#55000000" CornerRadius="12" Padding="14" MaxHeight="160">
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+          <TextBlock x:Name="Notes" Foreground="#F0F0F0" FontSize="13" TextWrapping="Wrap"/>
+        </ScrollViewer>
+      </Border>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+        <Button x:Name="BtnLater" Content="Позже" Width="120" Height="38" Margin="0,0,10,0"/>
+        <Button x:Name="BtnUpd" Content="Обновить" Width="160" Height="38" Background="#D9E10600"/>
+      </StackPanel>
+      <TextBlock Text="Файлы проверяются по SHA256 перед установкой" Foreground="#6B6B6B" FontSize="11" Margin="0,14,0,0"/>
+    </StackPanel>
+  </Border>
+</Window>
+'@
+    $win = [System.Windows.Markup.XamlReader]::Parse($xaml)
+    $win.FindName('CurVer').Text = $CurrentVersion
+    $win.FindName('NewVer').Text = $NewVersion
+    $win.FindName('Notes').Text = if ([string]::IsNullOrWhiteSpace($Notes)) { 'Новая версия готова к установке.' } else { $Notes }
+    $win.FindName('Root').Add_MouseLeftButtonDown({ $win.DragMove() })
+    $win.FindName('BtnUpd').Add_Click({ $win.Tag = 'Yes'; $win.Close() })
+    $win.FindName('BtnLater').Add_Click({ $win.Close() })
+    $win.Add_KeyDown({ if ($_.Key -eq 'Escape') { $win.Close() } })
+    [void]$win.ShowDialog()
+    return $win.Tag -eq 'Yes'
+}
+
 function Invoke-SelfUpdate {
     try {
         $cfg = Get-UpdaterConfig
@@ -1477,9 +1563,7 @@ function Invoke-SelfUpdate {
         if ((Get-VersionValue $remoteVersion) -le (Get-VersionValue $Script:AppVersion)) { return }
 
         $notes = [string]$manifest.notes
-        $msg = "Доступно обновление NexusOptimizer`n`nТекущая версия: $($Script:AppVersion)`nНовая версия: $remoteVersion`n`n$notes`n`nОбновить сейчас?"
-        $res = [System.Windows.MessageBox]::Show($msg, 'NexusOptimizer - Update', 'YesNo', 'Information')
-        if ($res -ne 'Yes') { return }
+        if (-not (Show-UpdatePrompt -CurrentVersion $Script:AppVersion -NewVersion $remoteVersion -Notes $notes)) { return }
 
         $files = @($manifest.files)
         if ($files.Count -eq 0) { $files = @('NexusOptimizer.ps1','tweaks.json','profiles.json') }
