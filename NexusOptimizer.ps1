@@ -1406,7 +1406,7 @@ function Show-Page([string]$Name) {
     }
 }
 
-$Script:AppVersion = '1.0.6'
+$Script:AppVersion = '1.0.7'
 $Script:UpdateConfigPath = Join-Path $Script:AppRoot 'updater.json'
 
 function Get-UpdaterConfig {
@@ -1466,6 +1466,63 @@ function Get-UpdateFilePath([string]$name, [string]$base, [bool]$isRemote, [stri
 function Get-Sha256Hex([byte[]]$bytes) {
     $sha = [Security.Cryptography.SHA256]::Create()
     try { ($sha.ComputeHash($bytes) | ForEach-Object { $_.ToString('x2') }) -join '' } finally { $sha.Dispose() }
+}
+
+function Show-NexusInfo {
+    param([string]$Title, [string]$Message)
+    $xaml = @'
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="NexusOptimizer" Width="460" SizeToContent="Height" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" WindowStartupLocation="CenterScreen" Topmost="True">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Foreground" Value="#FFFFFF"/>
+      <Setter Property="Background" Value="#A0101010"/>
+      <Setter Property="BorderBrush" Value="#E10600"/>
+      <Setter Property="FontWeight" Value="Bold"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" CornerRadius="16" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#CCE10600"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Window.Resources>
+  <Border x:Name="Root" CornerRadius="18" BorderBrush="#E10600" BorderThickness="1" Padding="26">
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+        <GradientStop Color="#F21C0404" Offset="0"/>
+        <GradientStop Color="#F2080808" Offset="0.55"/>
+        <GradientStop Color="#F2000000" Offset="1"/>
+      </LinearGradientBrush>
+    </Border.Background>
+    <Border.Effect>
+      <DropShadowEffect Color="#E10600" BlurRadius="30" ShadowDepth="0" Opacity="0.45"/>
+    </Border.Effect>
+    <StackPanel>
+      <TextBlock x:Name="Ttl" Foreground="#E10600" FontSize="12" FontWeight="Bold"/>
+      <TextBlock x:Name="Msg" Foreground="#F0F0F0" FontSize="15" TextWrapping="Wrap" Margin="0,10,0,0"/>
+      <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
+        <Button x:Name="BtnOk" Content="ОК" Width="140" Height="38" Background="#D9E10600"/>
+      </StackPanel>
+    </StackPanel>
+  </Border>
+</Window>
+'@
+    $win = [System.Windows.Markup.XamlReader]::Parse($xaml)
+    $win.FindName('Ttl').Text = $Title.ToUpper()
+    $win.FindName('Msg').Text = $Message
+    $win.FindName('Root').Add_MouseLeftButtonDown({ $win.DragMove() })
+    $win.FindName('BtnOk').Add_Click({ $win.Close() })
+    $win.Add_KeyDown({ if ($_.Key -eq 'Escape' -or $_.Key -eq 'Enter') { $win.Close() } })
+    [void]$win.ShowDialog()
 }
 
 function Show-UpdatePrompt {
@@ -1614,13 +1671,13 @@ function Invoke-SelfUpdate {
                 'del "%~f0"'
             ) | Set-Content -Path $cmd -Encoding ASCII
             Start-Process -FilePath $cmd -WindowStyle Hidden
-            [System.Windows.MessageBox]::Show('Обновление скачано. Приложение перезапустится.', 'NexusOptimizer', 'OK', 'Information') | Out-Null
+            Show-NexusInfo -Title 'Обновление' -Message 'Обновление скачано. Приложение перезапустится.'
             $window = $script:Ui.Window
             if ($window) { $window.Close() } else { [Environment]::Exit(0) }
             return
         }
 
-        [System.Windows.MessageBox]::Show("Обновление установлено (v$remoteVersion). Приложение будет перезапущено.", 'NexusOptimizer', 'OK', 'Information') | Out-Null
+        Show-NexusInfo -Title 'Обновление установлено' -Message "Версия v$remoteVersion. Приложение будет перезапущено."
         # restart
         $exePath = Join-Path $Script:AppRoot 'NexusOptimizer.exe'
         if (Test-Path $exePath) {
