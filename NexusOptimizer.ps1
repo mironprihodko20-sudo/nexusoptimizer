@@ -809,9 +809,9 @@ $xaml = @"
       <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <Image x:Name="BgImage" Grid.RowSpan="3" Stretch="UniformToFill" IsHitTestVisible="False"/>
 
-    <Border Grid.Row="0" Margin="8,2,10,1" Padding="10,3" Background="#D0080C0A" BorderBrush="#1B2821" BorderThickness="1" CornerRadius="10">
+    <Border x:Name="TopBar" Grid.Row="0" Margin="8,2,10,1" Padding="10,3" Background="#D0080C0A" BorderBrush="#1B2821" BorderThickness="1" CornerRadius="10">
       <Grid>
-        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
         <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="0">
           <Border Width="38" Height="38" CornerRadius="12" Background="#101713" BorderBrush="#294535" BorderThickness="1" Margin="0,0,10,0">
             <Grid>
@@ -829,12 +829,17 @@ $xaml = @"
         <Border Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center" Background="#0E1511" BorderBrush="#26352C" BorderThickness="1" CornerRadius="8" Padding="8,4">
           <StackPanel Orientation="Horizontal"><TextBlock Text="◉" Foreground="#20CC78" Margin="0,0,7,0"/><TextBlock Text="NEXUSOPTIMIZER" Foreground="#AAB9B0" FontSize="10" FontWeight="Bold"/></StackPanel>
         </Border>
-        <Border Grid.Column="2" Background="#00000000" CornerRadius="10" Padding="12,8" BorderBrush="#00000000" BorderThickness="1">
+        <Border Grid.Column="2" Background="#00000000" CornerRadius="10" Padding="12,8" BorderBrush="#00000000" BorderThickness="1" Margin="0,0,8,0">
           <StackPanel>
             <TextBlock x:Name="AdminText" Text="Admin: ..." FontWeight="SemiBold" HorizontalAlignment="Right"/>
             <TextBlock x:Name="StatusText" Text="Ready" Foreground="#FFFFFF" HorizontalAlignment="Right" Margin="0,6,0,0"/>
           </StackPanel>
         </Border>
+        <StackPanel Grid.Column="3" Orientation="Horizontal" VerticalAlignment="Top" Margin="0,1,0,0">
+          <Button x:Name="WindowMinimize" Content="—" Width="34" Height="32" Padding="0" Margin="1" FontSize="16" FontWeight="Normal" Background="#111713" BorderBrush="#294134" ToolTip="Свернуть"/>
+          <Button x:Name="WindowMaximize" Content="□" Width="34" Height="32" Padding="0" Margin="1" FontSize="13" FontWeight="Normal" Background="#111713" BorderBrush="#294134" ToolTip="На весь экран"/>
+          <Button x:Name="WindowClose" Content="×" Width="34" Height="32" Padding="0" Margin="1" FontSize="18" FontWeight="Normal" Background="#111713" BorderBrush="#294134" ToolTip="Свернуть в трей"/>
+        </StackPanel>
       </Grid>
     </Border>
 
@@ -1409,7 +1414,7 @@ function Show-Page([string]$Name) {
     }
 }
 
-$Script:AppVersion = '1.0.13'
+$Script:AppVersion = '1.0.14'
 $Script:UpdateConfigPath = Join-Path $Script:AppRoot 'updater.json'
 
 function Get-UpdaterConfig {
@@ -1794,12 +1799,15 @@ function Load-ColorSettings {
 
 function Show-MainWindow {
     $script:Window.ShowInTaskbar = $true
-    if ($script:Window.WindowState -eq 'Minimized') { $script:Window.WindowState = 'Normal' }
+    if ($script:Window.WindowState -eq 'Minimized') {
+        $script:Window.WindowState = if ($script:WindowWasMaximized) { 'Maximized' } else { 'Normal' }
+    }
     $script:Window.Show()
     $script:Window.Activate()
 }
 
 function Hide-ToTray {
+    $script:WindowWasMaximized = ($script:Window.WindowState -eq 'Maximized')
     $script:Window.ShowInTaskbar = $false
     $script:Window.Hide()
 }
@@ -2317,6 +2325,26 @@ function Show-AccountWindow {
     finally { $ticker.Stop(); $client.Dispose(); $controls.Pass.Clear(); $controls.RepeatPass.Clear() }
 }
 
+function RootGrid_MouseLeftButtonDown($Sender, $EventArgs) {
+    if ($EventArgs.ChangedButton -ne [System.Windows.Input.MouseButton]::Left) { return }
+    if ($EventArgs.ClickCount -eq 2) {
+        $script:Window.WindowState = if ($script:Window.WindowState -eq 'Maximized') { 'Normal' } else { 'Maximized' }
+        return
+    }
+    $source = $EventArgs.OriginalSource
+    while ($source -is [System.Windows.DependencyObject]) {
+        if ($source -is [System.Windows.Controls.Button]) { return }
+        if ($source -eq $Sender) { break }
+        $source = [System.Windows.Media.VisualTreeHelper]::GetParent($source)
+    }
+    if ($script:Window.WindowState -eq 'Maximized') {
+        $script:Window.WindowState = 'Normal'
+        $script:Window.Left = [Math]::Max(0, [System.Windows.Forms.Cursor]::Position.X - ($script:Window.Width / 2))
+        $script:Window.Top = [Math]::Max(0, [System.Windows.Forms.Cursor]::Position.Y - 18)
+    }
+    try { $script:Window.DragMove() } catch {}
+}
+
 function Update-AccountCard {
     if (-not $script:Ui.AccountNameText) { return }
     $stored = $null
@@ -2366,7 +2394,7 @@ function Start-App {
     $script:Ui = @{}
     $script:Ui['Window'] = $window
     foreach ($name in @(
-        'RootGrid','TitleGlow','TitleText','AdminText','StatusText','ClockText',
+        'RootGrid','TopBar','TitleGlow','TitleText','AdminText','StatusText','ClockText','WindowMinimize','WindowMaximize','WindowClose',
         'NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair',
         'AccountButton','AccountPopup','AccountNameText','AccountLicenseText','AccountChevron','AccountAvatarImage','AccountAvatarFallback','AccountRename','AccountAvatar','AccountLogout',
         'PageMonitor','PageTweaks','PageProfiles','PageRust','PageColor','PageCrosshair',
@@ -2381,6 +2409,20 @@ function Start-App {
         'BtnColorMild','BtnColorSat','BtnColorIntense','BtnColorMax','BtnColorCustom','BtnColorReset','SatSlider','ContrastSlider','BrightSlider','SatText','ContrastText','BrightText',
         'NavCrosshair','PageCrosshair','BtnXhCross','BtnXhDot','BtnXhCircle','BtnXhBoth','BtnXhRed','BtnXhWhite','BtnXhGreen','BtnXhCyan','BtnXhToggle','XhSizeSlider','XhGapSlider','XhThickSlider','XhSizeText','XhGapText','XhThickText'
     )) { $script:Ui[$name] = $window.FindName($name) }
+    $script:Ui.TopBar.Add_MouseLeftButtonDown({ RootGrid_MouseLeftButtonDown $script:Ui.TopBar $_ })
+    $script:Ui.WindowMinimize.Add_Click({ $script:WindowWasMaximized = ($script:Window.WindowState -eq 'Maximized'); $script:Window.WindowState = 'Minimized' })
+    $script:Ui.WindowMaximize.Add_Click({
+        if ($script:Window.WindowState -eq 'Maximized') {
+            $script:Window.WindowState = 'Normal'
+            $script:Ui.WindowMaximize.Content = '□'
+            $script:Ui.WindowMaximize.ToolTip = 'На весь экран'
+        } else {
+            $script:Window.WindowState = 'Maximized'
+            $script:Ui.WindowMaximize.Content = '❐'
+            $script:Ui.WindowMaximize.ToolTip = 'Восстановить размер'
+        }
+    })
+    $script:Ui.WindowClose.Add_Click({ Hide-ToTray })
 
     $Script:Tweaks = @((Load-JsonFile -Path $Script:TweaksPath).tweaks)
     # auto-update check (can be disabled via updater.json)
