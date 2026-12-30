@@ -196,7 +196,7 @@ function Confirm-Action {
     <Style TargetType="Button">
       <Setter Property="Foreground" Value="#FFFFFF"/>
       <Setter Property="Background" Value="#A0101010"/>
-      <Setter Property="BorderBrush" Value="#E10600"/>
+      <Setter Property="BorderBrush" Value="#20CC78"/>
       <Setter Property="FontWeight" Value="Bold"/>
       <Setter Property="Template">
         <Setter.Value>
@@ -206,7 +206,7 @@ function Confirm-Action {
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="Bd" Property="Background" Value="#CCE10600"/>
+                <Setter TargetName="Bd" Property="Background" Value="#6620CC78"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -214,16 +214,16 @@ function Confirm-Action {
       </Setter>
     </Style>
   </Window.Resources>
-  <Border CornerRadius="14" BorderBrush="#E10600" BorderThickness="1" Padding="22">
+  <Border CornerRadius="14" BorderBrush="#20CC78" BorderThickness="1" Padding="22">
     <Border.Background>
       <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#F21C0404" Offset="0"/>
-        <GradientStop Color="#F2080808" Offset="0.55"/>
-        <GradientStop Color="#F2000000" Offset="1"/>
+        <GradientStop Color="#14251A" Offset="0"/>
+        <GradientStop Color="#101713" Offset="0.55"/>
+        <GradientStop Color="#090B0A" Offset="1"/>
       </LinearGradientBrush>
     </Border.Background>
     <StackPanel>
-      <TextBlock x:Name="Ttl" Foreground="#E10600" FontSize="16" FontWeight="Bold" Margin="0,0,0,12"/>
+      <TextBlock x:Name="Ttl" Foreground="#20CC78" FontSize="16" FontWeight="Bold" Margin="0,0,0,12"/>
       <TextBlock x:Name="Msg" Foreground="#F0F0F0" FontSize="14" TextWrapping="Wrap" Margin="0,0,0,20"/>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
         <Button x:Name="BtnYes" Content="Да" Width="110" Height="36" Margin="0,0,10,0"/>
@@ -714,12 +714,12 @@ $xaml = @"
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="NexusOptimizer" Height="860" Width="1480" WindowStartupLocation="CenterScreen"
-        Background="#00000000" Foreground="#F2F2F2" FontFamily="Segoe UI">
+        Background="#00000000" Foreground="#F1F5F2" FontFamily="Segoe UI" WindowStyle="None" AllowsTransparency="True" ResizeMode="CanResizeWithGrip" MinWidth="980" MinHeight="650">
   <Window.Resources>
     <Style TargetType="Button">
-      <Setter Property="Background" Value="#A0101010"/>
-      <Setter Property="Foreground" Value="#F2F2F2"/>
-      <Setter Property="BorderBrush" Value="#E10600"/>
+      <Setter Property="Background" Value="#101512"/>
+      <Setter Property="Foreground" Value="#F2F5F3"/>
+      <Setter Property="BorderBrush" Value="#294134"/>
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="Padding" Value="12,8"/>
       <Setter Property="Margin" Value="4"/>
@@ -728,12 +728,13 @@ $xaml = @"
       <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="16" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/></Border></ControlTemplate></Setter.Value></Setter>
       <Style.Triggers>
         <Trigger Property="IsMouseOver" Value="True">
-          <Setter Property="Background" Value="#E10600"/>
+          <Setter Property="Background" Value="#123824"/>
+          <Setter Property="BorderBrush" Value="#20CC78"/>
           <Setter Property="Foreground" Value="#FFFFFF"/>
         </Trigger>
         <Trigger Property="IsPressed" Value="True">
-          <Setter Property="Background" Value="#D4D4D4"/>
-          <Setter Property="Foreground" Value="#00000000"/>
+          <Setter Property="Background" Value="#20CC78"/>
+          <Setter Property="Foreground" Value="#06130B"/>
         </Trigger>
         <Trigger Property="IsEnabled" Value="False">
           <Setter Property="Opacity" Value="0.4"/>
@@ -741,10 +742,10 @@ $xaml = @"
       </Style.Triggers>
     </Style>
     <Style TargetType="TextBox">
-      <Setter Property="Background" Value="#A0101010"/>
-      <Setter Property="Foreground" Value="#F2F2F2"/>
-      <Setter Property="CaretBrush" Value="#F2F2F2"/>
-      <Setter Property="BorderBrush" Value="#E10600"/>
+      <Setter Property="Background" Value="#101512"/>
+      <Setter Property="Foreground" Value="#F1F5F2"/>
+      <Setter Property="CaretBrush" Value="#F1F5F2"/>
+      <Setter Property="BorderBrush" Value="#34443B"/>
       <Setter Property="BorderThickness" Value="1"/>
       <Setter Property="Margin" Value="4"/>
       <Setter Property="Padding" Value="8,6"/>
@@ -756,8 +757,8 @@ $xaml = @"
               <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"/>
             </Border>
             <ControlTemplate.Triggers>
-              <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="Bd" Property="BorderBrush" Value="#FFFFFF"/>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#20CC78"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -772,21 +773,21 @@ $xaml = @"
               <Track.DecreaseRepeatButton>
                 <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Height="6" Focusable="False">
                   <RepeatButton.Template>
-                    <ControlTemplate TargetType="RepeatButton"><Border Background="#E0508F" CornerRadius="3"/></ControlTemplate>
+                    <ControlTemplate TargetType="RepeatButton"><Border Background="#20CC78" CornerRadius="3"/></ControlTemplate>
                   </RepeatButton.Template>
                 </RepeatButton>
               </Track.DecreaseRepeatButton>
               <Track.IncreaseRepeatButton>
                 <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Height="6" Focusable="False">
                   <RepeatButton.Template>
-                    <ControlTemplate TargetType="RepeatButton"><Border Background="#2A2A2A" CornerRadius="3"/></ControlTemplate>
+                    <ControlTemplate TargetType="RepeatButton"><Border Background="#25332A" CornerRadius="3"/></ControlTemplate>
                   </RepeatButton.Template>
                 </RepeatButton>
               </Track.IncreaseRepeatButton>
               <Track.Thumb>
                 <Thumb Width="18" Height="18">
                   <Thumb.Template>
-                    <ControlTemplate TargetType="Thumb"><Ellipse Fill="#FFFFFF" Stroke="#E0508F" StrokeThickness="3"/></ControlTemplate>
+                    <ControlTemplate TargetType="Thumb"><Ellipse Fill="#FFFFFF" Stroke="#20CC78" StrokeThickness="3"/></ControlTemplate>
                   </Thumb.Template>
                 </Thumb>
               </Track.Thumb>
@@ -795,50 +796,47 @@ $xaml = @"
         </Setter.Value>
       </Setter>
     </Style>
-    <Style TargetType="ComboBoxItem"><Setter Property="Foreground" Value="#F0F0F0"/><Setter Property="Padding" Value="10,5"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem"><Border x:Name="Bd" Background="#00000000" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Bd" Property="Background" Value="#CCE10600"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="Bd" Property="Background" Value="#88E10600"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style><Style TargetType="ComboBox"><Setter Property="Margin" Value="4"/><Setter Property="Padding" Value="10,4,30,4"/><Setter Property="MinWidth" Value="140"/><Setter Property="Foreground" Value="#F0F0F0"/><Setter Property="FontSize" Value="13"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox"><Grid><ToggleButton x:Name="Tgl" Focusable="False" ClickMode="Press" IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"><ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border x:Name="Bd" CornerRadius="12" Background="#A0101010" BorderBrush="#E10600" BorderThickness="1"><Grid><Path x:Name="Arrow" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" Data="M 0,0 L 4,4 L 8,0" Stroke="#E10600" StrokeThickness="2"/></Grid></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#FFFFFF"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="Bd" Property="Background" Value="#D0101010"/></Trigger></ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template></ToggleButton><ContentPresenter IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Left" TextElement.Foreground="{TemplateBinding Foreground}"/><Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade"><Border Background="#F0101010" BorderBrush="#E10600" BorderThickness="1" CornerRadius="10" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="320" Margin="0,4,0,0"><ScrollViewer SnapsToDevicePixels="True"><StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer></Border></Popup></Grid></ControlTemplate></Setter.Value></Setter></Style>
-    <Style TargetType="ProgressBar"><Setter Property="Foreground" Value="#E10600"/><Setter Property="Background" Value="#141414"/><Setter Property="BorderBrush" Value="#00000000"/><Setter Property="Height" Value="4"/></Style>
+    <Style TargetType="ComboBoxItem"><Setter Property="Foreground" Value="#F0F0F0"/><Setter Property="Padding" Value="10,5"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem"><Border x:Name="Bd" Background="#00000000" Padding="{TemplateBinding Padding}"><ContentPresenter/></Border><ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="Bd" Property="Background" Value="#66309B62"/></Trigger><Trigger Property="IsSelected" Value="True"><Setter TargetName="Bd" Property="Background" Value="#443D9E65"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter></Style><Style TargetType="ComboBox"><Setter Property="Margin" Value="4"/><Setter Property="Padding" Value="10,4,30,4"/><Setter Property="MinWidth" Value="140"/><Setter Property="Foreground" Value="#F0F0F0"/><Setter Property="FontSize" Value="13"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox"><Grid><ToggleButton x:Name="Tgl" Focusable="False" ClickMode="Press" IsChecked="{Binding Path=IsDropDownOpen, Mode=TwoWay, RelativeSource={RelativeSource TemplatedParent}}"><ToggleButton.Template><ControlTemplate TargetType="ToggleButton"><Border x:Name="Bd" CornerRadius="12" Background="#141A16" BorderBrush="#34443B" BorderThickness="1"><Grid><Path x:Name="Arrow" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,12,0" Data="M 0,0 L 4,4 L 8,0" Stroke="#24CC7B" StrokeThickness="2"/></Grid></Border><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bd" Property="BorderBrush" Value="#20CC78"/></Trigger><Trigger Property="IsChecked" Value="True"><Setter TargetName="Bd" Property="Background" Value="#16221A"/></Trigger></ControlTemplate.Triggers></ControlTemplate></ToggleButton.Template></ToggleButton><ContentPresenter IsHitTestVisible="False" Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}" Margin="{TemplateBinding Padding}" VerticalAlignment="Center" HorizontalAlignment="Left" TextElement.Foreground="{TemplateBinding Foreground}"/><Popup x:Name="PART_Popup" Placement="Bottom" IsOpen="{TemplateBinding IsDropDownOpen}" AllowsTransparency="True" Focusable="False" PopupAnimation="Fade"><Border Background="#F0101512" BorderBrush="#294134" BorderThickness="1" CornerRadius="10" MinWidth="{TemplateBinding ActualWidth}" MaxHeight="320" Margin="0,4,0,0"><ScrollViewer SnapsToDevicePixels="True"><StackPanel IsItemsHost="True" KeyboardNavigation.DirectionalNavigation="Contained"/></ScrollViewer></Border></Popup></Grid></ControlTemplate></Setter.Value></Setter></Style>
+    <Style TargetType="ProgressBar"><Setter Property="Foreground" Value="#21CD7A"/><Setter Property="Background" Value="#17211B"/><Setter Property="BorderBrush" Value="#00000000"/><Setter Property="Height" Value="5"/></Style>
     <Style x:Key="NavBtn" TargetType="Button">
-      <Setter Property="Background" Value="#00000000"/><Setter Property="Foreground" Value="#D4D4D4"/><Setter Property="BorderBrush" Value="#00000000"/>
-      <Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="16,14"/><Setter Property="Margin" Value="0,0,0,8"/>
-      <Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/> <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="16" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/></Border></ControlTemplate></Setter.Value></Setter>
+      <Setter Property="Background" Value="#00000000"/><Setter Property="Foreground" Value="#A9B8AF"/><Setter Property="BorderBrush" Value="#00000000"/>
+       <Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="13,9"/><Setter Property="Margin" Value="0,0,0,3"/><Setter Property="MinHeight" Value="40"/>
+       <Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/> <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Grid><Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}" Margin="0,0,0,0"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/></Border><Border x:Name="ActiveMark" Width="3" HorizontalAlignment="Right" Background="#20CC78" CornerRadius="2" Margin="0,5,0,5" Visibility="Collapsed"/></Grid><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ActiveMark" Property="Visibility" Value="Visible"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
       <Style.Triggers>
         <Trigger Property="IsMouseOver" Value="True">
-          <Setter Property="Background" Value="#1C1C1C"/>
+          <Setter Property="Background" Value="#111B15"/>
           <Setter Property="Foreground" Value="#FFFFFF"/>
-          <Setter Property="BorderBrush" Value="#E10600"/>
+          <Setter Property="BorderBrush" Value="#20CC78"/>
         </Trigger>
       </Style.Triggers>
     </Style>
   </Window.Resources>
-  <Grid x:Name="RootGrid" Opacity="0">
-    <Grid.Background>
-      <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
-        <GradientStop Color="#050505" Offset="0"/>
-        <GradientStop Color="#0B0B0B" Offset="0.6"/>
-        <GradientStop Color="#050505" Offset="1"/>
-      </LinearGradientBrush>
-    </Grid.Background>
-    <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+    <Grid x:Name="RootGrid" Opacity="0" Margin="2" ClipToBounds="True">
+      <Grid.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#070E0A" Offset="0"/><GradientStop Color="#0A120D" Offset="0.6"/><GradientStop Color="#060907" Offset="1"/></LinearGradientBrush></Grid.Background>
+      <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
     <Image x:Name="BgImage" Grid.RowSpan="3" Stretch="UniformToFill" IsHitTestVisible="False"/>
 
-    <Border Grid.Row="0" Margin="16,16,16,10" Padding="18" Background="#00000000" BorderBrush="#00000000" BorderThickness="1" CornerRadius="16">
+    <Border Grid.Row="0" Margin="8,2,10,1" Padding="10,3" Background="#D0080C0A" BorderBrush="#1B2821" BorderThickness="1" CornerRadius="10">
       <Grid>
-        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
-        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
-          <Border Width="58" Height="58" CornerRadius="16" Background="#00000000" BorderBrush="#FFFFFF" BorderThickness="1.5" Margin="0,0,16,0">
+        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+        <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Grid.Column="0">
+          <Border Width="38" Height="38" CornerRadius="12" Background="#101713" BorderBrush="#294535" BorderThickness="1" Margin="0,0,10,0">
             <Grid>
-              <Ellipse Width="36" Height="36" Stroke="#FFFFFF" StrokeThickness="1.5" Opacity="0.9"/>
-              <TextBlock Text="N" Foreground="#FFFFFF" FontSize="24" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+              <Ellipse Width="27" Height="27" Stroke="#21D17D" StrokeThickness="1.5" Opacity="0.9"/>
+              <TextBlock Text="N" Foreground="#21D17D" FontSize="18" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center"/>
             </Grid>
           </Border>
           <StackPanel>
-            <TextBlock x:Name="TitleText" FontSize="40" FontWeight="Black" Foreground="#FFFFFF"><Run Text="Nexus"/><Run Text="Optimizer" Foreground="#E10600"/>
-              <TextBlock.Effect><DropShadowEffect x:Name="TitleGlow" Color="#E10600" BlurRadius="26" ShadowDepth="0" Opacity="0.95"/></TextBlock.Effect>
+            <TextBlock x:Name="TitleText" FontSize="18" FontWeight="Black" Foreground="#FFFFFF"><Run Text="Nexus"/><Run Text="Optimizer" Foreground="#20CC78"/>
+              <TextBlock.Effect><DropShadowEffect x:Name="TitleGlow" Color="#13B86B" BlurRadius="19" ShadowDepth="0" Opacity="0.72"/></TextBlock.Effect>
             </TextBlock>
-            <TextBlock Text="Red / Black  •  Performance Suite" Foreground="#A3A3A3" Margin="2,4,0,0" FontSize="13"/>
+            <TextBlock Text="PERFORMANCE SUITE" Foreground="#788780" Margin="2,1,0,0" FontSize="9"/>
           </StackPanel>
         </StackPanel>
-        <Border Grid.Column="1" Background="#00000000" CornerRadius="10" Padding="12,8" BorderBrush="#00000000" BorderThickness="1">
+        <Border Grid.Column="1" Margin="0,0,12,0" VerticalAlignment="Center" Background="#0E1511" BorderBrush="#26352C" BorderThickness="1" CornerRadius="8" Padding="8,4">
+          <StackPanel Orientation="Horizontal"><TextBlock Text="◉" Foreground="#20CC78" Margin="0,0,7,0"/><TextBlock Text="NEXUSOPTIMIZER" Foreground="#AAB9B0" FontSize="10" FontWeight="Bold"/></StackPanel>
+        </Border>
+        <Border Grid.Column="2" Background="#00000000" CornerRadius="10" Padding="12,8" BorderBrush="#00000000" BorderThickness="1">
           <StackPanel>
             <TextBlock x:Name="AdminText" Text="Admin: ..." FontWeight="SemiBold" HorizontalAlignment="Right"/>
             <TextBlock x:Name="StatusText" Text="Ready" Foreground="#FFFFFF" HorizontalAlignment="Right" Margin="0,6,0,0"/>
@@ -847,22 +845,26 @@ $xaml = @"
       </Grid>
     </Border>
 
-    <Grid Grid.Row="1" Margin="16,0,16,10">
-      <Grid.ColumnDefinitions><ColumnDefinition Width="220"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-      <Border Grid.Column="0" Background="#00000000" BorderBrush="#00000000" BorderThickness="1" CornerRadius="14" Padding="10" Margin="0,0,10,0">
-        <StackPanel>
-          <TextBlock Text="РАЗДЕЛЫ" Foreground="#8A8A8A" FontSize="11" Margin="6,4,0,10" FontWeight="Bold"/>
-          <Button x:Name="NavMonitor" Style="{StaticResource NavBtn}" Content="Главная"/>
-          <Button x:Name="NavTweaks" Style="{StaticResource NavBtn}" Content="Оптимизация"/>
-          <Button x:Name="NavProfiles" Style="{StaticResource NavBtn}" Content="Профили"/>
-          <Button x:Name="NavRust" Style="{StaticResource NavBtn}" Content="Дополнительно"/>
-          <Button x:Name="NavColor" Style="{StaticResource NavBtn}" Content="Цветокоррекция"/>
-          <Button x:Name="NavCrosshair" Style="{StaticResource NavBtn}" Content="Прицелы"/>
-          <Button x:Name="NavBackups" Style="{StaticResource NavBtn}" Content="Настройки"/>
-          <Separator Margin="0,10,0,10" Background="#2A2A2A"/>
-          <Button x:Name="BtnRestorePoint" Content="Точка восстановления"/>
-          <Button x:Name="BtnRefresh" Content="Обновить"/>
-        </StackPanel>
+    <Grid Grid.Row="1" Margin="8,0,10,7">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="222"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+      <Border Grid.Column="0" Background="#E0070A08" BorderBrush="#17231C" BorderThickness="1" CornerRadius="10" Padding="7" Margin="0,0,9,0">
+        <Grid><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+         <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled"><StackPanel>
+          <TextBlock Text="ГЛАВНОЕ" Foreground="#65736B" FontSize="9" Margin="9,5,0,5" FontWeight="Bold"/>
+          <Button x:Name="NavMonitor" Style="{StaticResource NavBtn}" Content="⌂   Главная"/>
+          <TextBlock Text="ОПТИМИЗАЦИЯ" Foreground="#65736B" FontSize="9" Margin="9,12,0,5" FontWeight="Bold"/>
+          <Button x:Name="NavTweaks" Style="{StaticResource NavBtn}" Content="ϟ   Твики"/>
+          <Button x:Name="NavProfiles" Style="{StaticResource NavBtn}" Content="▦   Профили"/>
+          <Button x:Name="NavRust" Style="{StaticResource NavBtn}" Content="◉   Rust"/>
+          <Button x:Name="NavColor" Style="{StaticResource NavBtn}" Content="◐   Цвет в играх"/>
+          <Button x:Name="NavCrosshair" Style="{StaticResource NavBtn}" Content="⊙   Прицел"/>
+          <TextBlock Text="ПРОЧЕЕ" Foreground="#65736B" FontSize="9" Margin="9,12,0,5" FontWeight="Bold"/>
+          <Button x:Name="NavBackups" Style="{StaticResource NavBtn}" Content="⚙   Настройки"/>
+          <Button x:Name="BtnRestorePoint" Style="{StaticResource NavBtn}" Content="↶   Восстановление"/>
+          <Button x:Name="BtnRefresh" Style="{StaticResource NavBtn}" Content="↻   Обновить"/>
+         </StackPanel></ScrollViewer>
+         <Border Grid.Row="1" Background="#101512" BorderBrush="#25332A" BorderThickness="1" CornerRadius="9" Padding="9,8" Margin="1,8,1,1"><StackPanel><TextBlock Text="NEXUSOPTIMIZER" Foreground="#20CC78" FontSize="10" FontWeight="Bold"/><TextBlock Text="Performance Suite" Foreground="#788780" FontSize="10" Margin="0,3,0,0"/></StackPanel></Border>
+        </Grid>
       </Border>
 
       <Grid Grid.Column="1">
@@ -871,33 +873,33 @@ $xaml = @"
           <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
           <Grid Grid.Row="0">
             <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
-            <Border Grid.Column="0" Background="#B30C0C0C" BorderBrush="#33E10600" BorderThickness="1" CornerRadius="18" Padding="26" Margin="6">
+            <Border Grid.Column="0" Background="#B8101512" BorderBrush="#223B2D" BorderThickness="1" CornerRadius="18" Padding="26" Margin="6">
               <StackPanel>
-                <TextBlock Text="Повышение FPS" Foreground="#E0E0E0" FontSize="22" FontWeight="SemiBold"/>
-                <TextBlock Text="Быстрее. Плавнее. Стабильнее." Foreground="#8A8A8A" FontSize="13" Margin="0,4,0,18"/>
-                <TextBlock Text="✔  Оптимизация системы" Foreground="#E0E0E0" Margin="0,4,0,4"/>
-                <TextBlock Text="✔  Твики для Rust" Foreground="#E0E0E0" Margin="0,4,0,4"/>
-                <TextBlock Text="✔  Улучшение FPS" Foreground="#E0E0E0" Margin="0,4,0,4"/>
-                <TextBlock Text="✔  Снижение лагов" Foreground="#E0E0E0" Margin="0,4,0,4"/>
+                <TextBlock Text="Повышение FPS" Foreground="#D8E2DB" FontSize="22" FontWeight="SemiBold"/>
+                <TextBlock Text="Быстрее. Плавнее. Стабильнее." Foreground="#77847C" FontSize="13" Margin="0,4,0,18"/>
+                <TextBlock Text="✔  Оптимизация системы" Foreground="#D8E2DB" Margin="0,4,0,4"/>
+                <TextBlock Text="✔  Твики для Rust" Foreground="#D8E2DB" Margin="0,4,0,4"/>
+                <TextBlock Text="✔  Улучшение FPS" Foreground="#D8E2DB" Margin="0,4,0,4"/>
+                <TextBlock Text="✔  Снижение лагов" Foreground="#D8E2DB" Margin="0,4,0,4"/>
               </StackPanel>
             </Border>
-            <Border Grid.Column="1" Background="#B30C0C0C" BorderBrush="#2A2A2A" BorderThickness="1" CornerRadius="18" Padding="22" Margin="6">
+            <Border Grid.Column="1" Background="#B8101512" BorderBrush="#25332A" BorderThickness="1" CornerRadius="18" Padding="22" Margin="6">
               <StackPanel>
                 <TextBlock Text="Информация" Foreground="#FFFFFF" FontSize="18" FontWeight="Bold" Margin="0,0,0,12"/>
-                <TextBlock x:Name="SysOsText" Text="ОС:" Foreground="#D4D4D4" TextWrapping="Wrap" Margin="0,3,0,3"/>
-                <TextBlock x:Name="SysCpuText" Text="CPU:" Foreground="#D4D4D4" TextWrapping="Wrap" Margin="0,3,0,3"/>
-                <TextBlock x:Name="SysGpuText" Text="GPU:" Foreground="#D4D4D4" TextWrapping="Wrap" Margin="0,3,0,3"/>
-                <TextBlock x:Name="SysRamText" Text="RAM:" Foreground="#D4D4D4" TextWrapping="Wrap" Margin="0,3,0,3"/>
-                <TextBlock Text="❄ С Новым Годом! ❄" Foreground="#FF2A2A" FontFamily="Segoe Script" FontSize="28" FontWeight="Bold" Margin="0,22,0,0" HorizontalAlignment="Left"><TextBlock.RenderTransform><RotateTransform Angle="-5"/></TextBlock.RenderTransform><TextBlock.Effect><DropShadowEffect Color="#E10600" BlurRadius="16" ShadowDepth="0" Opacity="0.95"/></TextBlock.Effect></TextBlock>
+                <TextBlock x:Name="SysOsText" Text="ОС:" Foreground="#A9B8AF" TextWrapping="Wrap" Margin="0,3,0,3"/>
+                <TextBlock x:Name="SysCpuText" Text="CPU:" Foreground="#A9B8AF" TextWrapping="Wrap" Margin="0,3,0,3"/>
+                <TextBlock x:Name="SysGpuText" Text="GPU:" Foreground="#A9B8AF" TextWrapping="Wrap" Margin="0,3,0,3"/>
+                <TextBlock x:Name="SysRamText" Text="RAM:" Foreground="#A9B8AF" TextWrapping="Wrap" Margin="0,3,0,3"/>
+                <TextBlock Text="❄ С Новым Годом! ❄" Foreground="#20CC78" FontFamily="Segoe Script" FontSize="28" FontWeight="Bold" Margin="0,22,0,0" HorizontalAlignment="Left"><TextBlock.RenderTransform><RotateTransform Angle="-5"/></TextBlock.RenderTransform><TextBlock.Effect><DropShadowEffect Color="#20CC78" BlurRadius="16" ShadowDepth="0" Opacity="0.95"/></TextBlock.Effect></TextBlock>
               </StackPanel>
             </Border>
           </Grid>
-          <Button x:Name="BtnStartOptimize" Grid.Row="1" Content="Начать оптимизацию" FontSize="18" FontWeight="Bold" Padding="48,16" Margin="6,14,6,14" HorizontalAlignment="Center" BorderBrush="#E10600" BorderThickness="2"><Button.Effect><DropShadowEffect Color="#E10600" BlurRadius="28" ShadowDepth="0" Opacity="0.9"/></Button.Effect></Button>
+          <Button x:Name="BtnStartOptimize" Grid.Row="1" Content="Начать оптимизацию" FontSize="18" FontWeight="Bold" Padding="48,16" Margin="6,14,6,14" HorizontalAlignment="Center" BorderBrush="#20CC78" BorderThickness="2"><Button.Effect><DropShadowEffect Color="#20CC78" BlurRadius="28" ShadowDepth="0" Opacity="0.9"/></Button.Effect></Button>
           <UniformGrid Grid.Row="2" Columns="4">
-            <Border Background="#B30C0C0C" BorderBrush="#2A2A2A" BorderThickness="1" CornerRadius="16" Padding="16" Margin="6"><StackPanel><TextBlock Text="FPS" Foreground="#8A8A8A" FontSize="12" FontWeight="SemiBold"/><TextBlock x:Name="TileFpsText" Text="—" FontSize="24" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,6,0,0"/></StackPanel></Border>
-            <Border Background="#B30C0C0C" BorderBrush="#2A2A2A" BorderThickness="1" CornerRadius="16" Padding="16" Margin="6"><StackPanel><TextBlock Text="Процессор" Foreground="#8A8A8A" FontSize="12" FontWeight="SemiBold"/><TextBlock x:Name="CpuText" Text="CPU: --" FontSize="22" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,6,0,0"/><ProgressBar x:Name="CpuBar" Minimum="0" Maximum="100" Margin="0,10,0,0"/></StackPanel></Border>
-            <Border Background="#B30C0C0C" BorderBrush="#2A2A2A" BorderThickness="1" CornerRadius="16" Padding="16" Margin="6"><StackPanel><TextBlock Text="Видеокарта" Foreground="#8A8A8A" FontSize="12" FontWeight="SemiBold"/><TextBlock x:Name="GpuText" Text="GPU: --" FontSize="22" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,6,0,0"/><ProgressBar x:Name="GpuBar" Minimum="0" Maximum="100" Margin="0,10,0,0"/></StackPanel></Border>
-            <Border Background="#B30C0C0C" BorderBrush="#2A2A2A" BorderThickness="1" CornerRadius="16" Padding="16" Margin="6"><StackPanel><TextBlock Text="ОЗУ" Foreground="#8A8A8A" FontSize="12" FontWeight="SemiBold"/><TextBlock x:Name="RamText" Text="RAM: --" FontSize="14" FontWeight="Bold" Foreground="#E5E5E5" Margin="0,6,0,0"/><ProgressBar x:Name="RamBar" Minimum="0" Maximum="100" Margin="0,10,0,0"/></StackPanel></Border>
+            <Border Background="#B8101512" BorderBrush="#25332A" BorderThickness="1" CornerRadius="16" Padding="16" Margin="6"><StackPanel><TextBlock Text="FPS" Foreground="#77847C" FontSize="12" FontWeight="SemiBold"/><TextBlock x:Name="TileFpsText" Text="—" FontSize="24" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,6,0,0"/></StackPanel></Border>
+            <Border Background="#B8101512" BorderBrush="#25332A" BorderThickness="1" CornerRadius="16" Padding="16" Margin="6"><StackPanel><TextBlock Text="Процессор" Foreground="#77847C" FontSize="12" FontWeight="SemiBold"/><TextBlock x:Name="CpuText" Text="CPU: --" FontSize="22" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,6,0,0"/><ProgressBar x:Name="CpuBar" Minimum="0" Maximum="100" Margin="0,10,0,0"/></StackPanel></Border>
+            <Border Background="#B8101512" BorderBrush="#25332A" BorderThickness="1" CornerRadius="16" Padding="16" Margin="6"><StackPanel><TextBlock Text="Видеокарта" Foreground="#77847C" FontSize="12" FontWeight="SemiBold"/><TextBlock x:Name="GpuText" Text="GPU: --" FontSize="22" FontWeight="Bold" Foreground="#FFFFFF" Margin="0,6,0,0"/><ProgressBar x:Name="GpuBar" Minimum="0" Maximum="100" Margin="0,10,0,0"/></StackPanel></Border>
+            <Border Background="#B8101512" BorderBrush="#25332A" BorderThickness="1" CornerRadius="16" Padding="16" Margin="6"><StackPanel><TextBlock Text="ОЗУ" Foreground="#77847C" FontSize="12" FontWeight="SemiBold"/><TextBlock x:Name="RamText" Text="RAM: --" FontSize="14" FontWeight="Bold" Foreground="#E2EBE5" Margin="0,6,0,0"/><ProgressBar x:Name="RamBar" Minimum="0" Maximum="100" Margin="0,10,0,0"/></StackPanel></Border>
           </UniformGrid>
           <StackPanel Grid.Row="2" Visibility="Collapsed">
             <TextBlock x:Name="SysDiskText" Text="Disks:"/>
@@ -915,9 +917,9 @@ $xaml = @"
           <Border Grid.Row="0" Background="#00000000" BorderBrush="#00000000" BorderThickness="1" CornerRadius="14" Padding="10" Margin="0,0,0,10">
             <DockPanel>
               <TextBlock Text="Твики" Foreground="#FFFFFF" FontSize="24" FontWeight="Bold" VerticalAlignment="Center" Margin="6,0,16,0"/>
-              <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="8,0,4,0" Foreground="#A3A3A3"/>
+              <TextBlock Text="Поиск:" VerticalAlignment="Center" Margin="8,0,4,0" Foreground="#7C8A81"/>
               <TextBox x:Name="SearchBox" Width="260"/>
-              <TextBlock Text="Категория:" VerticalAlignment="Center" Margin="10,0,4,0" Foreground="#A3A3A3"/>
+              <TextBlock Text="Категория:" VerticalAlignment="Center" Margin="10,0,4,0" Foreground="#7C8A81"/>
               <ComboBox x:Name="CategoryCombo" Width="200"/>
               <TextBlock x:Name="TweakCountText" Text="Tweaks: 0" VerticalAlignment="Center" Foreground="#FFFFFF" Margin="16,0,0,0"/>
             </DockPanel>
@@ -935,7 +937,7 @@ $xaml = @"
           <Border Grid.Row="0" Background="#00000000" BorderBrush="#00000000" BorderThickness="1" CornerRadius="14" Padding="12" Margin="0,0,0,10">
             <StackPanel>
               <TextBlock Text="Профили" Foreground="#FFFFFF" FontSize="24" FontWeight="Bold"/>
-              <TextBlock Text="Один клик — профиль применяется. Перед применением будет подтверждение." Foreground="#A3A3A3" Margin="0,4,0,0"/>
+              <TextBlock Text="Один клик — профиль применяется. Перед применением будет подтверждение." Foreground="#7C8A81" Margin="0,4,0,0"/>
             </StackPanel>
           </Border>
           <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
@@ -949,13 +951,13 @@ $xaml = @"
           <Border Grid.Column="0" Background="#00000000" BorderBrush="#00000000" BorderThickness="1" CornerRadius="14" Margin="0,0,8,0" Padding="14">
             <StackPanel>
               <TextBlock Text="Rust оптимизация" Foreground="#FFFFFF" FontSize="22" FontWeight="Bold"/>
-              <TextBlock Text="Быстрые действия для Rust" Foreground="#A3A3A3" Margin="0,4,0,12"/>
+              <TextBlock Text="Быстрые действия для Rust" Foreground="#7C8A81" Margin="0,4,0,12"/>
               <Button x:Name="BtnRustPriority" Content="High priority для Rust (если запущен)"/>
               <Button x:Name="BtnRustLaunch" Content="Показать Steam launch options"/>
               <Button x:Name="BtnRustVerify" Content="Открыть Steam Verify"/>
               <Button x:Name="BtnRustConfig" Content="Открыть client.cfg"/>
               <Button x:Name="BtnRustClean" Content="Очистить Rust логи/кэш (safe)"/>
-              <Separator Margin="0,10,0,10" Background="#2A2A2A"/>
+              <Separator Margin="0,10,0,10" Background="#25332A"/>
               <TextBlock Text="Ручная команда (PowerShell/CMD)" Foreground="#FFFFFF" FontWeight="Bold" Margin="0,0,0,8"/>
               <ComboBox x:Name="ManualEngineCombo" Width="160" HorizontalAlignment="Left"/>
               <TextBox x:Name="ManualCommandBox" Height="70" TextWrapping="Wrap" AcceptsReturn="True" VerticalScrollBarVisibility="Auto" Text="powercfg /getactivescheme"/>
@@ -973,22 +975,22 @@ $xaml = @"
               <WrapPanel>
                 <TextBlock x:Name="FpsAvgText" Text="Avg FPS: -" Margin="6" FontSize="15" Foreground="#FFFFFF" FontWeight="Bold"/>
                 <TextBlock x:Name="Fps1LowText" Text="1% Low: -" Margin="6" FontSize="15" Foreground="#FFFFFF" FontWeight="Bold"/>
-                <TextBlock x:Name="Fps01LowText" Text="0.1% Low: -" Margin="6" FontSize="15" Foreground="#D4D4D4" FontWeight="Bold"/>
-                <TextBlock x:Name="FrameP95Text" Text="P95: -" Margin="6" FontSize="15" Foreground="#D4D4D4"/>
-                <TextBlock x:Name="FrameP99Text" Text="P99: -" Margin="6" FontSize="15" Foreground="#D4D4D4"/>
-                <TextBlock x:Name="SamplesText" Text="Samples: -" Margin="6" FontSize="15" Foreground="#A3A3A3"/>
+                <TextBlock x:Name="Fps01LowText" Text="0.1% Low: -" Margin="6" FontSize="15" Foreground="#A9B8AF" FontWeight="Bold"/>
+                <TextBlock x:Name="FrameP95Text" Text="P95: -" Margin="6" FontSize="15" Foreground="#A9B8AF"/>
+                <TextBlock x:Name="FrameP99Text" Text="P99: -" Margin="6" FontSize="15" Foreground="#A9B8AF"/>
+                <TextBlock x:Name="SamplesText" Text="Samples: -" Margin="6" FontSize="15" Foreground="#7C8A81"/>
               </WrapPanel>
               <Border Background="#00000000" BorderBrush="#00000000" BorderThickness="1" CornerRadius="10" Height="260" Margin="0,8,0,8"><Canvas x:Name="FpsChartCanvas"/></Border>
-              <TextBlock x:Name="FpsAnalysisDetails" Text="Загрузите лог для анализа." Foreground="#A3A3A3" TextWrapping="Wrap"/>
-              <Separator Margin="0,10,0,10" Background="#2A2A2A"/>
+              <TextBlock x:Name="FpsAnalysisDetails" Text="Загрузите лог для анализа." Foreground="#7C8A81" TextWrapping="Wrap"/>
+              <Separator Margin="0,10,0,10" Background="#25332A"/>
               <TextBlock Text="NVIDIA (безопасно)" Foreground="#FFFFFF" FontWeight="Bold"/>
-              <TextBlock x:Name="NvStatusText" Text="NVIDIA: проверка..." Foreground="#D4D4D4" Margin="0,6,0,6" TextWrapping="Wrap"/>
+              <TextBlock x:Name="NvStatusText" Text="NVIDIA: проверка..." Foreground="#A9B8AF" Margin="0,6,0,6" TextWrapping="Wrap"/>
               <StackPanel Orientation="Horizontal">
                 <TextBox x:Name="NvPowerBox" Width="90" Text="0"/>
                 <Button x:Name="BtnApplyNvPower" Content="Применить Power Limit"/>
                 <Button x:Name="BtnNvRefresh" Content="Обновить"/>
               </StackPanel>
-              <TextBlock x:Name="NvRangeText" Text="Диапазон: -" Foreground="#A3A3A3" Margin="0,4,0,0"/>
+              <TextBlock x:Name="NvRangeText" Text="Диапазон: -" Foreground="#7C8A81" Margin="0,4,0,0"/>
             </StackPanel>
           </Border>
         </Grid>
@@ -998,7 +1000,7 @@ $xaml = @"
           <Border Background="#00000000" CornerRadius="14" Padding="14">
             <StackPanel>
               <TextBlock Text="Цветокоррекция" Foreground="#FFFFFF" FontSize="22" FontWeight="Bold"/>
-              <TextBlock Text="Меняет цвета всего экрана, пока программа открыта" Foreground="#A3A3A3" Margin="0,4,0,14"/>
+              <TextBlock Text="Меняет цвета всего экрана, пока программа открыта" Foreground="#7C8A81" Margin="0,4,0,14"/>
               <WrapPanel>
                 <Button x:Name="BtnColorMild" Content="Умеренный" Margin="0,0,8,8"/>
                 <Button x:Name="BtnColorSat" Content="Насыщенный" Margin="0,0,8,8"/>
@@ -1008,21 +1010,21 @@ $xaml = @"
               </WrapPanel>
               <Grid Margin="0,14,0,0">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
-                <TextBlock Text="Насыщенность" Foreground="#E0E0E0" VerticalAlignment="Center"/>
+                <TextBlock Text="Насыщенность" Foreground="#D8E2DB" VerticalAlignment="Center"/>
                 <Slider x:Name="SatSlider" Grid.Column="1" Minimum="0" Maximum="200" Value="100" VerticalAlignment="Center"/>
-                <TextBlock x:Name="SatText" Grid.Column="2" Foreground="#E0E0E0" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="SatText" Grid.Column="2" Foreground="#D8E2DB" VerticalAlignment="Center" HorizontalAlignment="Right"/>
               </Grid>
               <Grid Margin="0,14,0,0">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
-                <TextBlock Text="Контраст" Foreground="#E0E0E0" VerticalAlignment="Center"/>
+                <TextBlock Text="Контраст" Foreground="#D8E2DB" VerticalAlignment="Center"/>
                 <Slider x:Name="ContrastSlider" Grid.Column="1" Minimum="0" Maximum="200" Value="100" VerticalAlignment="Center"/>
-                <TextBlock x:Name="ContrastText" Grid.Column="2" Foreground="#E0E0E0" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="ContrastText" Grid.Column="2" Foreground="#D8E2DB" VerticalAlignment="Center" HorizontalAlignment="Right"/>
               </Grid>
               <Grid Margin="0,14,0,0">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
-                <TextBlock Text="Яркость" Foreground="#E0E0E0" VerticalAlignment="Center"/>
+                <TextBlock Text="Яркость" Foreground="#D8E2DB" VerticalAlignment="Center"/>
                 <Slider x:Name="BrightSlider" Grid.Column="1" Minimum="-100" Maximum="100" Value="0" VerticalAlignment="Center"/>
-                <TextBlock x:Name="BrightText" Grid.Column="2" Foreground="#E0E0E0" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="BrightText" Grid.Column="2" Foreground="#D8E2DB" VerticalAlignment="Center" HorizontalAlignment="Right"/>
               </Grid>
               <Button x:Name="BtnColorReset" Content="Сбросить" Margin="0,18,0,0" HorizontalAlignment="Left"/>
             </StackPanel>
@@ -1032,15 +1034,15 @@ $xaml = @"
           <Border Background="#00000000" CornerRadius="14" Padding="14">
             <StackPanel>
               <TextBlock Text="Прицелы" Foreground="#FFFFFF" FontSize="22" FontWeight="Bold"/>
-              <TextBlock Text="Прицел показывается поверх экрана. В Rust включите режим «Без рамки» (borderless): в полноэкранном режиме прицел не виден." Foreground="#A3A3A3" TextWrapping="Wrap" Margin="0,4,0,14"/>
-              <TextBlock Text="Тип" Foreground="#E0E0E0"/>
+              <TextBlock Text="Прицел показывается поверх экрана. В Rust включите режим «Без рамки» (borderless): в полноэкранном режиме прицел не виден." Foreground="#7C8A81" TextWrapping="Wrap" Margin="0,4,0,14"/>
+              <TextBlock Text="Тип" Foreground="#D8E2DB"/>
               <WrapPanel Margin="0,6,0,12">
                 <Button x:Name="BtnXhCross" Margin="0,0,8,8" Padding="6"/>
                 <Button x:Name="BtnXhDot" Margin="0,0,8,8" Padding="6"/>
                 <Button x:Name="BtnXhCircle" Margin="0,0,8,8" Padding="6"/>
                 <Button x:Name="BtnXhBoth" Margin="0,0,8,8" Padding="6"/>
               </WrapPanel>
-              <TextBlock Text="Цвет" Foreground="#E0E0E0"/>
+              <TextBlock Text="Цвет" Foreground="#D8E2DB"/>
               <WrapPanel Margin="0,6,0,12">
                 <Button x:Name="BtnXhRed" Content="Красный" Margin="0,0,8,8"/>
                 <Button x:Name="BtnXhWhite" Content="Белый" Margin="0,0,8,8"/>
@@ -1049,21 +1051,21 @@ $xaml = @"
               </WrapPanel>
               <Grid Margin="0,8,0,0">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
-                <TextBlock Text="Размер" Foreground="#E0E0E0" VerticalAlignment="Center"/>
+                <TextBlock Text="Размер" Foreground="#D8E2DB" VerticalAlignment="Center"/>
                 <Slider x:Name="XhSizeSlider" Grid.Column="1" Minimum="2" Maximum="40" Value="12" VerticalAlignment="Center"/>
-                <TextBlock x:Name="XhSizeText" Grid.Column="2" Foreground="#E0E0E0" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="XhSizeText" Grid.Column="2" Foreground="#D8E2DB" VerticalAlignment="Center" HorizontalAlignment="Right"/>
               </Grid>
               <Grid Margin="0,14,0,0">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
-                <TextBlock Text="Зазор от центра" Foreground="#E0E0E0" VerticalAlignment="Center"/>
+                <TextBlock Text="Зазор от центра" Foreground="#D8E2DB" VerticalAlignment="Center"/>
                 <Slider x:Name="XhGapSlider" Grid.Column="1" Minimum="0" Maximum="20" Value="4" VerticalAlignment="Center"/>
-                <TextBlock x:Name="XhGapText" Grid.Column="2" Foreground="#E0E0E0" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="XhGapText" Grid.Column="2" Foreground="#D8E2DB" VerticalAlignment="Center" HorizontalAlignment="Right"/>
               </Grid>
               <Grid Margin="0,14,0,0">
                 <Grid.ColumnDefinitions><ColumnDefinition Width="170"/><ColumnDefinition Width="*"/><ColumnDefinition Width="70"/></Grid.ColumnDefinitions>
-                <TextBlock Text="Толщина" Foreground="#E0E0E0" VerticalAlignment="Center"/>
+                <TextBlock Text="Толщина" Foreground="#D8E2DB" VerticalAlignment="Center"/>
                 <Slider x:Name="XhThickSlider" Grid.Column="1" Minimum="1" Maximum="6" Value="2" VerticalAlignment="Center"/>
-                <TextBlock x:Name="XhThickText" Grid.Column="2" Foreground="#E0E0E0" VerticalAlignment="Center" HorizontalAlignment="Right"/>
+                <TextBlock x:Name="XhThickText" Grid.Column="2" Foreground="#D8E2DB" VerticalAlignment="Center" HorizontalAlignment="Right"/>
               </Grid>
               <Button x:Name="BtnXhToggle" Content="Включить прицел" Margin="0,18,0,0" HorizontalAlignment="Left"/>
             </StackPanel>
@@ -1089,9 +1091,9 @@ $xaml = @"
       </Grid>
     </Grid>
 
-    <Border Grid.Row="2" Margin="16,0,16,16" Padding="10" Background="#00000000" BorderBrush="#00000000" BorderThickness="1" CornerRadius="10">
+    <Border Grid.Row="2" Margin="10,0,12,8" Padding="7" Background="#A80A0E0B" BorderBrush="#202C25" BorderThickness="1" CornerRadius="9">
       <DockPanel>
-        <TextBlock Text="NexusOptimizer  •  Red / Black  •  Safe apply + rollback" Foreground="#A3A3A3"/>
+        <TextBlock Text="NexusOptimizer  •  Performance Suite" Foreground="#7E9085" FontSize="11"/>
         <TextBlock x:Name="ClockText" DockPanel.Dock="Right" Foreground="#FFFFFF" HorizontalAlignment="Right"/>
       </DockPanel>
     </Border>
@@ -1334,6 +1336,7 @@ function Update-SnowCaps {
     foreach ($n in @('BtnStartOptimize','BtnRestorePoint','BtnRefresh','NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair','NavBackups','BtnApplyRustProfile','BtnOpenGraphics','BtnOpenPower')) {
         if (-not $script:Ui.ContainsKey($n)) { continue }
         $b = $script:Ui[$n]
+        if ($n -like 'Nav*') { continue }
         if ($b.ActualWidth -le 0 -or -not $b.IsVisible) {
             if ($script:CapShapes.ContainsKey($n)) { $script:CapShapes[$n].Visibility = 'Collapsed' }
             continue
@@ -1397,17 +1400,17 @@ function Show-Page([string]$Name) {
     foreach ($p in @('PageMonitor','PageTweaks','PageProfiles','PageRust','PageColor','PageCrosshair','PageBackups')) {
         $script:Ui[$p].Visibility = if ($p -eq $Name) { 'Visible' } else { 'Collapsed' }
     }
-    foreach ($b in @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair','NavBackups')) { $script:Ui[$b].Background = '#00000000'; $script:Ui[$b].Foreground = '#D4D4D4' }
+    foreach ($b in @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair','NavBackups')) { $script:Ui[$b].Background = '#00000000'; $script:Ui[$b].Foreground = '#A9B8AF' }
     $map = @{PageMonitor='NavMonitor'; PageTweaks='NavTweaks'; PageProfiles='NavProfiles'; PageRust='NavRust'; PageColor='NavColor'; PageCrosshair='NavCrosshair'; PageBackups='NavBackups'}
     $btn = $map[$Name]
-    if ($btn) { $script:Ui[$btn].Background = '#E10600'; $script:Ui[$btn].Foreground = '#FFFFFF' }
+    if ($btn) { $script:Ui[$btn].Background = '#14251B'; $script:Ui[$btn].BorderBrush = '#243A2D'; $script:Ui[$btn].Foreground = '#FFFFFF' }
     if ($btn -and $script:CapShapes.ContainsKey($btn)) { Clear-SnowCaps -Only @($btn) }
     foreach ($n in @($script:CapShapes.Keys)) {
         if (-not $script:Ui[$n].IsVisible) { $script:CapShapes[$n].Visibility = 'Collapsed' }
     }
 }
 
-$Script:AppVersion = '1.0.9'
+$Script:AppVersion = '1.0.10'
 $Script:UpdateConfigPath = Join-Path $Script:AppRoot 'updater.json'
 
 function Get-UpdaterConfig {
@@ -1477,7 +1480,7 @@ function Show-NexusInfo {
     <Style TargetType="Button">
       <Setter Property="Foreground" Value="#FFFFFF"/>
       <Setter Property="Background" Value="#A0101010"/>
-      <Setter Property="BorderBrush" Value="#E10600"/>
+      <Setter Property="BorderBrush" Value="#20CC78"/>
       <Setter Property="FontWeight" Value="Bold"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Template">
@@ -1488,7 +1491,7 @@ function Show-NexusInfo {
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="Bd" Property="Background" Value="#CCE10600"/>
+                <Setter TargetName="Bd" Property="Background" Value="#6620CC78"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -1496,22 +1499,22 @@ function Show-NexusInfo {
       </Setter>
     </Style>
   </Window.Resources>
-  <Border x:Name="Root" CornerRadius="18" BorderBrush="#E10600" BorderThickness="1" Padding="26">
+  <Border x:Name="Root" CornerRadius="18" BorderBrush="#20CC78" BorderThickness="1" Padding="26">
     <Border.Background>
       <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#F21C0404" Offset="0"/>
-        <GradientStop Color="#F2080808" Offset="0.55"/>
-        <GradientStop Color="#F2000000" Offset="1"/>
+        <GradientStop Color="#14251A" Offset="0"/>
+        <GradientStop Color="#101713" Offset="0.55"/>
+        <GradientStop Color="#090B0A" Offset="1"/>
       </LinearGradientBrush>
     </Border.Background>
     <Border.Effect>
-      <DropShadowEffect Color="#E10600" BlurRadius="30" ShadowDepth="0" Opacity="0.45"/>
+      <DropShadowEffect Color="#20CC78" BlurRadius="30" ShadowDepth="0" Opacity="0.45"/>
     </Border.Effect>
     <StackPanel>
-      <TextBlock x:Name="Ttl" Foreground="#E10600" FontSize="12" FontWeight="Bold"/>
+      <TextBlock x:Name="Ttl" Foreground="#20CC78" FontSize="12" FontWeight="Bold"/>
       <TextBlock x:Name="Msg" Foreground="#F0F0F0" FontSize="15" TextWrapping="Wrap" Margin="0,10,0,0"/>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,22,0,0">
-        <Button x:Name="BtnOk" Content="ОК" Width="140" Height="38" Background="#D9E10600"/>
+        <Button x:Name="BtnOk" Content="ОК" Width="140" Height="38" Background="#D9188750"/>
       </StackPanel>
     </StackPanel>
   </Border>
@@ -1534,7 +1537,7 @@ function Show-UpdatePrompt {
     <Style TargetType="Button">
       <Setter Property="Foreground" Value="#FFFFFF"/>
       <Setter Property="Background" Value="#A0101010"/>
-      <Setter Property="BorderBrush" Value="#E10600"/>
+      <Setter Property="BorderBrush" Value="#20CC78"/>
       <Setter Property="FontWeight" Value="Bold"/>
       <Setter Property="Cursor" Value="Hand"/>
       <Setter Property="Template">
@@ -1545,7 +1548,7 @@ function Show-UpdatePrompt {
             </Border>
             <ControlTemplate.Triggers>
               <Trigger Property="IsMouseOver" Value="True">
-                <Setter TargetName="Bd" Property="Background" Value="#CCE10600"/>
+                <Setter TargetName="Bd" Property="Background" Value="#6620CC78"/>
               </Trigger>
             </ControlTemplate.Triggers>
           </ControlTemplate>
@@ -1553,21 +1556,21 @@ function Show-UpdatePrompt {
       </Setter>
     </Style>
   </Window.Resources>
-  <Border x:Name="Root" CornerRadius="18" BorderBrush="#E10600" BorderThickness="1" Padding="26">
+  <Border x:Name="Root" CornerRadius="18" BorderBrush="#20CC78" BorderThickness="1" Padding="26">
     <Border.Background>
       <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
-        <GradientStop Color="#F21C0404" Offset="0"/>
-        <GradientStop Color="#F2080808" Offset="0.55"/>
-        <GradientStop Color="#F2000000" Offset="1"/>
+        <GradientStop Color="#14251A" Offset="0"/>
+        <GradientStop Color="#101713" Offset="0.55"/>
+        <GradientStop Color="#090B0A" Offset="1"/>
       </LinearGradientBrush>
     </Border.Background>
     <Border.Effect>
-      <DropShadowEffect Color="#E10600" BlurRadius="30" ShadowDepth="0" Opacity="0.45"/>
+      <DropShadowEffect Color="#20CC78" BlurRadius="30" ShadowDepth="0" Opacity="0.45"/>
     </Border.Effect>
     <StackPanel>
-      <TextBlock Text="ОБНОВЛЕНИЕ" Foreground="#E10600" FontSize="12" FontWeight="Bold"/>
+      <TextBlock Text="ОБНОВЛЕНИЕ" Foreground="#20CC78" FontSize="12" FontWeight="Bold"/>
       <TextBlock Text="Доступна новая версия" Foreground="#FFFFFF" FontSize="24" FontWeight="Bold" Margin="0,4,0,16"/>
-      <Border Background="#66140000" CornerRadius="12" Padding="16,12" BorderBrush="#33E10600" BorderThickness="1">
+      <Border Background="#88131C15" CornerRadius="12" Padding="16,12" BorderBrush="#4420CC78" BorderThickness="1">
         <Grid>
           <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
@@ -1578,7 +1581,7 @@ function Show-UpdatePrompt {
             <TextBlock Text="Текущая" Foreground="#A3A3A3" FontSize="12"/>
             <TextBlock x:Name="CurVer" Foreground="#E0E0E0" FontSize="18" FontWeight="SemiBold"/>
           </StackPanel>
-          <TextBlock Grid.Column="1" Text="→" Foreground="#E10600" FontSize="22" VerticalAlignment="Center" Margin="12,0"/>
+          <TextBlock Grid.Column="1" Text="→" Foreground="#20CC78" FontSize="22" VerticalAlignment="Center" Margin="12,0"/>
           <StackPanel Grid.Column="2">
             <TextBlock Text="Новая" Foreground="#A3A3A3" FontSize="12"/>
             <TextBlock x:Name="NewVer" Foreground="#FFFFFF" FontSize="18" FontWeight="Bold"/>
@@ -1593,7 +1596,7 @@ function Show-UpdatePrompt {
       </Border>
       <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
         <Button x:Name="BtnLater" Content="Позже" Width="120" Height="38" Margin="0,0,10,0"/>
-        <Button x:Name="BtnUpd" Content="Обновить" Width="160" Height="38" Background="#D9E10600"/>
+        <Button x:Name="BtnUpd" Content="Обновить" Width="160" Height="38" Background="#D9188750"/>
       </StackPanel>
       <TextBlock Text="Файлы проверяются по SHA256 перед установкой" Foreground="#6B6B6B" FontSize="11" Margin="0,14,0,0"/>
     </StackPanel>
@@ -2132,25 +2135,26 @@ function Show-LicenseWindow {
 function Show-AccountWindow {
     Add-Type -AssemblyName System.Net.Http
     $dialog = [Windows.Markup.XamlReader]::Parse(@'
-<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="NexusOptimizer — Вход" Width="452" SizeToContent="Height" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" FontFamily="Segoe UI" FontSize="14" Foreground="White">
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="NexusOptimizer — Вход" Width="500" SizeToContent="Height" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" FontFamily="Segoe UI" FontSize="14" Foreground="White">
  <Window.Resources>
   <Style TargetType="Button">
-   <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#251C1D"/><Setter Property="Height" Value="42"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/>
+    <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#111713"/><Setter Property="Height" Value="42"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
     <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="12" BorderBrush="#35FFFFFF" BorderThickness="1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <ControlTemplate.Triggers>
-     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#FF5147"/></Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#20CC78"/></Trigger>
      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="White"/></Trigger>
      <Trigger Property="IsPressed" Value="True"><Setter TargetName="Frame" Property="Opacity" Value="0.7"/></Trigger>
     </ControlTemplate.Triggers>
    </ControlTemplate></Setter.Value></Setter>
   </Style>
  </Window.Resources>
- <Border CornerRadius="20" BorderBrush="#C62B24" BorderThickness="1" Padding="30,22,30,24">
-  <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0.45,1"><GradientStop Color="#410C0C" Offset="0"/><GradientStop Color="#180D0D" Offset="0.36"/><GradientStop Color="#090909" Offset="1"/></LinearGradientBrush></Border.Background>
+  <Border CornerRadius="20" BorderBrush="#274634" BorderThickness="1" Padding="30,22,30,24">
+   <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0.45,1"><GradientStop Color="#14251A" Offset="0"/><GradientStop Color="#101713" Offset="0.36"/><GradientStop Color="#090B0A" Offset="1"/></LinearGradientBrush></Border.Background>
   <StackPanel>
-   <Grid x:Name="Header" Background="Transparent"><TextBlock VerticalAlignment="Center" FontWeight="Bold" FontSize="17"><Run Foreground="#FF5147">NEXUS</Run><Run>OPTIMIZER</Run></TextBlock><Button x:Name="Dismiss" HorizontalAlignment="Right" Width="32" Height="32" Content="×" FontSize="20" Background="Transparent" IsCancel="True" ToolTip="Закрыть"/></Grid>
-   <TextBlock x:Name="Heading" Text="Вход в аккаунт" FontSize="26" FontWeight="SemiBold" Margin="0,18,0,16"/>
+    <Grid x:Name="Header" Background="Transparent"><StackPanel Orientation="Horizontal" VerticalAlignment="Center"><Border Width="35" Height="35" CornerRadius="11" Background="#111A14" BorderBrush="#294535" BorderThickness="1" Margin="0,0,10,0"><Grid><Ellipse Width="25" Height="25" Stroke="#21D17D" StrokeThickness="1.4"/><TextBlock Text="N" Foreground="#21D17D" FontWeight="Bold" FontSize="16" HorizontalAlignment="Center" VerticalAlignment="Center"/></Grid></Border><StackPanel VerticalAlignment="Center"><TextBlock FontWeight="Bold" FontSize="15"><Run>NEXUS</Run><Run Foreground="#20CC78">OPTIMIZER</Run></TextBlock><TextBlock Text="АККАУНТ И ЛИЦЕНЗИЯ" Foreground="#829188" FontSize="9" FontWeight="Bold" Margin="1,2,0,0"/></StackPanel></StackPanel><Button x:Name="Dismiss" HorizontalAlignment="Right" Width="32" Height="32" Content="×" FontSize="20" Background="Transparent" IsCancel="True" ToolTip="Закрыть"/></Grid>
+    <TextBlock x:Name="Heading" Text="Вход в аккаунт" FontSize="26" FontWeight="SemiBold" Margin="0,22,0,4"/>
+    <TextBlock Text="Войдите, чтобы открыть NexusOptimizer" Foreground="#829188" FontSize="13" Margin="0,0,0,16"/>
    <StackPanel x:Name="Fields">
     <TextBlock Text="Логин" Foreground="#D6CACA"/>
     <Border Background="#99000000" BorderBrush="#745050" BorderThickness="1" CornerRadius="10" Margin="0,6,0,12" Padding="12,10"><TextBox x:Name="Username" AutomationProperties.Name="Логин" MaxLength="20" BorderThickness="0" Background="Transparent" Foreground="White" CaretBrush="White"/></Border>
@@ -2158,12 +2162,12 @@ function Show-AccountWindow {
     <Border Background="#99000000" BorderBrush="#745050" BorderThickness="1" CornerRadius="10" Margin="0,6,0,12" Padding="12,10"><PasswordBox x:Name="Pass" AutomationProperties.Name="Пароль" BorderThickness="0" Background="Transparent" Foreground="White" CaretBrush="White"/></Border>
     <PasswordBox x:Name="RepeatPass" Visibility="Collapsed" AutomationProperties.Name="Повторите пароль" Background="#120909" Foreground="White" CaretBrush="White" BorderBrush="#745050" Padding="12,9" Margin="0,0,0,12"/>
    </StackPanel>
-   <TextBlock x:Name="Feedback" TextWrapping="Wrap" Foreground="#FF948C" FontSize="13"/>
-   <Button x:Name="Submit" Content="Войти" Background="#D51D16" Margin="0,10,0,0" IsDefault="True"/>
+    <TextBlock x:Name="Feedback" TextWrapping="Wrap" Foreground="#FF948C" FontSize="13"/>
+    <Button x:Name="Submit" Content="Войти" Background="#16864E" BorderBrush="#20CC78" Margin="0,10,0,0" IsDefault="True"/>
    <StackPanel x:Name="Choices">
-    <Button x:Name="SwitchMode" Content="Создать аккаунт" Foreground="#FFACA7" Background="Transparent" Margin="0,8,0,0"/>
+     <Button x:Name="SwitchMode" Content="Создать аккаунт" Foreground="#35D98B" Background="Transparent" BorderBrush="Transparent" Margin="0,8,0,0"/>
     <TextBlock Text="или продолжить через" HorizontalAlignment="Center" Foreground="#B9ADAD" Margin="0,15,0,12" FontSize="13"/>
-    <UniformGrid Columns="2"><Button x:Name="Google" Content="Google" Margin="0,0,5,0"/><Button x:Name="Discord" Content="Discord" Background="#414790" Margin="5,0,0,0"/></UniformGrid>
+    <UniformGrid Columns="2"><Button x:Name="Google" Content="Google" Background="#FFFFFF" Foreground="#3C4043" BorderBrush="#DADCE0" Margin="0,0,5,0"/><Button x:Name="Discord" Content="Discord" Background="#5865F2" BorderBrush="#7983F5" Margin="5,0,0,0"/></UniformGrid>
    </StackPanel>
   </StackPanel>
  </Border>
@@ -2172,6 +2176,32 @@ function Show-AccountWindow {
     $controls = @{}
     foreach ($id in 'Header','Dismiss','Heading','Fields','Username','Pass','RepeatPass','Feedback','Submit','Choices','SwitchMode','Google','Discord') {
         $controls[$id] = $dialog.FindName($id)
+    }
+    foreach ($icon in @(@('Google','google-signin.png',18),@('Discord','discord-mark.png',20))) {
+        $resourcePath = Join-Path $Script:AppRoot ('assets\' + $icon[1])
+        if (Test-Path $resourcePath) {
+            $image = New-Object System.Windows.Controls.Image
+            $bitmap = [Windows.Media.Imaging.BitmapImage]::new()
+            $bitmap.BeginInit()
+            $bitmap.UriSource = [uri]$resourcePath
+            $bitmap.CacheOption = [Windows.Media.Imaging.BitmapCacheOption]::OnLoad
+            $bitmap.EndInit()
+            $bitmap.Freeze()
+            $image.Source = $bitmap
+            $image.Width = [double]$icon[2]
+            $image.Height = [double]$icon[2]
+            $image.Stretch = 'Uniform'
+            $image.Margin = '0,0,9,0'
+            $label = New-Object System.Windows.Controls.TextBlock
+            $label.Text = [string]$icon[0]
+            $label.VerticalAlignment = 'Center'
+            if ($icon[0] -eq 'Google') { $label.Foreground = Get-Brush '#3C4043' } else { $label.Foreground = Get-Brush '#FFFFFF' }
+            $row = New-Object System.Windows.Controls.StackPanel
+            $row.Orientation = 'Horizontal'
+            [void]$row.Children.Add($image)
+            [void]$row.Children.Add($label)
+            $controls[$icon[0]].Content = $row
+        }
     }
     $auth = @{ register=$false; busy=$false; provider=''; task=$null; state=''; next=[datetime]::MinValue; until=[datetime]::MinValue }
     $handler = [Net.Http.HttpClientHandler]::new()
@@ -2219,7 +2249,7 @@ function Show-AccountWindow {
                 $auth.state = [guid]::NewGuid().ToString('N')
                 $auth.until = [datetime]::UtcNow.AddMinutes(5)
                 $auth.next = [datetime]::UtcNow.AddSeconds(3)
-                Start-Process -FilePath ("$($client.BaseAddress)auth/$provider/start?state=$($auth.state)")
+                Start-Process -FilePath ("$($client.BaseAddress.AbsoluteUri)auth/$provider/start?state=$($auth.state)")
                 $controls.Heading.Text = "Вход через $provider"
                 $controls.Feedback.Text = 'Подтвердите вход в браузере. После подтверждения программа продолжит автоматически.'
             } else {
@@ -2272,6 +2302,11 @@ function Show-AccountWindow {
             } else {
                 if ($data.login -ne $controls.Username.Text.Trim()) { throw 'Invalid login' }
                 $dialog.Tag = $data.login
+            }
+            if (!$auth.provider -and $auth.register) {
+                $auth.register = $false
+                & $resetForm 'Аккаунт создан. Войдите в него и затем активируйте ключ.'
+                return
             }
             $dialog.Close()
         } catch { & $resetForm 'Не удалось подтвердить вход. Проверьте соединение и попробуйте снова.' }
