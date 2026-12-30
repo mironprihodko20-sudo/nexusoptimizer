@@ -434,7 +434,7 @@ function Refresh-BackupsGrid {
     foreach ($r in @($h.records | Sort-Object timestamp -Descending | Select-Object -First 200)) {
         $lines += "[{0}] {1} | {2} | {3} | exit={4} | rolledBack={5}" -f $r.timestamp, $r.action, $r.tweakId, $r.name, $r.exitCode, $r.rolledBack
     }
-    $script:Ui.BackupsText.Text = ($lines -join [Environment]::NewLine)
+    if ($script:Ui -and $script:Ui.BackupsText) { $script:Ui.BackupsText.Text = ($lines -join [Environment]::NewLine) }
 }
 function Get-SystemSnapshot {
     $cpu = Get-CimInstance Win32_Processor | Select-Object -First 1 Name,NumberOfCores,NumberOfLogicalProcessors,MaxClockSpeed
@@ -848,7 +848,7 @@ $xaml = @"
     <Grid Grid.Row="1" Margin="8,0,10,7">
       <Grid.ColumnDefinitions><ColumnDefinition Width="222"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
       <Border Grid.Column="0" Background="#E0070A08" BorderBrush="#17231C" BorderThickness="1" CornerRadius="10" Padding="7" Margin="0,0,9,0">
-        <Grid><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Grid><Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
          <ScrollViewer VerticalScrollBarVisibility="Hidden" HorizontalScrollBarVisibility="Disabled"><StackPanel>
           <TextBlock Text="ГЛАВНОЕ" Foreground="#65736B" FontSize="9" Margin="9,5,0,5" FontWeight="Bold"/>
           <Button x:Name="NavMonitor" Style="{StaticResource NavBtn}" Content="⌂   Главная"/>
@@ -859,11 +859,30 @@ $xaml = @"
           <Button x:Name="NavColor" Style="{StaticResource NavBtn}" Content="◐   Цвет в играх"/>
           <Button x:Name="NavCrosshair" Style="{StaticResource NavBtn}" Content="⊙   Прицел"/>
           <TextBlock Text="ПРОЧЕЕ" Foreground="#65736B" FontSize="9" Margin="9,12,0,5" FontWeight="Bold"/>
-          <Button x:Name="NavBackups" Style="{StaticResource NavBtn}" Content="⚙   Настройки"/>
           <Button x:Name="BtnRestorePoint" Style="{StaticResource NavBtn}" Content="↶   Восстановление"/>
           <Button x:Name="BtnRefresh" Style="{StaticResource NavBtn}" Content="↻   Обновить"/>
          </StackPanel></ScrollViewer>
-         <Border Grid.Row="1" Background="#101512" BorderBrush="#25332A" BorderThickness="1" CornerRadius="9" Padding="9,8" Margin="1,8,1,1"><StackPanel><TextBlock Text="NEXUSOPTIMIZER" Foreground="#20CC78" FontSize="10" FontWeight="Bold"/><TextBlock Text="Performance Suite" Foreground="#788780" FontSize="10" Margin="0,3,0,0"/></StackPanel></Border>
+         <Popup x:Name="AccountPopup" Placement="Top" PlacementTarget="{Binding ElementName=AccountButton}" StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+          <Border Background="#111713" BorderBrush="#28603E" BorderThickness="1" CornerRadius="12" Padding="7" MinWidth="194">
+           <StackPanel>
+            <TextBlock Text="АККАУНТ" Foreground="#708078" FontSize="9" FontWeight="Bold" Margin="9,4,0,7"/>
+            <Button x:Name="AccountRename" Content="Изменить ник" HorizontalContentAlignment="Left" Background="Transparent" BorderBrush="Transparent"/>
+            <Button x:Name="AccountAvatar" Content="Изменить аватар" HorizontalContentAlignment="Left" Background="Transparent" BorderBrush="Transparent"/>
+            <Border Height="1" Background="#26352C" Margin="6,5"/>
+            <Button x:Name="AccountLogout" Content="Выйти из аккаунта" HorizontalContentAlignment="Left" Foreground="#F18A80" Background="Transparent" BorderBrush="Transparent"/>
+           </StackPanel>
+          </Border>
+         </Popup>
+         <Button x:Name="AccountButton" Grid.Row="1" Background="#111512" BorderBrush="#27372D" Padding="8,7" Margin="1,8,1,1" HorizontalContentAlignment="Stretch">
+          <Grid><Grid.ColumnDefinitions><ColumnDefinition Width="34"/><ColumnDefinition Width="*"/><ColumnDefinition Width="18"/></Grid.ColumnDefinitions>
+           <Border Width="29" Height="29" CornerRadius="15" Background="#19231D" BorderBrush="#31754C" BorderThickness="1" VerticalAlignment="Center">
+            <Grid><Ellipse x:Name="AccountAvatarFallback" Width="20" Height="20" Stroke="#20CC78" StrokeThickness="1"/><Image x:Name="AccountAvatarImage" Width="27" Height="27" Stretch="UniformToFill" Visibility="Collapsed"/></Grid>
+           </Border>
+           <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="4,0,0,0"><TextBlock x:Name="AccountNameText" Text="user" Foreground="#F0F4F1" FontSize="12" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/><TextBlock x:Name="AccountLicenseText" Text="Лицензия: проверка" Foreground="#7F9186" FontSize="10" Margin="0,2,0,0"/></StackPanel>
+           <TextBlock x:Name="AccountChevron" Grid.Column="2" Text="⌄" Foreground="#20CC78" FontSize="17" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+          </Grid>
+         </Button>
+         <Border Grid.Row="2" Background="#101512" BorderBrush="#202C25" BorderThickness="1" CornerRadius="8" Padding="8,6" Margin="1,5,1,1"><TextBlock Text="NEXUSOPTIMIZER  •  PRO" Foreground="#829188" FontSize="9" FontWeight="Bold"/></Border>
         </Grid>
       </Border>
 
@@ -1069,23 +1088,6 @@ $xaml = @"
               </Grid>
               <Button x:Name="BtnXhToggle" Content="Включить прицел" Margin="0,18,0,0" HorizontalAlignment="Left"/>
             </StackPanel>
-          </Border>
-        </Grid>
-        <Grid x:Name="PageBackups" Visibility="Collapsed">
-          <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="220"/></Grid.RowDefinitions>
-          <Border Background="#00000000" BorderBrush="#00000000" BorderThickness="1" CornerRadius="14" Padding="10" Margin="0,0,0,10">
-            <StackPanel Orientation="Horizontal">
-              <TextBlock Text="Бэкапы / Лог" Foreground="#FFFFFF" FontSize="22" FontWeight="Bold" VerticalAlignment="Center" Margin="6,0,16,0"/>
-              <Button x:Name="BtnRefreshBackups" Content="Обновить"/>
-              <Button x:Name="BtnOpenBackups" Content="Открыть папку backups"/>
-              <Button x:Name="BtnClearLogView" Content="Очистить окно лога"/>
-            </StackPanel>
-          </Border>
-          <Border Grid.Row="1" Background="#00000000" BorderBrush="#00000000" BorderThickness="1" CornerRadius="14" Padding="8" Margin="0,0,0,10">
-            <TextBox x:Name="BackupsText" IsReadOnly="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap" FontFamily="Consolas" FontSize="12" Background="#00000000" BorderThickness="0"/>
-          </Border>
-          <Border Grid.Row="2" Background="#00000000" BorderBrush="#00000000" BorderThickness="1" CornerRadius="14" Padding="8">
-            <TextBox x:Name="LogBox" IsReadOnly="True" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap" FontFamily="Consolas" FontSize="12" Background="#00000000" BorderThickness="0"/>
           </Border>
         </Grid>
       </Grid>
@@ -1333,7 +1335,7 @@ function Get-CapGeometry([double]$W, [double]$H) {
     return [System.Windows.Media.Geometry]::Parse($s)
 }
 function Update-SnowCaps {
-    foreach ($n in @('BtnStartOptimize','BtnRestorePoint','BtnRefresh','NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair','NavBackups','BtnApplyRustProfile','BtnOpenGraphics','BtnOpenPower')) {
+    foreach ($n in @('BtnStartOptimize','BtnRestorePoint','BtnRefresh','NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair','BtnApplyRustProfile','BtnOpenGraphics','BtnOpenPower')) {
         if (-not $script:Ui.ContainsKey($n)) { continue }
         $b = $script:Ui[$n]
         if ($n -like 'Nav*') { continue }
@@ -1397,11 +1399,11 @@ function Register-WindowMove {
     }
 }
 function Show-Page([string]$Name) {
-    foreach ($p in @('PageMonitor','PageTweaks','PageProfiles','PageRust','PageColor','PageCrosshair','PageBackups')) {
+    foreach ($p in @('PageMonitor','PageTweaks','PageProfiles','PageRust','PageColor','PageCrosshair')) {
         $script:Ui[$p].Visibility = if ($p -eq $Name) { 'Visible' } else { 'Collapsed' }
     }
-    foreach ($b in @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair','NavBackups')) { $script:Ui[$b].Background = '#00000000'; $script:Ui[$b].Foreground = '#A9B8AF' }
-    $map = @{PageMonitor='NavMonitor'; PageTweaks='NavTweaks'; PageProfiles='NavProfiles'; PageRust='NavRust'; PageColor='NavColor'; PageCrosshair='NavCrosshair'; PageBackups='NavBackups'}
+    foreach ($b in @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair')) { $script:Ui[$b].Background = '#00000000'; $script:Ui[$b].Foreground = '#A9B8AF' }
+    $map = @{PageMonitor='NavMonitor'; PageTweaks='NavTweaks'; PageProfiles='NavProfiles'; PageRust='NavRust'; PageColor='NavColor'; PageCrosshair='NavCrosshair'}
     $btn = $map[$Name]
     if ($btn) { $script:Ui[$btn].Background = '#14251B'; $script:Ui[$btn].BorderBrush = '#243A2D'; $script:Ui[$btn].Foreground = '#FFFFFF' }
     if ($btn -and $script:CapShapes.ContainsKey($btn)) { Clear-SnowCaps -Only @($btn) }
@@ -1410,7 +1412,7 @@ function Show-Page([string]$Name) {
     }
 }
 
-$Script:AppVersion = '1.0.10'
+$Script:AppVersion = '1.0.11'
 $Script:UpdateConfigPath = Join-Path $Script:AppRoot 'updater.json'
 
 function Get-UpdaterConfig {
@@ -2138,9 +2140,9 @@ function Show-AccountWindow {
 <Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="NexusOptimizer — Вход" Width="500" SizeToContent="Height" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" FontFamily="Segoe UI" FontSize="14" Foreground="White">
  <Window.Resources>
   <Style TargetType="Button">
-    <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#111713"/><Setter Property="Height" Value="42"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#111713"/><Setter Property="Height" Value="42"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/><Setter Property="BorderBrush" Value="#20CC78"/>
    <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
-    <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="12" BorderBrush="#35FFFFFF" BorderThickness="1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="12" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1.2"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
     <ControlTemplate.Triggers>
      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#20CC78"/></Trigger>
      <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="White"/></Trigger>
@@ -2157,17 +2159,17 @@ function Show-AccountWindow {
     <TextBlock Text="Войдите, чтобы открыть NexusOptimizer" Foreground="#829188" FontSize="13" Margin="0,0,0,16"/>
    <StackPanel x:Name="Fields">
     <TextBlock Text="Логин" Foreground="#D6CACA"/>
-    <Border Background="#99000000" BorderBrush="#745050" BorderThickness="1" CornerRadius="10" Margin="0,6,0,12" Padding="12,10"><TextBox x:Name="Username" AutomationProperties.Name="Логин" MaxLength="20" BorderThickness="0" Background="Transparent" Foreground="White" CaretBrush="White"/></Border>
+    <Border Background="#99000000" BorderBrush="#20CC78" BorderThickness="1" CornerRadius="10" Margin="0,6,0,12" Padding="12,10"><TextBox x:Name="Username" AutomationProperties.Name="Логин" MaxLength="20" BorderThickness="0" Background="Transparent" Foreground="White" CaretBrush="White"/></Border>
     <TextBlock Text="Пароль" Foreground="#D6CACA"/>
-    <Border Background="#99000000" BorderBrush="#745050" BorderThickness="1" CornerRadius="10" Margin="0,6,0,12" Padding="12,10"><PasswordBox x:Name="Pass" AutomationProperties.Name="Пароль" BorderThickness="0" Background="Transparent" Foreground="White" CaretBrush="White"/></Border>
-    <PasswordBox x:Name="RepeatPass" Visibility="Collapsed" AutomationProperties.Name="Повторите пароль" Background="#120909" Foreground="White" CaretBrush="White" BorderBrush="#745050" Padding="12,9" Margin="0,0,0,12"/>
+    <Border Background="#99000000" BorderBrush="#20CC78" BorderThickness="1" CornerRadius="10" Margin="0,6,0,12" Padding="12,10"><PasswordBox x:Name="Pass" AutomationProperties.Name="Пароль" BorderThickness="0" Background="Transparent" Foreground="White" CaretBrush="White"/></Border>
+     <PasswordBox x:Name="RepeatPass" Visibility="Collapsed" AutomationProperties.Name="Повторите пароль" Background="#120909" Foreground="White" CaretBrush="White" BorderBrush="#20CC78" Padding="12,9" Margin="0,0,0,12"/>
    </StackPanel>
     <TextBlock x:Name="Feedback" TextWrapping="Wrap" Foreground="#FF948C" FontSize="13"/>
     <Button x:Name="Submit" Content="Войти" Background="#16864E" BorderBrush="#20CC78" Margin="0,10,0,0" IsDefault="True"/>
    <StackPanel x:Name="Choices">
      <Button x:Name="SwitchMode" Content="Создать аккаунт" Foreground="#35D98B" Background="Transparent" BorderBrush="Transparent" Margin="0,8,0,0"/>
     <TextBlock Text="или продолжить через" HorizontalAlignment="Center" Foreground="#B9ADAD" Margin="0,15,0,12" FontSize="13"/>
-    <UniformGrid Columns="2"><Button x:Name="Google" Content="Google" Background="#FFFFFF" Foreground="#3C4043" BorderBrush="#DADCE0" Margin="0,0,5,0"/><Button x:Name="Discord" Content="Discord" Background="#5865F2" BorderBrush="#7983F5" Margin="5,0,0,0"/></UniformGrid>
+     <UniformGrid Columns="2"><Button x:Name="Google" Content="Google" Background="#FFFFFF" Foreground="#3C4043" BorderBrush="#20CC78" Margin="0,0,5,0"/><Button x:Name="Discord" Content="Discord" Background="#5865F2" BorderBrush="#20CC78" Margin="5,0,0,0"/></UniformGrid>
    </StackPanel>
   </StackPanel>
  </Border>
@@ -2177,7 +2179,7 @@ function Show-AccountWindow {
     foreach ($id in 'Header','Dismiss','Heading','Fields','Username','Pass','RepeatPass','Feedback','Submit','Choices','SwitchMode','Google','Discord') {
         $controls[$id] = $dialog.FindName($id)
     }
-    foreach ($icon in @(@('Google','google-signin.png',18),@('Discord','discord-mark.png',20))) {
+    foreach ($icon in @(@('Google','google-signin.png',22),@('Discord','discord-mark.png',23))) {
         $resourcePath = Join-Path $Script:AppRoot ('assets\' + $icon[1])
         if (Test-Path $resourcePath) {
             $image = New-Object System.Windows.Controls.Image
@@ -2192,9 +2194,11 @@ function Show-AccountWindow {
             $image.Height = [double]$icon[2]
             $image.Stretch = 'Uniform'
             $image.Margin = '0,0,9,0'
+            $image.VerticalAlignment = 'Center'
             $label = New-Object System.Windows.Controls.TextBlock
-            $label.Text = [string]$icon[0]
+            $label.Text = if ($icon[0] -eq 'Discord') { 'Discord' } else { 'Google' }
             $label.VerticalAlignment = 'Center'
+            $label.FontWeight = 'SemiBold'
             if ($icon[0] -eq 'Google') { $label.Foreground = Get-Brush '#3C4043' } else { $label.Foreground = Get-Brush '#FFFFFF' }
             $row = New-Object System.Windows.Controls.StackPanel
             $row.Orientation = 'Horizontal'
@@ -2316,6 +2320,47 @@ function Show-AccountWindow {
     finally { $ticker.Stop(); $client.Dispose(); $controls.Pass.Clear(); $controls.RepeatPass.Clear() }
 }
 
+function Update-AccountCard {
+    if (-not $script:Ui.AccountNameText) { return }
+    $stored = $null
+    try {
+        $path = Join-Path $Script:BackupsDir 'account.json'
+        if (Test-Path $path) { $stored = Get-Content $path -Raw -Encoding UTF8 | ConvertFrom-Json }
+    } catch {}
+    $display = if ($stored -and -not [string]::IsNullOrWhiteSpace([string]$stored.nickname)) { [string]$stored.nickname } else { [string]$script:AccountName }
+    if ([string]::IsNullOrWhiteSpace($display)) { $display = 'user' }
+    $script:Ui.AccountNameText.Text = $display
+    $script:Ui.AccountLicenseText.Text = 'Лицензия: не активна'
+    try {
+        $license = Get-Content $Script:LicensePath -Raw -Encoding UTF8 | ConvertFrom-Json
+        if ([string]$license.plan -match 'LIFE|LIFETIME|БЕССРОЧ' -or [string]::IsNullOrWhiteSpace([string]$license.expires)) {
+            $script:Ui.AccountLicenseText.Text = 'Лицензия: бессрочная'
+        } else {
+            $expiry = [datetime]::Parse([string]$license.expires).ToLocalTime()
+            $days = [math]::Max(0, [math]::Ceiling(($expiry - (Get-Date)).TotalDays))
+            $script:Ui.AccountLicenseText.Text = "До $($expiry.ToString('dd.MM.yyyy')) · $days дн."
+        }
+    } catch {}
+    try {
+        $avatar = [string]$stored.avatar
+        if ($avatar -and (Test-Path $avatar)) {
+            $bmp = [Windows.Media.Imaging.BitmapImage]::new()
+            $bmp.BeginInit(); $bmp.UriSource = [uri]$avatar; $bmp.CacheOption = [Windows.Media.Imaging.BitmapCacheOption]::OnLoad; $bmp.EndInit(); $bmp.Freeze()
+            $script:Ui.AccountAvatarImage.Source = $bmp
+            $script:Ui.AccountAvatarImage.Visibility = 'Visible'
+            $script:Ui.AccountAvatarFallback.Visibility = 'Collapsed'
+        } else {
+            $script:Ui.AccountAvatarImage.Source = $null
+            $script:Ui.AccountAvatarImage.Visibility = 'Collapsed'
+            $script:Ui.AccountAvatarFallback.Visibility = 'Visible'
+        }
+    } catch {}
+}
+
+function Save-AccountProfile($Profile) {
+    try { ($Profile | ConvertTo-Json) | Set-Content -Path (Join-Path $Script:BackupsDir 'account.json') -Encoding UTF8 } catch {}
+}
+
 function Start-App {
     $xaml = Build-Ui
     $reader = New-Object System.Xml.XmlNodeReader ([xml]$xaml)
@@ -2325,8 +2370,9 @@ function Start-App {
     $script:Ui['Window'] = $window
     foreach ($name in @(
         'RootGrid','TitleGlow','TitleText','AdminText','StatusText','ClockText',
-        'NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair','NavBackups',
-        'PageMonitor','PageTweaks','PageProfiles','PageRust','PageColor','PageCrosshair','PageBackups',
+        'NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair',
+        'AccountButton','AccountPopup','AccountNameText','AccountLicenseText','AccountChevron','AccountAvatarImage','AccountAvatarFallback','AccountRename','AccountAvatar','AccountLogout',
+        'PageMonitor','PageTweaks','PageProfiles','PageRust','PageColor','PageCrosshair',
         'CpuText','CpuBar','RamText','RamBar','GpuText','GpuBar','DiskText','DiskBar','ChartCanvas','SnowCanvas','BtnStartOptimize','TileFpsText','ChartHost','BgImage',
         'SysCpuText','SysRamText','SysGpuText','SysOsText','SysDiskText',
         'BtnRestorePoint','BtnApplyRustProfile','BtnOpenGraphics','BtnOpenPower','BtnRefresh',
@@ -2335,7 +2381,6 @@ function Start-App {
         'ManualEngineCombo','ManualCommandBox','BtnRunManual','ManualOutputBox',
         'BtnLoadCsv','BtnAnalyzeDemo','FpsAvgText','Fps1LowText','Fps01LowText','FrameP95Text','FrameP99Text','SamplesText','FpsChartCanvas','FpsAnalysisDetails',
         'NvStatusText','NvPowerBox','BtnApplyNvPower','BtnNvRefresh','NvRangeText',
-        'BtnRefreshBackups','BtnOpenBackups','BtnClearLogView','BackupsText','LogBox',
         'BtnColorMild','BtnColorSat','BtnColorIntense','BtnColorMax','BtnColorCustom','BtnColorReset','SatSlider','ContrastSlider','BrightSlider','SatText','ContrastText','BrightText',
         'NavCrosshair','PageCrosshair','BtnXhCross','BtnXhDot','BtnXhCircle','BtnXhBoth','BtnXhRed','BtnXhWhite','BtnXhGreen','BtnXhCyan','BtnXhToggle','XhSizeSlider','XhGapSlider','XhThickSlider','XhSizeText','XhGapText','XhThickText'
     )) { $script:Ui[$name] = $window.FindName($name) }
@@ -2348,6 +2393,7 @@ function Start-App {
     if (-not (Get-LicenseState)) {
         if (-not (Show-LicenseWindow)) { return }
     }
+    Update-AccountCard
     $Script:Profiles = @((Load-JsonFile -Path $Script:ProfilesPath).profiles)
     $script:CpuHistory = New-Object 'System.Collections.Generic.List[double]'
     $script:RamHistory = New-Object 'System.Collections.Generic.List[double]'
@@ -2364,7 +2410,6 @@ function Start-App {
     $script:Ui.NavTweaks.Add_Click({ Show-Page 'PageTweaks' })
     $script:Ui.NavProfiles.Add_Click({ Show-Page 'PageProfiles' })
     $script:Ui.NavRust.Add_Click({ Show-Page 'PageRust' })
-    $script:Ui.NavBackups.Add_Click({ Show-Page 'PageBackups' })
     $script:Ui.NavColor.Add_Click({ Show-Page 'PageColor' })
     $script:Ui.BtnColorMild.Add_Click({ Set-ColorPreset 'mild' })
     $script:Ui.BtnColorSat.Add_Click({ Set-ColorPreset 'sat' })
@@ -2401,9 +2446,37 @@ function Start-App {
     $script:Ui.SearchBox.Add_TextChanged({ $script:SearchTimer.Stop(); $script:SearchTimer.Start() })
     $script:Ui.CategoryCombo.Add_SelectionChanged({ Refresh-TweaksGrid })
     $script:Ui.BtnRefresh.Add_Click({ Refresh-SystemInfo; Update-Monitor; Refresh-TweaksGrid; $script:Ui.StatusText.Text = 'Monitor refreshed' })
-    $script:Ui.BtnRefreshBackups.Add_Click({ Refresh-BackupsGrid })
-    $script:Ui.BtnOpenBackups.Add_Click({ Start-Process explorer.exe $Script:BackupsDir })
-    $script:Ui.BtnClearLogView.Add_Click({ $script:Ui.LogBox.Clear() })
+    $script:Ui.AccountButton.Add_Click({
+        $script:Ui.AccountPopup.IsOpen = -not $script:Ui.AccountPopup.IsOpen
+        $script:Ui.AccountChevron.Text = if ($script:Ui.AccountPopup.IsOpen) { '⌃' } else { '⌄' }
+    })
+    $script:Ui.AccountRename.Add_Click({
+        Add-Type -AssemblyName Microsoft.VisualBasic
+        $dlg = [Microsoft.VisualBasic.Interaction]::InputBox('Введите отображаемое имя:', 'Изменить ник', $script:Ui.AccountNameText.Text)
+        if (-not [string]::IsNullOrWhiteSpace($dlg)) {
+            $profile = @{ nickname = $dlg.Trim(); avatar = '' }
+            try { $profile = Get-Content (Join-Path $Script:BackupsDir 'account.json') -Raw -Encoding UTF8 | ConvertFrom-Json } catch {}
+            $profile.nickname = $dlg.Trim(); Save-AccountProfile $profile; Update-AccountCard
+        }
+        $script:Ui.AccountPopup.IsOpen = $false
+    })
+    $script:Ui.AccountAvatar.Add_Click({
+        $pick = New-Object Microsoft.Win32.OpenFileDialog
+        $pick.Filter = 'Изображения|*.png;*.jpg;*.jpeg;*.bmp;*.gif'
+        if ($pick.ShowDialog() -eq $true) {
+            $profile = @{ nickname = $script:Ui.AccountNameText.Text; avatar = $pick.FileName }
+            try { $profile = Get-Content (Join-Path $Script:BackupsDir 'account.json') -Raw -Encoding UTF8 | ConvertFrom-Json; $profile.avatar = $pick.FileName } catch {}
+            Save-AccountProfile $profile; Update-AccountCard
+        }
+        $script:Ui.AccountPopup.IsOpen = $false
+    })
+    $script:Ui.AccountLogout.Add_Click({
+        $script:Ui.AccountPopup.IsOpen = $false
+        try { if ($Script:AccountSessionPath) { Remove-Item $Script:AccountSessionPath -Force -ErrorAction SilentlyContinue } } catch {}
+        $script:ExitRequested = $true
+        $script:Window.Close()
+        Start-Process (Join-Path $Script:AppRoot 'NexusOptimizer.exe') -WorkingDirectory $Script:AppRoot
+    })
 
     $script:Ui.BtnApplyRustProfile.Add_Click({ Apply-Profile -ProfileId 'rust_esports'; Refresh-TweaksGrid })
     $script:Ui.BtnRustPriority.Add_Click({ $t = Get-TweakById 'rust_priority_high'; Apply-Tweak -Tweak $t -Engine 'PowerShell'; Refresh-TweaksGrid })
@@ -2438,7 +2511,6 @@ function Start-App {
     Refresh-SystemInfo
     Refresh-TweaksGrid
     Render-Profiles
-    Refresh-BackupsGrid
     Refresh-NvidiaUi
     Load-DemoFrameTimes
     Update-Monitor
