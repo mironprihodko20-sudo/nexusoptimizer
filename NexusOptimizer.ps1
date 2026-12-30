@@ -7,12 +7,13 @@ $ErrorActionPreference = 'Stop'
 
 Add-Type -AssemblyName PresentationFramework, PresentationCore, WindowsBase, System.Windows.Forms, System.Drawing
 
-try {
-    $running = [System.Threading.EventWaitHandle]::OpenExisting('Local\NexusOptimizerShow')
-    $running.Set()
-    exit
-} catch {}
-$Script:ShowEvent = New-Object System.Threading.EventWaitHandle($false, [System.Threading.EventResetMode]::AutoReset, 'Local\NexusOptimizerShow')
+$firstInstance = $false
+$Script:ShowEvent = [Threading.EventWaitHandle]::new($false, [Threading.EventResetMode]::AutoReset, 'Local\NexusOptimizerShow', [ref]$firstInstance)
+if (!$firstInstance) {
+    [void]$Script:ShowEvent.Set()
+    $Script:ShowEvent.Dispose()
+    return
+}
 
 $Script:AppRoot = $null
 try { if ($PSScriptRoot) { $Script:AppRoot = $PSScriptRoot } } catch {}
@@ -1406,7 +1407,7 @@ function Show-Page([string]$Name) {
     }
 }
 
-$Script:AppVersion = '1.0.8'
+$Script:AppVersion = '1.0.9'
 $Script:UpdateConfigPath = Join-Path $Script:AppRoot 'updater.json'
 
 function Get-UpdaterConfig {
@@ -1678,15 +1679,15 @@ function Invoke-SelfUpdate {
         }
 
         Show-NexusInfo -Title 'Обновление установлено' -Message "Версия v$remoteVersion. Приложение будет перезапущено."
-        # restart
+        # Release the single-instance signal before handing off to the new copy.
+        $script:ShowEvent.Dispose()
         $exePath = Join-Path $Script:AppRoot 'NexusOptimizer.exe'
         if (Test-Path $exePath) {
             Start-Process -FilePath $exePath -WorkingDirectory $Script:AppRoot
         } else {
             Start-Process -FilePath 'powershell.exe' -ArgumentList "-NoProfile -ExecutionPolicy Bypass -STA -File `"$($Script:AppRoot)\NexusOptimizer.ps1`"" -WorkingDirectory $Script:AppRoot
         }
-        $w = $script:Ui.Window
-        if ($w) { $w.Close() } else { [Environment]::Exit(0) }
+        [Environment]::Exit(0)
     } catch {
         Write-Log "Update error: $($_.Exception.Message)" 'WARN'
         # don't block app start
@@ -1816,6 +1817,8 @@ function Initialize-Tray {
     try { $script:TrayIcon.Icon = [System.Drawing.Icon]::ExtractAssociatedIcon([System.Diagnostics.Process]::GetCurrentProcess().MainModule.FileName) } catch {}
     if ($null -eq $script:TrayIcon.Icon) { $script:TrayIcon.Icon = [System.Drawing.SystemIcons]::Application }
     $menu = New-Object System.Windows.Forms.ContextMenuStrip
+    $accountItem = $menu.Items.Add(('Аккаунт: ' + $script:AccountName.Replace('&','&&')))
+    $accountItem.Enabled = $false
     $openItem = $menu.Items.Add('Открыть')
     $openItem.Add_Click({ Show-MainWindow })
     $exitItem = $menu.Items.Add('Выход')
@@ -2126,6 +2129,158 @@ function Show-LicenseWindow {
     return ($win.Tag -eq 'OK')
 }
 
+function Show-AccountWindow {
+    Add-Type -AssemblyName System.Net.Http
+    $dialog = [Windows.Markup.XamlReader]::Parse(@'
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="NexusOptimizer — Вход" Width="452" SizeToContent="Height" WindowStartupLocation="CenterScreen" WindowStyle="None" AllowsTransparency="True" Background="Transparent" ResizeMode="NoResize" FontFamily="Segoe UI" FontSize="14" Foreground="White">
+ <Window.Resources>
+  <Style TargetType="Button">
+   <Setter Property="Foreground" Value="White"/><Setter Property="Background" Value="#251C1D"/><Setter Property="Height" Value="42"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontWeight" Value="SemiBold"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border x:Name="Frame" Background="{TemplateBinding Background}" CornerRadius="12" BorderBrush="#35FFFFFF" BorderThickness="1"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="#FF5147"/></Trigger>
+     <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Frame" Property="BorderBrush" Value="White"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="Frame" Property="Opacity" Value="0.7"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+ </Window.Resources>
+ <Border CornerRadius="20" BorderBrush="#C62B24" BorderThickness="1" Padding="30,22,30,24">
+  <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0.45,1"><GradientStop Color="#410C0C" Offset="0"/><GradientStop Color="#180D0D" Offset="0.36"/><GradientStop Color="#090909" Offset="1"/></LinearGradientBrush></Border.Background>
+  <StackPanel>
+   <Grid x:Name="Header" Background="Transparent"><TextBlock VerticalAlignment="Center" FontWeight="Bold" FontSize="17"><Run Foreground="#FF5147">NEXUS</Run><Run>OPTIMIZER</Run></TextBlock><Button x:Name="Dismiss" HorizontalAlignment="Right" Width="32" Height="32" Content="×" FontSize="20" Background="Transparent" IsCancel="True" ToolTip="Закрыть"/></Grid>
+   <TextBlock x:Name="Heading" Text="Вход в аккаунт" FontSize="26" FontWeight="SemiBold" Margin="0,18,0,16"/>
+   <StackPanel x:Name="Fields">
+    <TextBlock Text="Логин" Foreground="#D6CACA"/>
+    <Border Background="#99000000" BorderBrush="#745050" BorderThickness="1" CornerRadius="10" Margin="0,6,0,12" Padding="12,10"><TextBox x:Name="Username" AutomationProperties.Name="Логин" MaxLength="20" BorderThickness="0" Background="Transparent" Foreground="White" CaretBrush="White"/></Border>
+    <TextBlock Text="Пароль" Foreground="#D6CACA"/>
+    <Border Background="#99000000" BorderBrush="#745050" BorderThickness="1" CornerRadius="10" Margin="0,6,0,12" Padding="12,10"><PasswordBox x:Name="Pass" AutomationProperties.Name="Пароль" BorderThickness="0" Background="Transparent" Foreground="White" CaretBrush="White"/></Border>
+    <PasswordBox x:Name="RepeatPass" Visibility="Collapsed" AutomationProperties.Name="Повторите пароль" Background="#120909" Foreground="White" CaretBrush="White" BorderBrush="#745050" Padding="12,9" Margin="0,0,0,12"/>
+   </StackPanel>
+   <TextBlock x:Name="Feedback" TextWrapping="Wrap" Foreground="#FF948C" FontSize="13"/>
+   <Button x:Name="Submit" Content="Войти" Background="#D51D16" Margin="0,10,0,0" IsDefault="True"/>
+   <StackPanel x:Name="Choices">
+    <Button x:Name="SwitchMode" Content="Создать аккаунт" Foreground="#FFACA7" Background="Transparent" Margin="0,8,0,0"/>
+    <TextBlock Text="или продолжить через" HorizontalAlignment="Center" Foreground="#B9ADAD" Margin="0,15,0,12" FontSize="13"/>
+    <UniformGrid Columns="2"><Button x:Name="Google" Content="Google" Margin="0,0,5,0"/><Button x:Name="Discord" Content="Discord" Background="#414790" Margin="5,0,0,0"/></UniformGrid>
+   </StackPanel>
+  </StackPanel>
+ </Border>
+</Window>
+'@)
+    $controls = @{}
+    foreach ($id in 'Header','Dismiss','Heading','Fields','Username','Pass','RepeatPass','Feedback','Submit','Choices','SwitchMode','Google','Discord') {
+        $controls[$id] = $dialog.FindName($id)
+    }
+    $auth = @{ register=$false; busy=$false; provider=''; task=$null; state=''; next=[datetime]::MinValue; until=[datetime]::MinValue }
+    $handler = [Net.Http.HttpClientHandler]::new()
+    $handler.AllowAutoRedirect = $false
+    $client = [Net.Http.HttpClient]::new($handler)
+    $client.BaseAddress = [uri]'https://nexus-keys2.mironprihodko20.workers.dev/'
+    $client.Timeout = [timespan]::FromSeconds(15)
+    $ticker = [Windows.Threading.DispatcherTimer]::new()
+    $ticker.Interval = [timespan]::FromMilliseconds(200)
+    $resetForm = {
+        param([string]$notice)
+        $client.CancelPendingRequests()
+        $auth.busy = $false
+        $auth.task = $null
+        $auth.provider = ''
+        $auth.state = ''
+        $controls.Fields.Visibility = $controls.Choices.Visibility = 'Visible'
+        $controls.Feedback.Text = $notice
+        $controls.Pass.Clear()
+        $controls.RepeatPass.Clear()
+        if ($auth.register) {
+            $controls.Heading.Text = 'Регистрация'
+            $controls.Submit.Content = 'Зарегистрироваться'
+            $controls.SwitchMode.Content = 'Уже есть аккаунт? Войти'
+            $controls.RepeatPass.Visibility = 'Visible'
+        } else {
+            $controls.Heading.Text = 'Вход в аккаунт'
+            $controls.Submit.Content = 'Войти'
+            $controls.SwitchMode.Content = 'Создать аккаунт'
+            $controls.RepeatPass.Visibility = 'Collapsed'
+        }
+    }
+    $dialog.Add_ContentRendered({ [void]$controls.Username.Focus() })
+    $controls.Header.Add_MouseLeftButtonDown({ $dialog.DragMove() })
+    $controls.SwitchMode.Add_Click({
+        $auth.register = !$auth.register
+        & $resetForm $(if ($auth.register) { 'Логин: 3–20 латинских букв, цифр или _. Введите пароль дважды (от 6 символов).' } else { '' })
+    })
+    $beginAuth = {
+        param($provider)
+        if ($auth.busy) { & $resetForm ''; return }
+        try {
+            $auth.provider = $provider
+            if ($provider) {
+                $auth.state = [guid]::NewGuid().ToString('N')
+                $auth.until = [datetime]::UtcNow.AddMinutes(5)
+                $auth.next = [datetime]::UtcNow.AddSeconds(3)
+                Start-Process -FilePath ("$($client.BaseAddress)auth/$provider/start?state=$($auth.state)")
+                $controls.Heading.Text = "Вход через $provider"
+                $controls.Feedback.Text = 'Подтвердите вход в браузере. После подтверждения программа продолжит автоматически.'
+            } else {
+                $login = $controls.Username.Text.Trim()
+                if ($login -cnotmatch '^[A-Za-z0-9_]{3,20}$') { $controls.Feedback.Text = 'Логин: 3–20 латинских букв, цифр или _.'; return }
+                if ($controls.Pass.Password.Length -lt 6) { $controls.Feedback.Text = 'Введите пароль длиной от 6 символов.'; return }
+                if ($auth.register -and $controls.Pass.Password -cne $controls.RepeatPass.Password) { $controls.Feedback.Text = 'Пароли не совпадают. Повторите пароль во втором поле.'; return }
+                $endpoint = if ($auth.register) { 'register' } else { 'login' }
+                $payload = @{login=$login;password=$controls.Pass.Password} | ConvertTo-Json -Compress
+                $auth.task = $client.PostAsync($endpoint,[Net.Http.StringContent]::new($payload,[Text.Encoding]::UTF8,'application/json'))
+                $controls.Pass.Clear()
+                $controls.RepeatPass.Clear()
+                $controls.Feedback.Text = 'Ожидаем ответ сервера…'
+            }
+            $auth.busy = $true
+            $controls.Fields.Visibility = $controls.Choices.Visibility = 'Collapsed'
+            $controls.Submit.Content = 'Отменить'
+        } catch { & $resetForm 'Не удалось начать вход. Проверьте подключение и браузер.' }
+    }
+    $controls.Google.Add_Click({ & $beginAuth 'google' })
+    $controls.Discord.Add_Click({ & $beginAuth 'discord' })
+    $controls.Submit.Add_Click({ & $beginAuth '' })
+    $ticker.Add_Tick({
+        if ($script:ShowEvent.WaitOne(0)) { $dialog.WindowState = 'Normal'; [void]$dialog.Activate() }
+        if (!$auth.busy) { return }
+        try {
+            if ($auth.provider -and [datetime]::UtcNow -ge $auth.until) { & $resetForm 'Время ожидания истекло. Начните вход заново.'; return }
+            if (!$auth.task) {
+                if ([datetime]::UtcNow -ge $auth.next) { $auth.task = $client.GetAsync("auth/result?state=$($auth.state)") }
+                return
+            }
+            if (!$auth.task.IsCompleted) { return }
+            $response = $auth.task.GetAwaiter().GetResult()
+            $auth.task = $null
+            try {
+                switch ([int]$response.StatusCode) {
+                    401 { & $resetForm 'Неверный логин или пароль.'; return }
+                    409 { & $resetForm 'Логин уже занят. Выберите другой или войдите.'; return }
+                    200 { $data = $response.Content.ReadAsStringAsync().Result | ConvertFrom-Json }
+                    default { & $resetForm 'Сервер отклонил запрос. Попробуйте позже.'; return }
+                }
+            } finally { $response.Dispose() }
+            if ($data.ok -isnot [bool] -or !$data.ok) {
+                if ($auth.provider -and $data.pending -eq $true) { $auth.next = [datetime]::UtcNow.AddSeconds(3); return }
+                throw 'Invalid response'
+            }
+            if ($auth.provider) {
+                if ($data.provider -cne $auth.provider -or [string]::IsNullOrWhiteSpace($data.name)) { throw 'Invalid profile' }
+                $dialog.Tag = "$($auth.provider): $($data.name)"
+            } else {
+                if ($data.login -ne $controls.Username.Text.Trim()) { throw 'Invalid login' }
+                $dialog.Tag = $data.login
+            }
+            $dialog.Close()
+        } catch { & $resetForm 'Не удалось подтвердить вход. Проверьте соединение и попробуйте снова.' }
+    })
+    $ticker.Start()
+    try { [void]$dialog.ShowDialog(); return $dialog.Tag }
+    finally { $ticker.Stop(); $client.Dispose(); $controls.Pass.Clear(); $controls.RepeatPass.Clear() }
+}
+
 function Start-App {
     $xaml = Build-Ui
     $reader = New-Object System.Xml.XmlNodeReader ([xml]$xaml)
@@ -2153,6 +2308,8 @@ function Start-App {
     $Script:Tweaks = @((Load-JsonFile -Path $Script:TweaksPath).tweaks)
     # auto-update check (can be disabled via updater.json)
     Invoke-SelfUpdate
+    $script:AccountName = Show-AccountWindow
+    if ([string]::IsNullOrWhiteSpace($script:AccountName)) { return }
     if (-not (Get-LicenseState)) {
         if (-not (Show-LicenseWindow)) { return }
     }
