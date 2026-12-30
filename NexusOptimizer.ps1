@@ -1409,7 +1409,7 @@ function Show-Page([string]$Name) {
     }
 }
 
-$Script:AppVersion = '1.0.12'
+$Script:AppVersion = '1.0.13'
 $Script:UpdateConfigPath = Join-Path $Script:AppRoot 'updater.json'
 
 function Get-UpdaterConfig {
