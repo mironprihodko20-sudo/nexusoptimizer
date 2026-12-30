@@ -802,13 +802,6 @@ $xaml = @"
       <Setter Property="Background" Value="#00000000"/><Setter Property="Foreground" Value="#A9B8AF"/><Setter Property="BorderBrush" Value="#00000000"/>
        <Setter Property="BorderThickness" Value="1"/><Setter Property="Padding" Value="13,9"/><Setter Property="Margin" Value="0,0,0,3"/><Setter Property="MinHeight" Value="40"/>
        <Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="FontSize" Value="14"/><Setter Property="FontWeight" Value="SemiBold"/> <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Grid><Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="10" Padding="{TemplateBinding Padding}" Margin="0,0,0,0"><ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"/></Border><Border x:Name="ActiveMark" Width="3" HorizontalAlignment="Right" Background="#20CC78" CornerRadius="2" Margin="0,5,0,5" Visibility="Collapsed"/></Grid><ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="ActiveMark" Property="Visibility" Value="Visible"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
-      <Style.Triggers>
-        <Trigger Property="IsMouseOver" Value="True">
-          <Setter Property="Background" Value="#111B15"/>
-          <Setter Property="Foreground" Value="#FFFFFF"/>
-          <Setter Property="BorderBrush" Value="#20CC78"/>
-        </Trigger>
-      </Style.Triggers>
     </Style>
   </Window.Resources>
     <Grid x:Name="RootGrid" Opacity="0" Margin="2" ClipToBounds="True">
@@ -1402,17 +1395,21 @@ function Show-Page([string]$Name) {
     foreach ($p in @('PageMonitor','PageTweaks','PageProfiles','PageRust','PageColor','PageCrosshair')) {
         $script:Ui[$p].Visibility = if ($p -eq $Name) { 'Visible' } else { 'Collapsed' }
     }
-    foreach ($b in @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair')) { $script:Ui[$b].Background = '#00000000'; $script:Ui[$b].Foreground = '#A9B8AF' }
+    foreach ($b in @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair')) {
+        $script:Ui[$b].Background = '#00000000'
+        $script:Ui[$b].BorderBrush = '#00000000'
+        $script:Ui[$b].Foreground = '#A9B8AF'
+    }
     $map = @{PageMonitor='NavMonitor'; PageTweaks='NavTweaks'; PageProfiles='NavProfiles'; PageRust='NavRust'; PageColor='NavColor'; PageCrosshair='NavCrosshair'}
     $btn = $map[$Name]
-    if ($btn) { $script:Ui[$btn].Background = '#14251B'; $script:Ui[$btn].BorderBrush = '#243A2D'; $script:Ui[$btn].Foreground = '#FFFFFF' }
+    if ($btn) { $script:Ui[$btn].Background = '#14251B'; $script:Ui[$btn].BorderBrush = '#00000000'; $script:Ui[$btn].Foreground = '#FFFFFF' }
     if ($btn -and $script:CapShapes.ContainsKey($btn)) { Clear-SnowCaps -Only @($btn) }
     foreach ($n in @($script:CapShapes.Keys)) {
         if (-not $script:Ui[$n].IsVisible) { $script:CapShapes[$n].Visibility = 'Collapsed' }
     }
 }
 
-$Script:AppVersion = '1.0.11'
+$Script:AppVersion = '1.0.12'
 $Script:UpdateConfigPath = Join-Path $Script:AppRoot 'updater.json'
 
 function Get-UpdaterConfig {
@@ -2406,11 +2403,11 @@ function Start-App {
     foreach ($e in @('PowerShell','CMD')) { [void]$script:Ui.ManualEngineCombo.Items.Add($e) }
     $script:Ui.ManualEngineCombo.SelectedIndex = 0
 
-    $script:Ui.NavMonitor.Add_Click({ Show-Page 'PageMonitor' })
-    $script:Ui.NavTweaks.Add_Click({ Show-Page 'PageTweaks' })
-    $script:Ui.NavProfiles.Add_Click({ Show-Page 'PageProfiles' })
-    $script:Ui.NavRust.Add_Click({ Show-Page 'PageRust' })
-    $script:Ui.NavColor.Add_Click({ Show-Page 'PageColor' })
+    $script:Ui.NavMonitor.Add_Click({ Clear-SnowCaps -Only @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair'); Show-Page 'PageMonitor' })
+    $script:Ui.NavTweaks.Add_Click({ Clear-SnowCaps -Only @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair'); Show-Page 'PageTweaks' })
+    $script:Ui.NavProfiles.Add_Click({ Clear-SnowCaps -Only @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair'); Show-Page 'PageProfiles' })
+    $script:Ui.NavRust.Add_Click({ Clear-SnowCaps -Only @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair'); Show-Page 'PageRust' })
+    $script:Ui.NavColor.Add_Click({ Clear-SnowCaps -Only @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair'); Show-Page 'PageColor' })
     $script:Ui.BtnColorMild.Add_Click({ Set-ColorPreset 'mild' })
     $script:Ui.BtnColorSat.Add_Click({ Set-ColorPreset 'sat' })
     $script:Ui.BtnColorIntense.Add_Click({ Set-ColorPreset 'intense' })
@@ -2421,7 +2418,7 @@ function Start-App {
         $script:Ui[$sl].Add_ValueChanged({ if (-not $script:ColorLoading) { $script:ColorPreset = 'custom' }; Update-ColorFromSliders })
     }
     Load-ColorSettings
-    $script:Ui.NavCrosshair.Add_Click({ Show-Page 'PageCrosshair' })
+    $script:Ui.NavCrosshair.Add_Click({ Clear-SnowCaps -Only @('NavMonitor','NavTweaks','NavProfiles','NavRust','NavColor','NavCrosshair'); Show-Page 'PageCrosshair' })
     $script:Ui.BtnXhCross.Add_Click({ Set-XhValue 'style' 'cross' })
     $script:Ui.BtnXhDot.Add_Click({ Set-XhValue 'style' 'dot' })
     $script:Ui.BtnXhCircle.Add_Click({ Set-XhValue 'style' 'circle' })
